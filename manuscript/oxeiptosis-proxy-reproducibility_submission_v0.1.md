@@ -145,7 +145,7 @@ In conclusion, a three-gene oxeiptosis transcriptional proxy is not reproducible
 
 ## Data Availability Statement
 
-All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628. Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility (release tag v0.1.0). File-level SHA256 checksums for the deposited artifacts are listed in MANIFEST.tsv at that tag.
+All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628. Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility (release tag v0.1.2). File-level SHA256 checksums for the deposited artifacts are listed in MANIFEST.tsv at that tag.
 
 ## Acknowledgments
 

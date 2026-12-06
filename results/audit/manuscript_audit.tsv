@@ -56,4 +56,4 @@ fact:scrna_co_detect	present in both	MS=True SRC=True	PASS	results/scrna_localiz
 fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_report.md
 data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
 repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
-data_availability_tag	v0.1.0	present	PASS	versioned repository artifact
+data_availability_tag	v0.1.2	present	PASS	versioned repository artifact
