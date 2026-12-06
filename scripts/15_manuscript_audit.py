@@ -159,13 +159,14 @@ def main() -> None:
     rec("repo_creation_warning_removed", "draft note absent",
         "absent" if "repository must be created" not in ms else "present",
         "repository must be created" not in ms, "honesty guard: repository released")
-    rec("data_availability_tag", "v0.2.1",
-        "present" if "release tag v0.2.1" in ms else "absent",
-        "release tag v0.2.1" in ms, "versioned repository artifact")
+    rec("data_availability_tag", "v0.2.2",
+        "present" if "release tag v0.2.2" in ms else "absent",
+        "release tag v0.2.2" in ms, "versioned repository artifact")
 
     AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"], delimiter="\t")
+        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"],
+                           delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(checks)
 

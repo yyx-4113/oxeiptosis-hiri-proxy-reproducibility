@@ -60,7 +60,7 @@ For bulk cohorts, counts or FPKM values were converted to log2(x+1) after librar
 
 ### Statistical analysis
 
-Paired post-to-pre changes were assessed with two-sided t-tests and Wilcoxon signed-rank tests, with 1,000 paired bootstrap resamples (seed 20261127) for 95% percentile confidence intervals. Group comparisons used exact permutation tests where the number of label assignments was tractable (400 assignments for the 2×2 age design; C(15,5)=3,003 for GSE14951; C(6,3)=20 for the IRF8-cKO design; 924 for the n=6 versus n=6 GSE302628 comparison). For the IRI-severity comparison, C(40,23)≈8.9×10^10 assignments could not be enumerated exactly; we used 20,000 fixed-seed Monte Carlo permutations with a continuity correction and reported the Monte Carlo standard error. Bootstrap and permutation streams used independent seeds. Benjamini–Hochberg correction was applied within pre-specified families of tests. Where percentile bootstrap intervals conflicted with exact permutation p-values, the permutation result governed inference; this was an analysis decision documented during audit (decision note SHA256 3240fe26…; S1 File), not a preregistered rule, and it changed no significance decision. Each metric received its own bootstrap resampling; an initial implementation error that shared one bootstrap distribution across metrics was detected during audit and corrected before final analysis. Single-cell data were treated as descriptive only, with no between-group tests for cohorts lacking independent biological replicates.
+Paired post-to-pre changes were assessed with two-sided t-tests and Wilcoxon signed-rank tests, with 1,000 paired bootstrap resamples (seed 20261127) for 95% percentile confidence intervals. Group comparisons used exact permutation tests where the number of label assignments was tractable (400 assignments for the 2×2 age design; C(15,5)=3,003 for GSE14951; C(6,3)=20 for the IRF8-cKO design; 924 for the n=6 versus n=6 GSE302628 comparison). For the 2×2 age design, treatment labels were permuted within each age stratum; the null was exchangeability of treatment within stratum (no treatment effect in either age group), not the narrower null of equal-but-nonzero effects across ages, and the resulting interaction estimate is reported as exploratory. For the IRI-severity comparison, C(40,23)≈8.9×10^10 assignments could not be enumerated exactly; we used 20,000 fixed-seed Monte Carlo permutations with a continuity correction and reported the Monte Carlo standard error. Bootstrap and permutation streams used independent seeds. Benjamini–Hochberg correction was applied within pre-specified families of tests. Where percentile bootstrap intervals conflicted with exact permutation p-values, the permutation result governed inference; this was an analysis decision documented during audit (decision note SHA256 3240fe26…; S1 File), not a preregistered rule, and it changed no significance decision. Each metric received its own bootstrap resampling; an initial implementation error that shared one bootstrap distribution across metrics was detected during audit and corrected before final analysis. Single-cell data were treated as descriptive only, with no between-group tests for cohorts lacking independent biological replicates.
 
 ### Preregistration and independent audit
 
@@ -90,15 +90,15 @@ Among 23 IRI-positive and 17 IRI-negative paired patients in GSE151648, the betw
 
 ### Single-cell sparsity limits the proxy
 
-**Fig 3. Single-cell detection of the three core genes.** Left: percentage of cells with at least one detected core gene (12.6–22.1%). Right: percentage with all three detected (0.03–0.38%). Under such sparsity, whole-population z-scores are dominated by undetected values.
-
 Across three single-cell datasets (Fig 3), the fraction of cells with any of the three core genes detected ranged from 0.126 to 0.221, but simultaneous detection of all three occurred in only 0.03–0.38% of cells (GSE171539: 0.38%, 0.12% and 0.03% at pre-procurement, end-preservation and post-reperfusion; GSE189539: 0.10%; GSE315482: 0.17–0.35%). Under such sparsity, whole-population z-score distributions are dominated by undetected values; we therefore reported the expression-positive subset. Low co-detection can reflect dropout and sequencing depth as well as genuinely low transcript abundance, so these percentages are not a measure of pathway activity. Correlations between axis score and cell-type marker scores were small (approximately |ρ|<0.25) and are exploratory; they do not establish cell-type-specific pathway activity. These data indicate that a three-gene z-score proxy is poorly supported at single-cell resolution.
+
+**Fig 3. Single-cell detection of the three core genes.** Left: percentage of cells with at least one detected core gene (12.6–22.1%). Right: percentage with all three detected (0.03–0.38%). Under such sparsity, whole-population z-scores are dominated by undetected values.
 
 ### Preregistered out-of-sample hypotheses
 
 Table 3 summarises the four preregistered contrasts and their decisions.
 
-**Table 3. Preregistered out-of-sample hypotheses.** Effects are in z-score units; q values are Benjamini–Hochberg adjusted within the preregistered family.
+**Table 3. Preregistered out-of-sample hypotheses.** Effects are in z-score units. Each cohort had its own preregistered testing family of four tests (one primary endpoint plus three single-gene secondary endpoints); Benjamini–Hochberg q values are adjusted within that family only and are not comparable across cohorts or across other tables.
 
 | Hypothesis | Cohort / contrast | Preregistered prediction | Effect | 95% CI | Exact permutation p | BH q | Decision |
 |---|---|---|---:|---:|---:|---:|---|
@@ -139,19 +139,11 @@ In conclusion, a three-gene oxeiptosis transcriptional proxy is not reproducible
 
 ## Data Availability Statement
 
-All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628. Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository `oxeiptosis-hiri-proxy-reproducibility` (https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility; MIT licence; release tag v0.2.1). File-level SHA256 checksums for every deposited artifact are listed in MANIFEST.tsv at that tag; `scripts/verify_manifest.py` verifies them and the tag was checked from a clean clone. Raw GEO data are not redistributed because of size; all accession numbers and download URLs are recorded in the repository.
+All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628. Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository `oxeiptosis-hiri-proxy-reproducibility` (https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility; MIT licence; release tag v0.2.2). File-level SHA256 checksums for every deposited artifact are listed in MANIFEST.tsv at that tag; `scripts/verify_manifest.py` verifies them and the tag was checked from a clean clone. Raw GEO data are not redistributed because of size; all accession numbers and download URLs are recorded in the repository.
 
 ## Acknowledgments
 
 The author thanks the investigators who deposited the public datasets used in this study.
-
-## Competing Interests
-
-The author declares no competing interests.
-
-## Funding
-
-No specific funding was received for this work.
 
 ## References
 

@@ -35,13 +35,16 @@ def main() -> None:
         rec(f"caption:Table {i}", ">=1", str(n_caption), n_caption >= 1, str(MS.name))
     for path in sorted(FIGDIR.glob("*.png")):
         ok = path.stat().st_size > 10000
-        rec(f"asset:{path.name}", ">10 kB", str(path.stat().st_size), ok, str(path))
+        # relative, stable source path so re-running in a clean clone produces
+        # byte-identical output (MANIFEST integrity must survive reproduction)
+        rec(f"asset:{path.name}", ">10 kB", str(path.stat().st_size), ok,
+            f"submission/figures/{path.name}")
     for path in sorted(TABDIR.glob("*.tsv")):
         with path.open(encoding="utf-8", newline="") as fh:
             rows = list(csv.reader(fh, delimiter="\t"))
         ok = len(rows) >= 2 and all(len(r) == len(rows[0]) for r in rows)
         rec(f"asset:{path.name}", "consistent columns", f"{len(rows)} rows x {len(rows[0])} cols",
-            ok, str(path))
+            ok, f"submission/tables/{path.name}")
 
     # Table 1 must include all 11 cohorts and the GSE302628 row from preregistration.
     with (TABDIR / "table1_cohorts.tsv").open(encoding="utf-8", newline="") as fh:
@@ -80,7 +83,8 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"], delimiter="\t")
+        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"],
+                           delimiter="\t", lineterminator="\n")
         w.writeheader(); w.writerows(checks)
     n_pass = sum(1 for c in checks if c["status"] == "PASS")
     for c in checks:

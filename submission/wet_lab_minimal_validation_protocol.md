@@ -47,6 +47,7 @@
 - 损伤：血清 ALT/AST；肝组织 ROS（DHE 或 DCFH-DA）、MDA。
 - 经典炎症标志（与生信 sanity check 对齐）：Ccl2、Il1b、S100a8、S100a9 的 qPCR 或 ELISA，预期 IR 上调。
 - Nrf2 通路对照：Nqo1、Hmox1 mRNA 或蛋白，用于区分 oxeiptosis 与 Nrf2 抗氧化反应。
+- 可选的特异性与排除对照（非最小方案必需）：PARP1/PAR 与核 AIF 用于排除 parthanatos；S116A（不可磷酸化）与 S116D（模拟去磷酸化）AIFM1 救援构建用于验证 Ser116 位点的因果性；Nrf2/PGAM5 功能对照用于区分抗氧化反应与 oxeiptosis。所得功能读数（细胞活力/死亡）须与 p-AIFM1、Co-IP 一致才可下结论。
 
 ## 4. 统计与判定规则（先于实验冻结）
 
