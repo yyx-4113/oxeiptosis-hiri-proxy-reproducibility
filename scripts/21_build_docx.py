@@ -28,7 +28,7 @@ from docx.shared import Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
+MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.5.md"
 SOURCE = (PROJECT / MANUSCRIPT_NAME
           if (PROJECT / MANUSCRIPT_NAME).exists()
           else ROOT / "manuscript" / MANUSCRIPT_NAME)

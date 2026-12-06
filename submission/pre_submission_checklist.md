@@ -4,14 +4,14 @@
 
 ## 1. 稿件本体
 
-- [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.4.md`（文件名 51 字符，≤60）
-- [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.4.docx`（由 `scripts/21_build_docx.py` 从 md 重建，不再手工生成）
-- [x] 摘要 299 词（≤300，按稿件审计脚本词数规则），摘要内无引文；post hoc 队列已在摘要中声明，不只在 Results
+- [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.5.md`（文件名 51 字符，≤60）
+- [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.5.docx`（由 `scripts/21_build_docx.py` 从 md 重建，不再手工生成）
+- [x] 摘要 300 词（≤300，按稿件审计脚本词数规则），摘要内无引文；post hoc 队列已在摘要中声明，不只在 Results
 - [x] 正文 Fig 1–4 / Table 1–4 已按首次引用升序出现；图注与表格在正文内
-- [x] Vancouver 引用 12 条，逐条含年份;卷(期):页（2026-12-06 经 PubMed esummary 核实；审计脚本新增 `references_complete` 门禁）
+- [x] Vancouver 引用 12 条，逐条含年份;卷(期):页；第 7 轮把 [3] 的 2026 更正为 2025（PubMed `pubdate`=2025、卷 16、DOI 均一致），核验表 `data/manifest/reference_verification.tsv` 随仓库分发，门禁 `reference_years_match_pubmed` 从该表派生期望值
 - [x] 作者无 MD/PhD/MS 头衔；单位全称正确
 - [x] Data Availability 为实名仓库 URL + tag，无 "available on request"
-- [x] 数字审计 `15_manuscript_audit.py` **75/75 PASS**（含 Study 4 的数值/标签/样本核算/预注册哈希 5 项门禁；IRI 分层 CI 与 release tag 改为派生式，不再硬编码）
+- [x] 数字审计 `15_manuscript_audit.py` **78/78 PASS**（含 Study 4 的数值/标签/样本核算/预注册哈希，以及第 7 轮新增的 S4 可重跑性、最大变化派生、引用年份核验 3 项门禁；IRI 分层 CI 与 release tag 均为派生式）
 - [x] 图表/资产审计 `18_submission_assets_audit.py` **36/36 PASS**（Table 1 现 13 行、Table 3 含 H4a/H4b 且逐行回溯产物、Table 4 为 8 条、DOCX 可重建性/行号/表格数）
 - [x] 空间分析已落实：GSE315482 的 4 张 Visium 切片 spot 层面共检出率 3.3–7.2%，摘要/结果/图 3 三处一致；2 个无上载矩阵的 scRNA 样本已在 Methods 与 Table 1 披露
 
@@ -39,8 +39,9 @@
 - [x] **tag v0.2.3（同行评审第 1 轮后）**：修复 MANIFEST CRLF/LF 字节不一致；纳入独立种子 CI 重算、预注册决策说明、Human Participants Checklist、同行评审台账。
 - [x] **tag v0.3.0（第 5 轮编辑审核后）**：新增空间 spot 层面分析表、bootstrap 稳健性表、DOCX 可重建脚本（21）、参考文献完整性门禁。
 - [x] **tag v0.4.0（第 6 轮：精度与样本量追问后）**：bootstrap **10,000 次升为主分析**（点估计不变，无区间跨零关系改变）；纳入 GSE228783 SuperSeries 的两个配对人体队列（GSE228781 69 样本/11 例、GSE228782 83 样本/21 例，共 152 样本）作为 **post hoc 扩展**，分析计划先哈希后跑；稿件升 v0.4，Data Availability/cover letter/本清单统一指向 v0.4.0。
+- [x] **tag v0.5.0（第 7 轮编辑审核后）**：S4 bootstrap precision 表改为脚本可重跑（历史 1,000 次 vs 主分析 10,000 次，列名与配置对齐）；参考文献 [3] 年份更正为 2025 并分发 PubMed 核验表；清理 Study 4 脚本死代码；摘要/结果措辞校准。稿件、cover letter、本清单统一指向 v0.5.0
 - [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
-- [ ] **提交当天：再次确认 v0.4.0 远端可访问、MANIFEST 在干净 clone 中全部 PASS（2026-12-06 已验 132/132，重建 DOCX 后仍 132/132 且工作区干净）**
+- [ ] **提交当天：再次确认 v0.5.0 远端可访问、MANIFEST 在干净 clone 中全部 PASS（第 7 轮验证结果见 `peer_review_round7.md`）**
 
 ## 5. Cover letter 与投稿系统填报
 
@@ -50,7 +51,7 @@
 - [ ] 文章类型选 **Research Article**
 - [ ] 系统课题分类建议：Bioinformatics and computational biology / Computational biology
 - [ ] 关键词建议：oxeiptosis; hepatic ischemia-reperfusion injury; transcriptional proxy; reproducibility; permutation test
-- [ ] 数据可用性栏填写仓库 URL + tag v0.4.0
+- [ ] 数据可用性栏填写仓库 URL + tag v0.5.0
 - [ ] 伦理栏填 "Not applicable; publicly available de-identified GEO data only"
 - [ ] 利益冲突：无；基金：无具体资助
 - [ ] Build PDF for Approval → 逐页核对行号、页码、图表顺序 → Approve

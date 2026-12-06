@@ -1,4 +1,4 @@
-dataset	metric	n_pairs	boot_n_primary	ci_low_primary	ci_high_primary	boot_n_stability	ci_low_stability	ci_high_stability	abs_delta_low	abs_delta_high	mean_diff
+dataset	metric	n_pairs	boot_n_historical	ci_low_historical	ci_high_historical	boot_n_primary	ci_low_primary	ci_high_primary	abs_delta_low	abs_delta_high	mean_diff
 GSE151648	z_KEAP1	40	1000	-1.333622	-0.843354	10000	-1.324421	-0.846004	0.009201	0.002649	-1.080457
 GSE151648	z_PGAM5	40	1000	-0.202645	0.305683	10000	-0.196088	0.309518	0.006557	0.003835	0.054052
 GSE151648	z_AIFM1	40	1000	-1.048412	-0.373208	10000	-1.025164	-0.357684	0.023248	0.015524	-0.687057

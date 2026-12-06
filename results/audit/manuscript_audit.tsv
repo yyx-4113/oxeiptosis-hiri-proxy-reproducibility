@@ -1,5 +1,5 @@
 item	expected	observed	status	source
-abstract_words_le_300	<=300	299	PASS	https://journals.plos.org/plosone/s/submission-guidelines
+abstract_words_le_300	<=300	300	PASS	https://journals.plos.org/plosone/s/submission-guidelines
 filename_le_60_chars	<=60	51	PASS	user convention
 no_graduate_title	none	[]	PASS	user convention
 forbidden:oxeiptosis+nuclear translocation	none	[]	PASS	concept correction + user convention
@@ -57,7 +57,7 @@ fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_rep
 fact:spatial_co_detect	present in both	MS=True SRC=True	PASS	results/tables/scrna_spatial_detection.tsv
 data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
 repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
-data_availability_tag	v0.4.0	present	PASS	central_config version
+data_availability_tag	v0.5.0	present	PASS	central_config version
 references_complete	12 entries, each year;volume(issue):pages	n=12 incomplete=[]	PASS	PLOS ONE Vancouver style
 h3_ci_contains_primary_effect	CI low < primary effect < CI high	-0.861 < -0.571 < 0.926 -> True	PASS	results/tables/gse302628_h3_results.tsv
 h3_caveat_stated	interval containment stated in manuscript	present	PASS	claim calibration (round 5)
@@ -74,3 +74,6 @@ study4_post_hoc_labelled	post hoc label in abstract, Table 1, Table 3	abstract=T
 study4_accessions_listed	GSE228781 and GSE228782 in Data Availability	present	PASS	data availability
 study4_patient_accounting	10 and 20 pairs; exclusions named	GSE228781=10,GSE228782=20	PASS	results/tables/study4_exclusions.tsv
 study4_prereg_hash	recorded hash equals current file	fa64be76ac41 vs fa64be76ac41	PASS	results/audit/prereg_study4_freeze.json
+bootstrap_stability_regenerable	primary column = config n=10000 and direction_consistency.tsv bounds	cells=10 ok=True	PASS	results/tables/bootstrap_stability.tsv
+bootstrap_largest_change_stated	manuscript states largest change 0.024	present	PASS	results/tables/bootstrap_stability.tsv
+reference_years_match_pubmed	12 refs match distributed PubMed verification	n=12 mismatches=[]	PASS	data/manifest/reference_verification.tsv

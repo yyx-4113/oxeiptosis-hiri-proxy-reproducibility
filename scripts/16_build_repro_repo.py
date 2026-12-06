@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 DEST = PROJECT / "repro_repo"
 REPO_URL = "https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility"
-MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
+MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.5.md"
 # Single source of truth for the release referenced by the manuscript DAS.
-RELEASE_TAG = "v0.4.0"
+RELEASE_TAG = "v0.5.0"
 
 COPY_FILES = [
     "config/central_config.json",
@@ -28,6 +28,8 @@ COPY_FILES = [
     "data/manifest/raw_sha256_study3.tsv",
     "data/manifest/gse315482_sample_accounting.tsv",
     "data/manifest/gpl13667_core_probes.tsv",
+    "data/manifest/reference_verification.tsv",
+    "submission/oxeiptosis-proxy-reproducibility_submission_v0.5.docx",
     "genesets/oxeiptosis_axis_human.gmt",
     "genesets/oxeiptosis_axis_mouse.gmt",
     "genesets/SHA256SUMS",
@@ -46,12 +48,12 @@ COPY_FILES = [
     "submission/peer_review_round1.md",
     "submission/peer_review_round5.md",
     "submission/peer_review_round6.md",
+    "submission/peer_review_round7.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
     ("submission/figures", "*.png"),
     ("submission/tables", "*.tsv"),
-    ("submission", "*.docx"),
     ("submission", "*_letter.md"),
     ("submission", "*_checklist.md"),
     ("submission", "wet_lab_*.md"),
@@ -165,7 +167,7 @@ No R packages are required for these stages.
 CITATION = """cff-version: 1.2.0
 message: "If you use these analysis artifacts, please cite the associated manuscript and this software release."
 title: "Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury"
-version: 0.4.0
+version: 0.5.0
 date-released: 2026-12-06
 license: MIT
 authors:
@@ -223,7 +225,7 @@ SOP = """# GitHub 归档操作手册（中文）
 ## 1. 仓库信息
 - 仓库名：`yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（kebab-case）
 - 默认分支：`main`
-- 当前稿件引用标签：`v0.4.0`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
+- 当前稿件引用标签：`v0.5.0`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
 - 本地构建源：`project/scripts/16_build_repro_repo.py`（从冻结产物复制，不重算）
 
 ## 2. 首次创建与发布

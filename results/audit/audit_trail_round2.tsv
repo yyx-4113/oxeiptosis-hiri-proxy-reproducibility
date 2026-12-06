@@ -11,7 +11,7 @@ C2 IRI n_neg	17	17	PASS
 C3 IRI between-group diff	-0.094218	-0.094218	PASS	
 C4 IRI Welch p	0.666022	0.666022	PASS	
 C5 IRI Mann-Whitney p	0.912855	0.912855	PASS	
-C6 IRI bootstrap CI overlap	(-0.533,0.283)	(-0.501,0.307)	PASS	different seed, 2000 vs 1000 draws -- intervals should overlap
+C6 IRI bootstrap CI overlap	(-0.533,0.283)	(-0.518,0.312)	PASS	different seed, 2000 vs 1000 draws -- intervals should overlap
 C7 IRI MC perm p (diff seed)	0.6761	0.6736	PASS	tolerance +/-0.0133 = 4x MC SE
 D1 report IRI axis diff	present	-0.094	PASS	
 D2 report IRI sample counts	present	23/17	PASS	

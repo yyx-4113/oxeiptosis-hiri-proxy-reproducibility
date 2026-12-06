@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.5.md"
 MS = (PROJECT / _MANUSCRIPT_NAME
       if (PROJECT / _MANUSCRIPT_NAME).exists()
       else ROOT / "manuscript" / _MANUSCRIPT_NAME)
@@ -86,7 +86,7 @@ def main() -> None:
     rec("table4:eight_recommendations", "8", str(n_recs), n_recs == 8, str(MS.name))
 
     # The submission DOCX must be regenerable from source and carry line numbers.
-    docx_path = ROOT / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.4.docx"
+    docx_path = ROOT / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.5.docx"
     size = docx_path.stat().st_size if docx_path.exists() else 0
     rec("docx:present", ">20 kB", str(size), docx_path.exists() and size > 20000,
         "scripts/21_build_docx.py")

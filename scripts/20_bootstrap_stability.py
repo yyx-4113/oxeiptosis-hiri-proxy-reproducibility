@@ -1,20 +1,20 @@
-"""Step 20 (review round 5, R1-A): bootstrap precision of the reported 95% CIs.
+"""Step 20 (rounds 5-7): precision of the reported 95% bootstrap intervals.
 
-The primary analysis uses 1,000 paired bootstrap resamples and is frozen. A
-reviewer objection to a four-round-old package was that 1,000 resamples give
-percentile bounds with non-trivial Monte Carlo error. Rather than rewrite the
-frozen analysis, this script quantifies that error: it recomputes every
-reported interval with 10,000 resamples drawn from the same per-metric seed
-stream and reports the largest change in any bound.
+Round 5 ran the primary analysis with 1,000 paired resamples and used this
+script to quantify Monte Carlo error by recomputing every interval with 10,000
+resamples. Round 6 made 10,000 the primary count; the 1,000-resample run is
+retained here as the *historical* comparison reported in S4 Table. Both
+streams use the same per-metric seed, so the historical 1,000 draws are a
+prefix of the primary 10,000 draws and only the extra replicates differ.
 
-Because the resampling stream is a function of the same seed and the same
-number of draws per replicate, the 1,000-resample sample is a prefix of the
-10,000-resample sample; the two intervals therefore differ only by the extra
-replicates, which is what makes the comparison interpretable.
+The primary count is read from central_config.json; the historical count is
+fixed at 1,000 because it describes the analysis actually run in round 5.
+Re-running this script under the shipped configuration therefore regenerates
+the shipped table (round 7, R7-1); no gate may hard-code a bound from it.
 
-Inputs are the frozen per-sample score tables (already audited against raw
-data); the paired differences are rebuilt with the same pairing rules as
-04_axis_score.py, imported rather than re-implemented.
+Inputs are the frozen per-sample score tables; paired differences are rebuilt
+with the same pairing rules as 04_axis_score.py, imported rather than
+re-implemented.
 
 Usage: python scripts/20_bootstrap_stability.py
 """
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load_config, path  # noqa: E402
 
 METRICS = ("z_KEAP1", "z_PGAM5", "z_AIFM1", "axis_score", "directional_proxy")
-STABILITY_N = 10000
+HISTORICAL_N = 1000  # round-5 primary; fixed historical fact, not a tunable threshold
 
 
 def load_module(name: str, filename: str):
@@ -98,20 +98,20 @@ def main() -> int:
             diff = np.array([values[post] - values[pre] for pre, post in pairs])
             key = f"{base_seed}|{dataset}|{metric}".encode("utf-8")
             seed = int.from_bytes(hashlib.sha256(key).digest()[:8], "big")
-            lo1, hi1 = ci(diff, boot_n, seed)
-            lo2, hi2 = ci(diff, STABILITY_N, seed)
+            lo_h, hi_h = ci(diff, HISTORICAL_N, seed)
+            lo_p, hi_p = ci(diff, boot_n, seed)
             rows_out.append({
                 "dataset": dataset,
                 "metric": metric,
                 "n_pairs": len(pairs),
+                "boot_n_historical": HISTORICAL_N,
+                "ci_low_historical": f"{lo_h:.6f}",
+                "ci_high_historical": f"{hi_h:.6f}",
                 "boot_n_primary": boot_n,
-                "ci_low_primary": f"{lo1:.6f}",
-                "ci_high_primary": f"{hi1:.6f}",
-                "boot_n_stability": STABILITY_N,
-                "ci_low_stability": f"{lo2:.6f}",
-                "ci_high_stability": f"{hi2:.6f}",
-                "abs_delta_low": f"{abs(lo2 - lo1):.6f}",
-                "abs_delta_high": f"{abs(hi2 - hi1):.6f}",
+                "ci_low_primary": f"{lo_p:.6f}",
+                "ci_high_primary": f"{hi_p:.6f}",
+                "abs_delta_low": f"{abs(lo_p - lo_h):.6f}",
+                "abs_delta_high": f"{abs(hi_p - hi_h):.6f}",
                 "mean_diff": f"{diff.mean():.6f}",
             })
 
@@ -128,8 +128,8 @@ def main() -> int:
                 key=lambda r: max(float(r["abs_delta_low"]), float(r["abs_delta_high"])))
     summary = {
         "table": "results/tables/bootstrap_stability.tsv",
+        "bootstrap_n_historical": HISTORICAL_N,
         "bootstrap_n_primary": boot_n,
-        "bootstrap_n_stability": STABILITY_N,
         "n_metric_cohort_cells": len(rows_out),
         "max_abs_ci_bound_change": round(max_delta, 4),
         "worst_cell": f"{worst['dataset']}/{worst['metric']}",

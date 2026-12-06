@@ -9,7 +9,9 @@ Design rules:
   - axis_score = mean(z(KEAP1), z(PGAM5), z(AIFM1)) -- no direction assumed.
   - directional_proxy = (z(AIFM1) - z(KEAP1) - z(PGAM5))/3 -- a priori assumption,
     reported only as sensitivity analysis.
-  - Bootstrap 1000 resamples of paired differences; seed from central config.
+  - Bootstrap resamples of paired differences; count read from
+    central_config.json (1,000 in round 5, 10,000 in round 6 onward); seed from
+    the same config, with a distinct derived seed per metric and dataset.
 """
 
 from __future__ import annotations

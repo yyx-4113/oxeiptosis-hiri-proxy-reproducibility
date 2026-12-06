@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.5.md"
 # Works both in the source project (manuscript at project parent) and in a clean
 # clone of repro_repo (manuscript copied into ROOT/manuscript/).
 MANUSCRIPT = (PROJECT / _MANUSCRIPT_NAME
@@ -271,6 +271,66 @@ def main() -> None:
     rec("study4_prereg_hash", "recorded hash equals current file",
         f"{freeze['prereg_sha256'][:12]} vs {real[:12]}",
         freeze["prereg_sha256"] == real, "results/audit/prereg_study4_freeze.json")
+
+    # 14. Round 7: the S4 bootstrap-precision table must be regenerable under
+    # the shipped configuration. Expectations are derived from the primary
+    # artifact and from config, never from a hard-coded bound.
+    with (ROOT / "results/tables/bootstrap_stability.tsv").open(encoding="utf-8",
+                                                                 newline="") as fh:
+        boot_rows = list(csv.DictReader(fh, delimiter="\t"))
+    with (ROOT / "results/tables/direction_consistency.tsv").open(encoding="utf-8",
+                                                                   newline="") as fh:
+        cons_rows = {(r["dataset"], r["metric"]): r
+                     for r in csv.DictReader(fh, delimiter="\t")}
+    boot_n_cfg = int(cfg["analysis"]["bootstrap_n"])
+    boot_ok = True
+    deltas: list[float] = []
+    for br in boot_rows:
+        validation = br["dataset"] == "GSE12720"
+        cr = cons_rows.get(("GSE151648" if validation else br["dataset"], br["metric"]))
+        if cr is None:
+            boot_ok = False
+            continue
+        suffix = "_validation" if validation else ""
+        lo_exp = f"{float(cr['ci95_low' + suffix]):.6f}"
+        hi_exp = f"{float(cr['ci95_high' + suffix]):.6f}"
+        lo_h, hi_h = float(br["ci_low_historical"]), float(br["ci_high_historical"])
+        lo_p, hi_p = float(br["ci_low_primary"]), float(br["ci_high_primary"])
+        boot_ok &= (
+            int(br["boot_n_primary"]) == boot_n_cfg
+            and abs(float(br["ci_low_primary"]) - float(lo_exp)) < 2e-6
+            and abs(float(br["ci_high_primary"]) - float(hi_exp)) < 2e-6
+            and abs(abs(lo_p - lo_h) - float(br["abs_delta_low"])) < 1e-5
+            and abs(abs(hi_p - hi_h) - float(br["abs_delta_high"])) < 1e-5
+        )
+        deltas += [float(br["abs_delta_low"]), float(br["abs_delta_high"])]
+    rec("bootstrap_stability_regenerable",
+        f"primary column = config n={boot_n_cfg} and direction_consistency.tsv bounds",
+        f"cells={len(boot_rows)} ok={boot_ok}", boot_ok and len(boot_rows) == 10,
+        "results/tables/bootstrap_stability.tsv")
+    largest = f"{max(deltas):.3f}"
+    rec("bootstrap_largest_change_stated",
+        f"manuscript states largest change {largest}",
+        "present" if f"largest change {largest}" in ms_flat else "absent",
+        f"largest change {largest}" in ms_flat,
+        "results/tables/bootstrap_stability.tsv")
+
+    # 15. Round 7: reference years must match the distributed PubMed verification.
+    with (ROOT / "data/manifest/reference_verification.tsv").open(encoding="utf-8",
+                                                                    newline="") as fh:
+        ref_rows = list(csv.DictReader(fh, delimiter="\t"))
+    bad_refs = []
+    for rv in ref_rows:
+        line = next((l for l in ref_lines if l.startswith(rv["ref_no"] + ". ")), "")
+        vol = f"{rv['volume']}({rv['issue']})" if rv["issue"] else rv["volume"]
+        expected = f"{rv['pubdate_year']};{vol}:{rv['pages']}"
+        pmid_ok = "PMID:" not in line or f"PMID: {rv['pmid']}" in line
+        if not line or norm(expected) not in norm(line) or not pmid_ok:
+            bad_refs.append(rv["ref_no"])
+    rec("reference_years_match_pubmed", "12 refs match distributed PubMed verification",
+        f"n={len(ref_rows)} mismatches={bad_refs}",
+        len(ref_rows) == 12 and not bad_refs,
+        "data/manifest/reference_verification.tsv")
 
     AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:

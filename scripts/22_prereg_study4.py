@@ -140,9 +140,7 @@ def patient_pairs(meta: list[dict], acc: str, axis: dict[str, np.ndarray],
                 reason = ("baseline only" if tp and 0.0 in tp and len(times) < 2
                           else "no baseline sample")
                 excluded.append({"subseries": acc, "patient": pat, "reason": reason,
-                                 "labels": ";".join(sorted(tp.get(0.0, []) and ["0"] or [])
-                                                    ) if False else
-                                 ";".join(str(int(x)) for x in times) or "none"})
+                                 "labels": ";".join(str(int(x)) for x in times) or "none"})
             continue
         base = float(np.mean(tp[times[0]]))
         end = float(np.mean(tp[times[-1]]))
@@ -210,10 +208,11 @@ def main() -> int:
                                              if time_value(meta[i].get("time point", ""), acc) == t]))
                 gd.append(vals[times[-1]] - vals[times[0]])
             gd = np.array(gd)
+            ci_gd = boot_ci(gd, seed0 + 2)
             per_gene_rows.append({"subseries": acc, "gene": gene, "n_patients": len(gd),
                                   "mean_change": round(float(gd.mean()), 6),
-                                  "ci95_low": round(boot_ci(gd, seed0 + 2)[0], 6),
-                                  "ci95_high": round(boot_ci(gd, seed0 + 2)[1], 6),
+                                  "ci95_low": round(ci_gd[0], 6),
+                                  "ci95_high": round(ci_gd[1], 6),
                                   "p_wilcoxon": round(float(stats.wilcoxon(gd).pvalue), 8)})
         # sensitivity: CRC Met only
         crc = [p for p in pats
@@ -221,11 +220,11 @@ def main() -> int:
                       for i, m in enumerate(meta) if m.get("patient") == p)]
         if len(crc) >= 5:
             dc = np.array([pairs[p][1] - pairs[p][0] for p in crc])
-            pc, _ = exact_signflip(dc) if len(dc) <= 20 else (float("nan"), 0)
+            ci_crc = boot_ci(dc, seed0 + 3)
             per_gene_rows.append({"subseries": acc, "gene": "SENS_CRC_Met", "n_patients": len(dc),
                                   "mean_change": round(float(dc.mean()), 6),
-                                  "ci95_low": round(boot_ci(dc, seed0 + 3)[0], 6),
-                                  "ci95_high": round(boot_ci(dc, seed0 + 3)[1], 6),
+                                  "ci95_low": round(ci_crc[0], 6),
+                                  "ci95_high": round(ci_crc[1], 6),
                                   "p_wilcoxon": round(float(stats.wilcoxon(dc).pvalue), 8)})
     # BH across the two subseries
     pv = np.array([r["p_exact_signflip"] for r in results])
@@ -297,7 +296,6 @@ def main() -> int:
               "post hoc extension, not as part of the frozen H1-H3 set."]
     (ROOT / "results/study4_prereg_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    ms = ROOT.parent / "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
     freeze = {"prereg_sha256": hashlib.sha256(
         (ROOT / "preregistration/preregistration_study4.md").read_bytes()).hexdigest()}
     (AUD / "prereg_study4_freeze.json").write_text(json.dumps(freeze, indent=2) + "\n", encoding="utf-8")
