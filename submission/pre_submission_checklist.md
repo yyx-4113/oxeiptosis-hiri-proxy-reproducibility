@@ -16,7 +16,7 @@
 
 ### 提交前必须人工完成的一项
 
-- [ ] **连续行号**：当前 DOCX 已有双倍行距、单栏、页码、标题层级与表格，但本地工具链不提供"连续行号"写入接口。请在 Word/WPS 打开 DOCX → 布局 → 行号 → 连续（Layout → Line Numbers → Continuous）→ 保存。PLOS ONE 投稿指南原文要求 "Include page numbers and line numbers in the manuscript file. Use continuous line numbers (do not restart the numbering on each page)."（2026-12-06 核实）
+- [x] **连续行号（2026-12-06 已完成）**：DOCX 的 `word/document.xml` 中 `<w:sectPr>` 写入 `<w:lnNumType w:countBy="1" w:start="1" w:restart="continuous"/>`，由 `scripts/19_add_line_numbers.py` 生成并验证幂等；除该节点外所有 zip 成员逐字节不变。脚本写入的是 Word 原生"布局 → 行号 → 连续"对应字段，Word/WPS 打开即显示连续行号。PLOS ONE 原文要求 "Include page numbers and line numbers in the manuscript file. Use continuous line numbers (do not restart the numbering on each page)."（2026-12-06 核实）。**投稿前请在 Word 中目视确认首页与末页行号连续。**
 
 ## 2. 图与表上传方式
 
@@ -34,10 +34,10 @@
 ## 4. 仓库与版本
 
 - [x] 仓库：`https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（public）
-- [x] tag v0.1.0：分析产物；v0.1.1：加入 Fig 1–4、Table 1–4；v0.1.2：统一稿件 Data Availability 的版本引用
-- [x] MANIFEST 105 文件，v0.1.2 本地 105/105 PASS
+- [x] tag v0.1.0：分析产物；v0.1.1：加入 Fig 1–4、Table 1–4；v0.1.2：统一稿件 Data Availability 的版本引用；v0.1.3：最终投稿快照（稿件引用的 tag，不改动）。v0.1.0 全程未被覆盖（tag 对象 `13bb191a…` / commit `4440eca…`）。
+- [x] main 分支增量（不升 tag）：`6b4a622` 补入 `figures_tables_for_manuscript.md`；后续补入 `19_add_line_numbers.py` 与带连续行号的 DOCX。MANIFEST 现为 111 文件、本地 111/111 PASS（SHA256 `5be2d7dd…`）；**稿件 Data Availability 仍指向 v0.1.3，不随 main 增量改变**。
 - [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
-- [ ] 提交当天：再次确认 v0.1.2 远端可访问、MANIFEST 可下载
+- [ ] 提交当天：再次确认 v0.1.3 远端可访问、MANIFEST 可下载
 
 ## 5. Cover letter 与投稿系统填报
 
