@@ -35,9 +35,9 @@
 
 - [x] 仓库：`https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（public）
 - [x] tag v0.1.0：分析产物；v0.1.1：图表；v0.1.2/v0.1.3：版本引用统一。全部 v0.1.x **保留不覆盖**（v0.1.0 tag 对象 `13bb191a…` / commit `4440eca…`）。
-- [x] **tag v0.2.0（同行评审第一轮后）**：修复 MANIFEST CRLF/LF 字节不一致（`16_build_repro_repo.py` 现将全部文本产物规范化为 LF 后再算哈希）；纳入独立种子 CI 重算、预注册决策说明、Human Participants Checklist、同行评审台账。稿件 Data Availability 与 cover letter 均指向 v0.2.0。
+- [x] **tag v0.2.1（同行评审第一轮后）**：修复 MANIFEST CRLF/LF 字节不一致（`16_build_repro_repo.py` 现将全部文本产物规范化为 LF 后再算哈希）；纳入独立种子 CI 重算、预注册决策说明、Human Participants Checklist、同行评审台账。稿件 Data Availability 与 cover letter 均指向 v0.2.1。
 - [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
-- [ ] **提交当天：再次确认 v0.2.0 远端可访问、MANIFEST 在干净 clone 中全部 PASS**
+- [ ] **提交当天：再次确认 v0.2.1 远端可访问、MANIFEST 在干净 clone 中全部 PASS**
 
 ## 5. Cover letter 与投稿系统填报
 
@@ -47,7 +47,7 @@
 - [ ] 文章类型选 **Research Article**
 - [ ] 系统课题分类建议：Bioinformatics and computational biology / Computational biology
 - [ ] 关键词建议：oxeiptosis; hepatic ischemia-reperfusion injury; transcriptional proxy; reproducibility; permutation test
-- [ ] 数据可用性栏填写仓库 URL + tag v0.2.0
+- [ ] 数据可用性栏填写仓库 URL + tag v0.2.1
 - [ ] 伦理栏填 "Not applicable; publicly available de-identified GEO data only"
 - [ ] 利益冲突：无；基金：无具体资助
 - [ ] Build PDF for Approval → 逐页核对行号、页码、图表顺序 → Approve
