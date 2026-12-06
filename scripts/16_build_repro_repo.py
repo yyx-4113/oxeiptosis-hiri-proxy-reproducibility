@@ -309,7 +309,7 @@ def main() -> None:
     rows = []
     for p in sorted(x for x in DEST.rglob("*") if x.is_file()):
         rel = p.relative_to(DEST).as_posix()
-        if rel == "MANIFEST.tsv":
+        if rel == "MANIFEST.tsv" or ".git" in rel.split("/"):
             continue
         rows.append((rel, str(p.stat().st_size), hashlib.sha256(p.read_bytes()).hexdigest()))
     with (DEST / "MANIFEST.tsv").open("w", encoding="utf-8", newline="") as fh:
