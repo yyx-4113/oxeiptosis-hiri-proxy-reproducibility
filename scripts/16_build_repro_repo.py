@@ -26,6 +26,7 @@ COPY_FILES = [
     "data/manifest/geo_audit_report.md",
     "data/manifest/raw_sha256_study2.tsv",
     "data/manifest/raw_sha256_study3.tsv",
+    "data/manifest/gse315482_sample_accounting.tsv",
     "genesets/oxeiptosis_axis_human.gmt",
     "genesets/oxeiptosis_axis_mouse.gmt",
     "genesets/SHA256SUMS",

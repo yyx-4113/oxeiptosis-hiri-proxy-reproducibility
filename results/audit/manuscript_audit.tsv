@@ -62,5 +62,5 @@ references_complete	12 entries, each year;volume(issue):pages	n=12 incomplete=[]
 h3_ci_contains_primary_effect	CI low < primary effect < CI high	-0.861 < -0.571 < 0.926 -> True	PASS	results/tables/gse302628_h3_results.tsv
 h3_caveat_stated	interval containment stated in manuscript	present	PASS	claim calibration (round 5)
 composite_contribution	KEAP1 share ~0.63 stated as 63%	share=0.631; manuscript_pct=True	PASS	results/tables/direction_consistency.tsv
-gse315482_accounting	10 GEO samples; 2 without deposited data	n_samples=10 n_without_data=2	PASS	data/raw/geo_soft/GSE315482_gsm.soft.txt
+gse315482_accounting	10 GEO samples; 2 without deposited data	n_samples=10 n_without_data=2 soft_cross_check=True	PASS	data/manifest/gse315482_sample_accounting.tsv
 spatial_artifact_backs_claim	4 sections, all-core range 3.3-7.2%	n=4 range=0.0331-0.0722	PASS	results/tables/scrna_spatial_detection.tsv

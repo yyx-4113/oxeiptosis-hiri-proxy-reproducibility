@@ -1,0 +1,11 @@
+gsm	title	cell_type	treatment	deposited_matrix	file
+GSM9429339	Sham_1 single-cell RNA-seq library	CD45+ immune cells	sham operation	yes	GSM9429339_liver_SedSham_rep1_feature_bc_matrix.tar.gz
+GSM9429340	Sham_2 single-cell RNA-seq library	CD45+ immune cells	sham operation	yes	GSM9429340_liver_SedSham_rep2_feature_bc_matrix.tar.gz
+GSM9429341	SedIR_1 single-cell RNA-seq library	CD45+ immune cells	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	yes	GSM9429341_liver_SedIR_rep1_feature_bc_matrix.tar.gz
+GSM9429342	SedIR_2 single-cell RNA-seq library	CD45+ immune cells	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	yes	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz
+GSM9429343	SedIR_3 single-cell RNA-seq library	CD45+ immune cells	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	no	
+GSM9429344	SedIR_4 single-cell RNA-seq library	CD45+ immune cells	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	no	
+GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	tissue section	sham operation	yes	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5
+GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	tissue section	sham operation	yes	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5
+GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	tissue section	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	yes	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5
+GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	tissue section	ischemia-reperfusion injury (60min ischemia/6h reperfusion)	yes	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5

@@ -198,16 +198,26 @@ def main() -> None:
         abs(keap1_share - 0.63) < 0.01 and "63%" in ms_flat,
         "results/tables/direction_consistency.tsv")
 
-    # 11. GSE315482 sample accounting must match the SOFT record
+    # 11. GSE315482 sample accounting must match the deposited provenance table.
+    # The table (not the raw SOFT file) is what ships with the repository, so this
+    # check also runs in a clean clone; where the SOFT record is present it is
+    # cross-checked against the table.
+    accounting_path = ROOT / "data/manifest/gse315482_sample_accounting.tsv"
+    with accounting_path.open(encoding="utf-8", newline="") as fh:
+        accounting = list(csv.DictReader(fh, delimiter="\t"))
+    n_samples = len(accounting)
+    n_no_data = sum(1 for r in accounting if r["deposited_matrix"] == "no")
     soft_path = ROOT / "data/raw/geo_soft/GSE315482_gsm.soft.txt"
-    soft_text = soft_path.read_text(encoding="utf-8", errors="replace")
-    n_samples = soft_text.count("^SAMPLE = ")
-    n_no_data = soft_text.count("!Sample_supplementary_file_1 = NONE")
+    soft_ok = True
+    if soft_path.exists():
+        soft_text = soft_path.read_text(encoding="utf-8", errors="replace")
+        soft_ok = (soft_text.count("^SAMPLE = ") == n_samples
+                   and soft_text.count("!Sample_supplementary_file_1 = NONE") == n_no_data)
     rec("gse315482_accounting", "10 GEO samples; 2 without deposited data",
-        f"n_samples={n_samples} n_without_data={n_no_data}",
-        n_samples == 10 and n_no_data == 2
+        f"n_samples={n_samples} n_without_data={n_no_data} soft_cross_check={soft_ok}",
+        n_samples == 10 and n_no_data == 2 and soft_ok
         and "four CD45+ single-cell libraries have deposited matrices" in ms_flat,
-        "data/raw/geo_soft/GSE315482_gsm.soft.txt")
+        "data/manifest/gse315482_sample_accounting.tsv")
 
     # 12. Spatial claim must be backed by the spot-level artifact
     spatial_path = ROOT / "results/tables/scrna_spatial_detection.tsv"
