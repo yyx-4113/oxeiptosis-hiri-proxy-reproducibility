@@ -1,9 +1,9 @@
 upload_order	filename	plos_label	description	bytes	sha256
-1	S1_Table_audit_trails.tsv	S1 Table	Complete audit trails from all analysis rounds plus spot-level spatial detection	71078	2417c13c95bbc756c9fcea88bbdfc4d63b92beb3e0aa97cb9d90163cfba9313d
+1	S1_Table_audit_trails.tsv	S1 Table	Complete audit trails from all analysis rounds plus spot-level spatial detection	54724	e31a31fb7177ac4ef985e91745a7491f59ff529fd59d8f05402bab90de9edb63
 2	S2_Table_probe_selection.tsv	S2 Table	Probe selection for GPL570 and GPL5759	1271	d6d2131280f2b77ae7ce40b1cd3977912f0de412e01421ec4721d6eb72bbdae9
 3	S3_Table_scrna_marker_correlations.tsv	S3 Table	Full single-cell marker correlation results	3838	380027e0a9b62e2fbdf2339f8e8544182e42b154bd341a4cef9be93b25faf0fb
 4	S4_Table_bootstrap_precision.tsv	S4 Table	Historical 1,000 vs primary 10,000-resample bootstrap bounds	1171	a5d2060dab3f70603a45e586abce41d46623a3283a62f70f7ae535b8a2171689
 5	S5_Table_study4.tsv	S5 Table	Study 4 probe mapping, exclusions, paired results, per-gene and CRC sensitivity	4559	bc8a0e0f47a70d8135cf230b6b183ea37839d28b0b360e29bb814b0d24ecaeb0
 6	S1_File_preregistration_and_decisions.md	S1 File	Frozen preregistration and decision documents with SHA256 checksums	17818	c9032cf06fb9fa60ad871619eb97e4e550c9c9567ca08054107279aa5da8e6f4
-7	S2_File_analysis_scripts.zip	S2 File	Analysis scripts, central configuration and gene-set provenance	105043	1e2052f91f0a450e539ca1d0a2fd16a9e610b69b2081c7331cdb8cbb9f48c3c4
+7	S2_File_analysis_scripts.zip	S2 File	Analysis scripts, central configuration and gene-set provenance	105827	e0c555b3d7648fa5b8828305b320f11faa5f985dc55b505faadf28e19955ba83
 8	S3_File_human_participants_checklist.md	S3 File	PLOS ONE Human Participants Research Checklist	1591	de72c8dcbdc0b691bd0b08ec372dd5409cd8c899150c0d92c54b62e138f6159b

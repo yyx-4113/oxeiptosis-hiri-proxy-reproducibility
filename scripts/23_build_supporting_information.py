@@ -32,8 +32,10 @@ AUDIT_FILES = (
     "audit_trail_study3_audit.tsv",
     "independent_check.tsv",
     "figures_tables_audit.tsv",
-    "manuscript_audit.tsv",
-    "submission_assets_audit.tsv",
+    # Quality-gate report tables (manuscript_audit.tsv and
+    # submission_assets_audit.tsv) are deliberately excluded: they record the
+    # gate outcome for this upload package itself, so including them would
+    # make the derived S1 Table change when the package is re-verified.
 )
 AUDIT_JSON = ("prereg_study4_freeze.json", "study4_audit.json")
 PREREG_FILES = (
