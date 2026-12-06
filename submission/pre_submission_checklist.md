@@ -12,7 +12,7 @@
 - [x] 作者无 MD/PhD/MS 头衔；单位全称正确
 - [x] Data Availability 为实名仓库 URL + tag，无 "available on request"
 - [x] 数字审计 `15_manuscript_audit.py` **78/78 PASS**（含 Study 4 的数值/标签/样本核算/预注册哈希，以及第 7 轮新增的 S4 可重跑性、最大变化派生、引用年份核验 3 项门禁；IRI 分层 CI 与 release tag 均为派生式）
-- [x] 图表/资产审计 `18_submission_assets_audit.py` **36/36 PASS**（Table 1 现 13 行、Table 3 含 H4a/H4b 且逐行回溯产物、Table 4 为 8 条、DOCX 可重建性/行号/表格数）
+- [x] 图表/资产审计 `18_submission_assets_audit.py` **41/41 PASS**（Table 1 现 13 行、Table 3 含 H4a/H4b 且逐行回溯产物、Table 4 为 8 条、DOCX 可重建性/行号/表格数，及第 8 轮新增的两条重建确定性门禁）
 - [x] 空间分析已落实：GSE315482 的 4 张 Visium 切片 spot 层面共检出率 3.3–7.2%，摘要/结果/图 3 三处一致；2 个无上载矩阵的 scRNA 样本已在 Methods 与 Table 1 披露
 
 ### 提交前必须人工完成的一项
