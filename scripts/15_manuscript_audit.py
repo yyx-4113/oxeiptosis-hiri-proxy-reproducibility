@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.md"
 # Works both in the source project (manuscript at project parent) and in a clean
 # clone of repro_repo (manuscript copied into ROOT/manuscript/).
 MANUSCRIPT = (PROJECT / _MANUSCRIPT_NAME
@@ -68,8 +68,8 @@ def main() -> None:
     # CI anchors are derived from the authoritative table, never hard-coded:
     # a hard-coded expectation would "protect" a stale number after a recompute.
     with (ROOT / "results/tables/direction_consistency.tsv").open(encoding="utf-8") as fh:
-        axis_row = next(r for r in csv.DictReader(fh, delimiter="\t")
-                        if r["metric"] == "axis_score")
+        consistency = {r["metric"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    axis_row = consistency["axis_score"]
 
     def fmt_ci(key: str) -> str:
         return f"{float(axis_row[key]):.3f}"
@@ -142,6 +142,7 @@ def main() -> None:
         ("n_iri_neg", "17 IRI-negative", "results/iri_severity_report.md", "17 对 IRI-"),
         ("scrna_co_detect", "0.03–0.38%", "results/scrna_localization_report.md", "0.0003"),
         ("gse302628_n", "6 sham, 6 IR, 6 IR plus oridonin", "results/study3_prereg_report.md", "6 sham / 6 IR / 6 IR-Ori"),
+        ("spatial_co_detect", "3.3–7.2%", "results/tables/scrna_spatial_detection.tsv", "0.033"),
     ]
     for label, ms_val, src_rel, src_val in facts:
         if src_rel not in src_cache:
@@ -159,9 +160,66 @@ def main() -> None:
     rec("repo_creation_warning_removed", "draft note absent",
         "absent" if "repository must be created" not in ms else "present",
         "repository must be created" not in ms, "honesty guard: repository released")
-    rec("data_availability_tag", "v0.2.3",
-        "present" if "release tag v0.2.3" in ms else "absent",
-        "release tag v0.2.3" in ms, "versioned repository artifact")
+    rec("data_availability_tag", "v0.3.0",
+        "present" if "release tag v0.3.0" in ms else "absent",
+        "release tag v0.3.0" in ms, "versioned repository artifact")
+
+    # 8. Reference completeness (PLOS ONE Vancouver: year;volume(issue):pages)
+    refs_block = ms.split("## References")[1].split("## Supporting Information")[0]
+    ref_lines = [line.strip() for line in refs_block.split("\n")
+                 if re.match(r"^\d+\.\s", line.strip())]
+    incomplete = [line.split(".")[0] for line in ref_lines
+                  if not re.search(r"\d{4};\s*\d+(\(\d+\))?:\s*[0-9eE\u2013-]+", norm(line))]
+    rec("references_complete", "12 entries, each year;volume(issue):pages",
+        f"n={len(ref_lines)} incomplete={incomplete}",
+        len(ref_lines) == 12 and not incomplete, "PLOS ONE Vancouver style")
+
+    # 9. Claim calibration: the out-of-sample interval must be shown to contain
+    # the primary-cohort effect, otherwise the null is over-read as absence.
+    primary_effect = float(axis_row["mean_post_minus_pre"])
+    with (ROOT / "results/tables/gse302628_h3_results.tsv").open(encoding="utf-8") as fh:
+        h3_row = next(r for r in csv.DictReader(fh, delimiter="\t")
+                      if r["metric"] == "axis_score")
+    h3_low, h3_high = float(h3_row["ci95_low"]), float(h3_row["ci95_high"])
+    contains = h3_low < primary_effect < h3_high
+    rec("h3_ci_contains_primary_effect", "CI low < primary effect < CI high",
+        f"{h3_low:.3f} < {primary_effect:.3f} < {h3_high:.3f} -> {contains}",
+        contains, "results/tables/gse302628_h3_results.tsv")
+    rec("h3_caveat_stated", "interval containment stated in manuscript",
+        "present" if "still contains the primary-cohort effect" in ms_flat else "absent",
+        "still contains the primary-cohort effect" in ms_flat, "claim calibration (round 5)")
+
+    # 10. Composite is not independent evidence: KEAP1 share of the summed change
+    gene_total = sum(float(consistency[m]["mean_post_minus_pre"])
+                     for m in ("z_KEAP1", "z_PGAM5", "z_AIFM1"))
+    keap1_share = float(consistency["z_KEAP1"]["mean_post_minus_pre"]) / gene_total
+    rec("composite_contribution", "KEAP1 share ~0.63 stated as 63%",
+        f"share={keap1_share:.3f}; manuscript_pct={'63%' in ms_flat}",
+        abs(keap1_share - 0.63) < 0.01 and "63%" in ms_flat,
+        "results/tables/direction_consistency.tsv")
+
+    # 11. GSE315482 sample accounting must match the SOFT record
+    soft_path = ROOT / "data/raw/geo_soft/GSE315482_gsm.soft.txt"
+    soft_text = soft_path.read_text(encoding="utf-8", errors="replace")
+    n_samples = soft_text.count("^SAMPLE = ")
+    n_no_data = soft_text.count("!Sample_supplementary_file_1 = NONE")
+    rec("gse315482_accounting", "10 GEO samples; 2 without deposited data",
+        f"n_samples={n_samples} n_without_data={n_no_data}",
+        n_samples == 10 and n_no_data == 2
+        and "four CD45+ single-cell libraries have deposited matrices" in ms_flat,
+        "data/raw/geo_soft/GSE315482_gsm.soft.txt")
+
+    # 12. Spatial claim must be backed by the spot-level artifact
+    spatial_path = ROOT / "results/tables/scrna_spatial_detection.tsv"
+    with spatial_path.open(encoding="utf-8") as fh:
+        spatial_rows = list(csv.DictReader(fh, delimiter="\t"))
+    spatial_min = min(float(r["frac_spots_all_core"]) for r in spatial_rows)
+    spatial_max = max(float(r["frac_spots_all_core"]) for r in spatial_rows)
+    rec("spatial_artifact_backs_claim", "4 sections, all-core range 3.3-7.2%",
+        f"n={len(spatial_rows)} range={spatial_min:.4f}-{spatial_max:.4f}",
+        len(spatial_rows) == 4 and spatial_min > 0.03 and spatial_max < 0.073
+        and "3.3-7.2% of spatial spots" in ms_flat,
+        "results/tables/scrna_spatial_detection.tsv")
 
     AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:

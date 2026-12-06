@@ -83,7 +83,7 @@ box(0.2, 3.0, 3.2, 1.5,
     "Frozen three-gene GMT\nKEAP1 / PGAM5 / AIFM1\nHuman + mouse Ensembl IDs\nSHA256 sealed", "#FEF9E7", 9)
 arrow(1.8, 5.4, 1.8, 4.5)
 box(4.3, 6.0, 3.1, 1.1, "Stream 1\nDirection consistency\nGSE151648 vs GSE12720", "#E8F8F5", 9)
-box(4.3, 4.5, 3.1, 1.1, "Stream 2\nSeverity / age / IRF8 / scRNA\nIRI+, age interaction, cKO", "#E8F8F5", 9)
+box(4.3, 4.5, 3.1, 1.1, "Stream 2\nSeverity / age / IRF8 / scRNA / spatial\nIRI+, age interaction, cKO", "#E8F8F5", 9)
 box(4.3, 3.0, 3.1, 1.1, "Stream 3\nPreregistered out-of-sample\nH1 GSE279693, H2 GSE14951,\nH3 GSE302628", "#E8F8F5", 8.6)
 arrow(3.4, 6.1, 4.3, 6.55)
 arrow(3.4, 4.6, 4.3, 5.05)
@@ -94,7 +94,7 @@ arrow(7.4, 6.5, 8.4, 5.6)
 arrow(7.4, 5.0, 8.4, 5.2)
 arrow(7.4, 3.5, 8.4, 4.7)
 box(8.4, 1.2, 3.3, 1.4,
-    "Independent audit\n8/8 + 23/23 + 13/13 + 14/14 + 58/58 PASS\nMANIFEST SHA256", "#FDEDEC", 8.0)
+    "Independent audit\nseparate code paths\nclean-clone MANIFEST\nper-run gate table", "#FDEDEC", 8.0)
 arrow(10.05, 4.1, 10.05, 2.6)
 ax.text(6.0, 0.45, "RNA-level proxy only. Confirmatory readout requires p-AIFM1 Ser116 and KEAP1-PGAM5 Co-IP.",
         ha="center", fontsize=9, style="italic", color="#7B241C")
@@ -104,7 +104,7 @@ plt.close(fig)
 
 # ---------- Fig 2: forest plot ----------
 effects = [
-    ("Training: GSE151648 Post-Pre (n=40 pairs)", direction["axis_score"], "mean_post_minus_pre", "ci95_low", "ci95_high", "p_t_two_sided"),
+    ("Primary: GSE151648 Post-Pre (n=40 pairs)", direction["axis_score"], "mean_post_minus_pre", "ci95_low", "ci95_high", "p_t_two_sided"),
     ("External: GSE12720 Post-Pre (n=21 pairs)", direction["axis_score"], "mean_post_minus_pre_validation", "ci95_low_validation", "ci95_high_validation", "p_t_two_sided_validation"),
     ("Prereg H1: GSE279693 HFD x IRI interaction (n=3/group)", h1["axis_score"], "interaction_hfd_minus_nd", "ci95_low", "ci95_high", "p_exact_interaction"),
     ("Prereg H2: GSE14951 reperfused vs donor/normal (n=5 vs 10)", h2["axis_score"], "diff_reperfused_minus_base", "ci95_low", "ci95_high", "p_exact_permutation"),
@@ -131,7 +131,8 @@ fig.tight_layout()
 fig.savefig(FIGDIR / "fig2_forest.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
-# ---------- Fig 3: single-cell detection ----------
+# ---------- Fig 3: single-cell and spatial detection ----------
+spatial = read_tsv("scrna_spatial_detection.tsv")
 short = {"PP_pre-procurement": "GSE171539 pre-procurement",
          "EP_end-preservation": "GSE171539 end-preservation",
          "PR_post-reperfusion": "GSE171539 post-reperfusion",
@@ -142,20 +143,28 @@ for r in scrna:
     labels.append(lab)
     anyv.append(f(r["frac_cells_expressing_any_core"]) * 100)
     allv.append(f(r["frac_cells_expressing_all_core"]) * 100)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.2))
+fig, (ax1, ax2, ax3) = plt.subplots(
+    1, 3, figsize=(16.5, 5.2), gridspec_kw={"width_ratios": [1.45, 1.45, 1.0]})
 x = range(len(labels))
 ax1.bar(x, anyv, color="#5DADE2", edgecolor="#1B4F72")
 ax1.set_xticks(list(x)); ax1.set_xticklabels(labels, rotation=40, ha="right", fontsize=7.6)
 ax1.set_ylabel("Cells with >=1 core gene (%)"); ax1.set_ylim(0, 26)
-ax1.set_title("Any of KEAP1 / PGAM5 / AIFM1 detected")
+ax1.set_title("A  Single cells: any core gene detected")
 ax2.bar(x, allv, color="#F5B041", edgecolor="#7E5109")
 ax2.set_xticks(list(x)); ax2.set_xticklabels(labels, rotation=40, ha="right", fontsize=7.6)
 ax2.set_ylabel("Cells with all three core genes (%)"); ax2.set_ylim(0, 0.42)
-ax2.set_title("All three core genes co-detected")
-for a in (ax1, ax2):
+ax2.set_title("B  Single cells: all three co-detected")
+sp_labels = [f"GSE315482 {r['group']}\n{r['sample']}" for r in spatial]
+sp_vals = [f(r["frac_spots_all_core"]) * 100 for r in spatial]
+ax3.bar(range(len(spatial)), sp_vals, color="#A9DFBF", edgecolor="#145A32")
+ax3.set_xticks(range(len(spatial))); ax3.set_xticklabels(sp_labels, rotation=40, ha="right", fontsize=7.0)
+ax3.set_ylabel("Spots with all three core genes (%)"); ax3.set_ylim(0, 9)
+ax3.set_title("C  Visium spots: all three co-detected")
+for a in (ax1, ax2, ax3):
     a.spines[["top", "right"]].set_visible(False)
     a.grid(axis="y", alpha=0.25)
-fig.suptitle("Fig 3. Single-cell detection of the three-gene transcriptional proxy", fontsize=11, fontweight="bold")
+fig.suptitle("Fig 3. Detection of the three-gene transcriptional proxy at single-cell and spatial resolution",
+             fontsize=11, fontweight="bold")
 fig.tight_layout()
 fig.savefig(FIGDIR / "fig3_scrna_detection.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
@@ -184,9 +193,9 @@ plt.close(fig)
 
 # ---------- Table 1 ----------
 role_cn = {
-    "GSE151648": "Training; paired + IRI severity", "GSE12720": "External direction check",
+    "GSE151648": "Primary; paired + IRI severity", "GSE12720": "External direction check",
     "GSE14951": "Sensitivity / prereg H2", "GSE171539": "scRNA localization",
-    "GSE189539": "scRNA descriptive", "GSE315482": "scRNA + spatial descriptive",
+    "GSE189539": "scRNA descriptive", "GSE315482": "scRNA (cell) + spatial (spot) descriptive",
     "GSE171982": "Genetic context (IRF8-cKO)", "GSE279693": "Prereg H1 (diet x IRI)",
     "GSE10652": "Ischemia duration trend", "GSE10654": "Age x reperfusion interaction",
     "GSE302628": "Prereg H3 (out-of-sample)",
@@ -197,14 +206,15 @@ groups1 = {
     "GSE14951": "5 donor / 5 normal / 5 reperfused-2h",
     "GSE171539": "3 samples (1 per time point)",
     "GSE189539": "4 before LT / 4 after LT",
-    "GSE315482": "6 CD45+ scRNA / 4 spatial",
+    "GSE315482": "4 of 6 scRNA with matrices (2 sham / 2 IR); 2 scRNA without data; 4 spatial",
     "GSE171982": "3 WT / 3 IRF8-cKO",
     "GSE279693": "3 each: ND/HFD x Sham/IRI",
     "GSE10652": "3 each: young/old x sham/30/60/90 min ischemia",
     "GSE10654": "3 each: young/old x sham/90 min ischemia + 1 h reperfusion",
     "GSE302628": "6 sham / 6 IR / 6 IR+oridonin",
 }
-extra = {"GSE302628": ("Mus musculus", "18", "GPL24247 (RNA-seq)")}
+extra = {"GSE302628": ("Mus musculus", "18", "GPL24247 (RNA-seq)"),
+         "GSE315482": ("Mus musculus", "10 listed (8 analysed)", "GPL24247")}
 rows1 = []
 for r in manifest:
     gse = r["gse"]
@@ -279,9 +289,9 @@ snippets = [
     "## Table 1. Cohorts included after GEO metadata verification",
     md_table(["GSE", "Species", "Platform", "n", "Groups", "Use"], rows1),
     "",
-    "## Table 2. Training versus external validation for all five metrics",
-    md_table(["Metric", "Train n", "Train effect", "Train 95% CI", "Train p", "Train dir.",
-              "Val n", "Val effect", "Val 95% CI", "Val p", "Val dir.", "Consistent"], rows2),
+    "## Table 2. Primary versus external cohort for all five metrics",
+    md_table(["Metric", "Primary n", "Primary effect", "Primary 95% CI", "Primary p", "Primary dir.",
+              "External n", "External effect", "External 95% CI", "External p", "External dir.", "Consistent"], rows2),
     "",
     "## Table 3. Preregistered out-of-sample hypotheses",
     md_table(["H", "Contrast", "Prediction", "Effect", "95% CI", "p", "q", "Decision"], rows3),
@@ -290,9 +300,9 @@ snippets = [
     md_table(["#", "Recommendation"], recs),
     "",
     "## Figure captions (place in manuscript after first in-text citation)",
-    "Fig 1. Study flow. Eleven GEO cohorts were verified against official SOFT records, scored with a frozen three-gene GMT, analysed in three streams (directional consistency; severity/age/genetic context and single-cell localization; preregistered out-of-sample tests), and checked by independent recalculation. RNA-level scores are descriptive predictions requiring protein-level validation.",
-    "Fig 2. Forest plot of axis-score effects with 95% confidence intervals across the training cohort, the external cohort and the three preregistered contrasts. Effects are in within-cohort z-score units; intervals crossing zero indicate that the data do not distinguish the effect from no change.",
-    "Fig 3. Single-cell detection of the three core genes. Left: percentage of cells with at least one detected core gene. Right: percentage of cells with all three core genes detected. Co-detection is below 0.4% in every dataset/group, so whole-population z-scores are dominated by undetected values.",
+    "Fig 1. Study flow. Eleven GEO cohorts were identified from official SOFT records; ten were verified in the first-round metadata audit and the eleventh from its frozen preregistration file and GEO record. All were scored with a frozen three-gene GMT and analysed in three streams (directional consistency; severity, age, genetic context and single-cell or spatial localization; preregistered out-of-sample tests), with independent recalculation of key statistics. RNA-level scores are descriptive predictions requiring protein-level validation.",
+    "Fig 2. Forest plot of axis-score effects with 95% confidence intervals across the primary cohort, the external cohort and the three preregistered contrasts. Effects are in within-cohort z-score units; intervals crossing zero indicate that the data do not distinguish the effect from no change.",
+    "Fig 3. Detection of the three-gene transcriptional proxy at single-cell and spatial resolution. (A) Percentage of single cells with at least one detected core gene. (B) Percentage of single cells with all three core genes detected; co-detection is below 0.4% in every dataset and group. (C) Percentage of Visium spots with all three genes detected in four sections of GSE315482 (3.3-7.2%). A spot is multicellular, so panel C is not comparable with panels A and B.",
     "Fig 4. GSE302628 model-response control. Left: classical inflammatory injury markers increased in IR versus sham (log2 FPKM+1 differences). Right: the transcriptional proxy showed essentially no change (IR minus sham +0.039, exact permutation p=0.942, BH q=0.942). The negative proxy result is not explained by a failed IR model.",
 ]
 (SUB / "figures_tables_for_manuscript.md").write_text("\n".join(snippets) + "\n", encoding="utf-8")
@@ -305,6 +315,7 @@ audit = [
     ("fig2_h2", "gse14951_prereg_results.tsv axis_score"),
     ("fig2_h3", "gse302628_h3_results.tsv axis_score"),
     ("fig3_detection", "scrna_axis_distribution.tsv"),
+    ("fig3_spatial", "scrna_spatial_detection.tsv"),
     ("fig4_sanity", "study3_prereg_report.md"),
     ("fig4_proxy", "gse302628_h3_results.tsv axis_score"),
     ("table1_cohorts", "data_manifest.tsv + prereg_study3.md"),

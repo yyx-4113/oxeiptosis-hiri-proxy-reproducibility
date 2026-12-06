@@ -32,3 +32,31 @@ IR:GSM9429342_liver_SedIR_rep2.frac_cells_expressing_any_core	GSE315482	0.218723
 IR:GSM9429342_liver_SedIR_rep2.frac_cells_expressing_all_core	GSE315482	0.003475	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
 IR:GSM9429342_liver_SedIR_rep2.axis_median_expressing	GSE315482	0.764783	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
 GSM9429342_liver_SedIR_rep2.n_cells	GSE315482	4604	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	10x matrix column count	2026-11-30
+spatial.n_spots	GSE315482_spatial	1925	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.median_umi_per_spot	GSE315482_spatial	15329	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_any_core	GSE315482_spatial	0.8680519480519481	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_all_core	GSE315482_spatial	0.0722077922077922	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_KEAP1	GSE315482_spatial	0.5023376623376623	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_PGAM5	GSE315482_spatial	0.19324675324675325	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_AIFM1	GSE315482_spatial	0.6851948051948052	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.n_spots	GSE315482_spatial	2844	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.median_umi_per_spot	GSE315482_spatial	10910	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_any_core	GSE315482_spatial	0.7478902953586498	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_all_core	GSE315482_spatial	0.03305203938115331	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_KEAP1	GSE315482_spatial	0.4166666666666667	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_PGAM5	GSE315482_spatial	0.12236286919831224	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_AIFM1	GSE315482_spatial	0.5450070323488045	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.n_spots	GSE315482_spatial	3438	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.median_umi_per_spot	GSE315482_spatial	11737	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_any_core	GSE315482_spatial	0.6931355439208843	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_all_core	GSE315482_spatial	0.05090168702734148	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_KEAP1	GSE315482_spatial	0.41128563118091915	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_PGAM5	GSE315482_spatial	0.2239674229203025	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_AIFM1	GSE315482_spatial	0.38510762070971494	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.n_spots	GSE315482_spatial	1474	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.median_umi_per_spot	GSE315482_spatial	14557	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_any_core	GSE315482_spatial	0.6743554952510177	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_all_core	GSE315482_spatial	0.042740841248303935	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_KEAP1	GSE315482_spatial	0.3575305291723202	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_PGAM5	GSE315482_spatial	0.19335142469470828	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+spatial.frac_spots_AIFM1	GSE315482_spatial	0.4206241519674355	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30

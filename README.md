@@ -2,7 +2,7 @@
 
 This repository contains the versioned analysis artifacts for the PLOS ONE
 Research Article "Reproducibility of a three-gene transcriptional proxy for
-oxeiptosis across hepatic ischemia-reproducibility cohorts". It is a methods
+oxeiptosis across hepatic ischemia-reperfusion cohorts". It is a methods
 and reproducibility assessment, not a claim that oxeiptosis is active in HIRI.
 All computational results are predictions/descriptions and require protein-level
 validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
@@ -10,7 +10,7 @@ validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
 ## File map
 
 - `config/central_config.json` - frozen dataset roles, seed, gene set definition.
-- `scripts/01-15_*.py` - staged analysis, audits and manuscript audit.
+- `scripts/01-21_*.py` - staged analysis, audits, bootstrap stability check and DOCX build.
 - `scripts/verify_manifest.py` - integrity check used by the release workflow.
 - `data/manifest/` - GEO metadata verification, gene-ID mapping, SHA256 of raw downloads.
 - `genesets/` - frozen three-gene GMT files, SHA256SUMS and provenance note.
@@ -50,6 +50,9 @@ python scripts/14_study3_audit.py
 python scripts/15_manuscript_audit.py
 python scripts/17_figures_tables.py
 python scripts/18_submission_assets_audit.py
+python scripts/20_bootstrap_stability.py
+python scripts/21_build_docx.py
+python scripts/19_add_line_numbers.py
 python scripts/verify_manifest.py
 ```
 
@@ -62,7 +65,8 @@ outputs; if you only want to verify the deposited artifacts, run
 
 ## Software
 
-Python 3.13.14; pandas 3.1.2, numpy 2.5.4, scipy 1.18.1. Seed 20261127.
+Python 3.13.14; pandas 3.1.2, numpy 2.5.4, scipy 1.18.1, h5py 3.16.0 (Visium h5
+matrices). Seed 20261127.
 No R packages are required for these stages.
 
 ## Caveats
@@ -78,3 +82,9 @@ No R packages are required for these stages.
    0.10; non-significance in those cohorts is uninformative, not proof of no effect.
 6. Monte Carlo permutation for IRI severity used 20,000 draws (fixed seed) with
    reported MC standard error; exact enumeration was infeasible.
+7. GSE315482 lists six CD45+ single-cell libraries but only four have deposited
+   matrices; the four Visium sections are scored per spot, and a spot is
+   multicellular, so those fractions are not comparable with per-cell fractions.
+8. Bootstrap intervals use 1,000 resamples; a 10,000-resample stability check is
+   deposited (results/tables/bootstrap_stability.tsv) and the largest change in
+   any bound is 0.024 z units.

@@ -6,8 +6,13 @@ Datasets and their hard limits:
   GSE171539: 3 samples, exactly 1 per timepoint -> DESCRIPTIVE ONLY, no group test.
   GSE189539: 58,243 cells in one merged CSV with no sample-ownership column ->
              cell-level distribution only, no pseudobulk, no group test.
-  GSE315482: 4 scRNA samples (2 sham / 2 IR) with real replicate labels ->
-             pseudobulk per sample allowed; n=2 per group means NO inferential test.
+  GSE315482: the series lists 6 CD45+ scRNA libraries, but only 4 have deposited
+             matrices (2 sham / 2 IR, GSM9429339-342); GSM9429343 and GSM9429344
+             carry "Sample_supplementary_file = NONE" and cannot be analysed.
+             n=2 per group means NO inferential test.
+  GSE315482 spatial: 4 Visium sections (2 sham / 2 IR) with deposited h5 matrices
+             (GSM9429345-348). Detection is scored per spot, not per cell, so the
+             unit is a multicellular spot; n=2 per group, descriptive only.
 
 Cell types are inferred by canonical marker scoring, not by clustering. Results
 are exploratory localization, never proof of cell-type-specific mechanism.
@@ -22,8 +27,10 @@ import sys
 import tarfile
 from pathlib import Path
 
+import h5py
 import numpy as np
 from scipy import stats
+from scipy.sparse import csc_matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -237,6 +244,63 @@ def read_gse315482() -> tuple[list[dict], list[dict]]:
     return descriptions, correlations
 
 
+def read_gse315482_spatial() -> list[dict]:
+    """Per-spot detection of the three core genes in the four Visium sections.
+
+    The h5 matrices are 10x filtered feature-barcode matrices stacked as
+    (features x spots) in CSC order; the row index is the gene, so detection is
+    a per-spot boolean. A spot is multicellular, therefore these fractions are
+    not comparable with per-cell fractions and are reported separately.
+    """
+    base = ROOT / "data" / "raw" / "gse315482_spatial"
+    archives = sorted(base.glob("*_filtered_feature_bc_matrix.h5"))
+    if not archives:
+        raise RuntimeError(f"No spatial h5 matrices under {base}")
+    rows: list[dict] = []
+    for path in archives:
+        with h5py.File(path, "r") as handle:
+            names = np.array([n.decode("utf-8") if isinstance(n, bytes) else n
+                              for n in handle["matrix/features/name"][:]])
+            shape = handle["matrix/shape"][:]
+            data = handle["matrix/data"][:]
+            indices = handle["matrix/indices"][:]
+            indptr = handle["matrix/indptr"][:]
+        matrix = csc_matrix((data, indices, indptr),
+                            shape=(int(shape[0]), int(shape[1]))).tocsr()
+        if matrix.shape[0] != len(names):
+            raise RuntimeError(f"Feature/gene axis mismatch in {path.name}")
+        per_spot_umi = np.asarray(matrix.sum(axis=0)).ravel()
+        detected: dict[str, np.ndarray] = {}
+        for gene in MOUSE_GENES:
+            hits = np.where(names == gene)[0]
+            if len(hits) == 0:
+                raise RuntimeError(f"{gene} absent from {path.name}")
+            detected[gene] = np.asarray(matrix[int(hits[0])].todense()).ravel() > 0
+        any_core = np.logical_or.reduce(list(detected.values()))
+        all_core = np.logical_and.reduce(list(detected.values()))
+        group = "IR" if "SedIR" in path.name else "sham"
+        n_spots = int(matrix.shape[1])
+        rows.append({
+            "dataset": "GSE315482_spatial",
+            "group": group,
+            "sample": path.name.split("_Spatial")[0],
+            "n_spots": n_spots,
+            "median_umi_per_spot": int(np.median(per_spot_umi)),
+            "frac_spots_any_core": float(any_core.mean()),
+            "frac_spots_all_core": float(all_core.mean()),
+            "frac_spots_KEAP1": float(detected["Keap1"].mean()),
+            "frac_spots_PGAM5": float(detected["Pgam5"].mean()),
+            "frac_spots_AIFM1": float(detected["Aifm1"].mean()),
+            "source_file": f"data/raw/gse315482_spatial/{path.name}",
+        })
+        for key in ("n_spots", "median_umi_per_spot", "frac_spots_any_core",
+                    "frac_spots_all_core", "frac_spots_KEAP1", "frac_spots_PGAM5",
+                    "frac_spots_AIFM1"):
+            audit(f"spatial.{key}", "GSE315482_spatial", f"{rows[-1][key]}",
+                  path.name, "10x filtered feature-barcode h5; spot-level detection")
+    return rows
+
+
 def main() -> int:
     cfg = load_config()
     seed = int(cfg["seed"])
@@ -244,6 +308,7 @@ def main() -> int:
     desc, corr = read_gse171539()
     d2, c2 = read_gse189539()
     d3, c3 = read_gse315482()
+    spatial = read_gse315482_spatial()
     desc += d2 + d3
     corr += c2 + c3
 
@@ -258,6 +323,12 @@ def main() -> int:
         writer = csv.DictWriter(handle, fieldnames=list(corr[0].keys()), delimiter="\t")
         writer.writeheader()
         writer.writerows(corr)
+
+    spatial_path = path("tables") / "scrna_spatial_detection.tsv"
+    with spatial_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(spatial[0].keys()), delimiter="\t")
+        writer.writeheader()
+        writer.writerows(spatial)
 
     audit_path = path("audit") / "audit_trail_scrna.tsv"
     with audit_path.open("w", encoding="utf-8", newline="") as handle:
@@ -274,8 +345,12 @@ def main() -> int:
         "  **禁止任何组间统计检验**；本文只报告细胞层面的描述性分布。",
         "- **GSE189539**：合并 CSV 有 58,243 个细胞，但**没有样本归属列**，",
         "  无法做伪批量（pseudobulk），只能报告整体细胞分布。",
-        "- **GSE315482**：4 个 scRNA 样本有真实分组（2 IR / 2 sham），可做伪批量描述，",
-        "  但 n=2/组**不做任何推断性检验**。",
+        "- **GSE315482**：系列页列出 6 个 CD45+ scRNA 文库，但只有 4 个有上载矩阵",
+        "  （2 sham / 2 IR，GSM9429339–342）；GSM9429343 与 GSM9429344 的",
+        "  `Sample_supplementary_file = NONE`，无法分析。n=2/组，**不做任何推断性检验**。",
+        "- **GSE315482 空间**：4 张 Visium 切片（2 sham / 2 IR，GSM9429345–348）有 h5 矩阵。",
+        "  检出率以 **spot** 为单位，spot 是多细胞单元，因此不能与单细胞检出率直接比较；",
+        "  n=2/组，仅描述。",
         "- 细胞类型由经典 marker 评分推断，不是聚类注释；相关仅为探索性共定位，",
         "  不能证明细胞类型特异的机制。",
         "",
@@ -295,6 +370,25 @@ def main() -> int:
         "",
         "注：单细胞极度稀疏，三核心基因在大多数细胞中未检出；全细胞轴评分分布退化，",
         "因此主表报告**表达细胞子集**。检出率见 `scrna_axis_distribution.tsv`。",
+    ]
+    report += [
+        "",
+        "## GSE315482 空间切片（spot 层面，描述性）",
+        "",
+        "| 分组 | 样本 | spot 数 | 每 spot 中位 UMI | 任一核心检出 | 三基因全检出 | KEAP1 | PGAM5 | AIFM1 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in spatial:
+        report.append(
+            f"| {row['group']} | {row['sample']} | {row['n_spots']} | "
+            f"{row['median_umi_per_spot']} | {row['frac_spots_any_core']:.3f} | "
+            f"{row['frac_spots_all_core']:.4f} | {row['frac_spots_KEAP1']:.3f} | "
+            f"{row['frac_spots_PGAM5']:.3f} | {row['frac_spots_AIFM1']:.3f} |"
+        )
+    report += [
+        "",
+        "注：Visium spot 是多细胞单元，三基因共检出率（3.3–7.2%）高于单细胞（0.03–0.38%），",
+        "这是分辨率差异，不代表通路活性；n=2/组，不做检验。",
     ]
     report += [
         "",
@@ -327,7 +421,15 @@ def main() -> int:
         "n_audit": len(AUDIT),
         "gse189539_sample_labels": "absent - pseudobulk impossible",
         "gse171539_design": "1 sample per timepoint - descriptive only",
-        "gse315482_design": "2 IR / 2 sham - descriptive only",
+        "gse315482_design": "4 of 6 scRNA libraries deposited; 2 sham / 2 IR - descriptive only",
+        "gse315482_spatial": {
+            "n_sections": len(spatial),
+            "co_detection_range": [
+                round(min(r["frac_spots_all_core"] for r in spatial), 4),
+                round(max(r["frac_spots_all_core"] for r in spatial), 4),
+            ],
+            "units": "spots (multicellular), not cells",
+        },
     }
     (path("logs") / "scrna_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

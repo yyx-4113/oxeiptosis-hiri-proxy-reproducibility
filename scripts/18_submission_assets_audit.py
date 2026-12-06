@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import csv
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.md"
 MS = (PROJECT / _MANUSCRIPT_NAME
       if (PROJECT / _MANUSCRIPT_NAME).exists()
       else ROOT / "manuscript" / _MANUSCRIPT_NAME)
@@ -73,13 +74,24 @@ def main() -> None:
         rec(f"table3:{r['Hypothesis']}_matches_source", "effect and p match",
             f"est={est_ok} p={p_ok}", est_ok and p_ok, src)
 
-    # Manuscript table 4 must list five recommendations.
-    n_recs = ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 1 |") + \
-             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 2 |") + \
-             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 3 |") + \
-             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 4 |") + \
-             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 5 |")
-    rec("table4:five_recommendations", "5", str(n_recs), n_recs == 5, str(MS.name))
+    # Manuscript table 4 must list seven recommendations (round 5 added two).
+    t4_block = ms.split("**Table 4.")[1].split("This study has limitations")[0]
+    n_recs = sum(1 for k in range(1, 8) if f"| {k} |" in t4_block)
+    rec("table4:seven_recommendations", "7", str(n_recs), n_recs == 7, str(MS.name))
+
+    # The submission DOCX must be regenerable from source and carry line numbers.
+    docx_path = ROOT / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
+    size = docx_path.stat().st_size if docx_path.exists() else 0
+    rec("docx:present", ">20 kB", str(size), docx_path.exists() and size > 20000,
+        "scripts/21_build_docx.py")
+    if docx_path.exists():
+        with zipfile.ZipFile(docx_path) as zf:
+            doc_xml = zf.read("word/document.xml").decode("utf-8")
+        rec("docx:line_numbers", "w:lnNumType present",
+            "present" if "w:lnNumType" in doc_xml else "absent",
+            "w:lnNumType" in doc_xml, "scripts/19_add_line_numbers.py")
+        n_tbl = doc_xml.count("<w:tbl>")
+        rec("docx:tables", "4", str(n_tbl), n_tbl == 4, str(MS.name))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as fh:

@@ -1,5 +1,5 @@
 item	expected	observed	status	source
-abstract_words_le_300	<=300	287	PASS	https://journals.plos.org/plosone/s/submission-guidelines
+abstract_words_le_300	<=300	293	PASS	https://journals.plos.org/plosone/s/submission-guidelines
 filename_le_60_chars	<=60	51	PASS	user convention
 no_graduate_title	none	[]	PASS	user convention
 forbidden:oxeiptosis+nuclear translocation	none	[]	PASS	concept correction + user convention
@@ -54,6 +54,13 @@ fact:n_iri_pos	present in both	MS=True SRC=True	PASS	results/iri_severity_report
 fact:n_iri_neg	present in both	MS=True SRC=True	PASS	results/iri_severity_report.md
 fact:scrna_co_detect	present in both	MS=True SRC=True	PASS	results/scrna_localization_report.md
 fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_report.md
+fact:spatial_co_detect	present in both	MS=True SRC=True	PASS	results/tables/scrna_spatial_detection.tsv
 data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
 repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
-data_availability_tag	v0.2.3	present	PASS	versioned repository artifact
+data_availability_tag	v0.3.0	present	PASS	versioned repository artifact
+references_complete	12 entries, each year;volume(issue):pages	n=12 incomplete=[]	PASS	PLOS ONE Vancouver style
+h3_ci_contains_primary_effect	CI low < primary effect < CI high	-0.861 < -0.571 < 0.926 -> True	PASS	results/tables/gse302628_h3_results.tsv
+h3_caveat_stated	interval containment stated in manuscript	present	PASS	claim calibration (round 5)
+composite_contribution	KEAP1 share ~0.63 stated as 63%	share=0.631; manuscript_pct=True	PASS	results/tables/direction_consistency.tsv
+gse315482_accounting	10 GEO samples; 2 without deposited data	n_samples=10 n_without_data=2	PASS	data/raw/geo_soft/GSE315482_gsm.soft.txt
+spatial_artifact_backs_claim	4 sections, all-core range 3.3-7.2%	n=4 range=0.0331-0.0722	PASS	results/tables/scrna_spatial_detection.tsv

@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCX = ROOT / "project" / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.1.docx"
+DOCX = ROOT / "project" / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
 PART = "word/document.xml"
 NODE = '<w:lnNumType w:countBy="1" w:start="1" w:restart="continuous"/>'
 

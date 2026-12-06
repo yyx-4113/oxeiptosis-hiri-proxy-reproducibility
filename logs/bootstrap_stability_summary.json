@@ -1,0 +1,9 @@
+{
+  "table": "results/tables/bootstrap_stability.tsv",
+  "bootstrap_n_primary": 1000,
+  "bootstrap_n_stability": 10000,
+  "n_metric_cohort_cells": 10,
+  "max_abs_ci_bound_change": 0.0237,
+  "worst_cell": "GSE12720/z_AIFM1",
+  "all_bounds_change_lt_0.02": false
+}
