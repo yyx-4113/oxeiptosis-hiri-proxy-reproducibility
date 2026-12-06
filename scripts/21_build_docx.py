@@ -16,6 +16,8 @@ Usage: python scripts/21_build_docx.py
 from __future__ import annotations
 
 import re
+import shutil
+import zipfile
 from pathlib import Path
 
 from docx import Document
@@ -55,6 +57,24 @@ def add_runs(paragraph, text: str) -> None:
 def split_row(line: str) -> list[str]:
     cells = [c.strip() for c in line.strip().strip("|").split("|")]
     return [c.replace("**", "") for c in cells]
+
+
+def normalise_zip(path: Path) -> None:
+    """Rewrite the package with fixed member timestamps and sorted order.
+
+    python-docx stamps every member with the current time, so two builds of the
+    same source produce different bytes and the file cannot be hashed in a
+    MANIFEST. Fixing the timestamps makes the build reproducible; the extracted
+    XML is byte-identical either way (checked in review round 5).
+    """
+    tmp = path.with_suffix(".tmp")
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for name in sorted(src.namelist()):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            dst.writestr(info, src.read(name))
+    shutil.move(str(tmp), str(path))
 
 
 def main() -> int:
@@ -147,6 +167,7 @@ def main() -> int:
         i += 1
 
     doc.save(OUT)
+    normalise_zip(OUT)
     paragraphs = sum(1 for p in doc.paragraphs if p.text.strip())
     print(f"DOCX written: {OUT.name}")
     print(f"paragraphs with text: {paragraphs}; tables: {n_tables}; "
