@@ -1,0 +1,12 @@
+GSE	Species	Platform	n_samples	Groups	Use in study
+GSE151648	Homo sapiens	GPL21290	80	40 pre / 40 post (23 IRI+ / 17 IRI- patients)	Training; paired + IRI severity
+GSE12720	Homo sapiens	GPL570	63	21 donor / 21 pre / 21 post	External direction check
+GSE14951	Homo sapiens	GPL570	15	5 donor / 5 normal / 5 reperfused-2h	Sensitivity / prereg H2
+GSE171539	Homo sapiens	GPL20795	3	3 samples (1 per time point)	scRNA localization
+GSE189539	Homo sapiens	GPL24676	8	4 before LT / 4 after LT	scRNA descriptive
+GSE315482	Mus musculus	GPL24247	10	6 CD45+ scRNA / 4 spatial	scRNA + spatial descriptive
+GSE171982	Mus musculus	GPL24247	6	3 WT / 3 IRF8-cKO	Genetic context (IRF8-cKO)
+GSE279693	Mus musculus	GPL28330	12	3 each: ND/HFD x Sham/IRI	Prereg H1 (diet x IRI)
+GSE10652	Mus musculus	GPL5759	24	3 each: young/old x sham/30/60/90 min ischemia	Ischemia duration trend
+GSE10654	Mus musculus	GPL5759	12	3 each: young/old x sham/90 min ischemia + 1 h reperfusion	Age x reperfusion interaction
+GSE302628	Mus musculus	GPL24247 (RNA-seq)	18	6 sham / 6 IR / 6 IR+oridonin	Prereg H3 (out-of-sample)

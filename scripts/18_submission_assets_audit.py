@@ -1,0 +1,93 @@
+"""Audit manuscript figure/table citations and asset-to-source consistency."""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT.parent
+MS = PROJECT / "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+FIGDIR = ROOT / "submission/figures"
+TABDIR = ROOT / "submission/tables"
+OUT = ROOT / "results/audit/submission_assets_audit.tsv"
+
+checks: list[dict] = []
+
+
+def rec(item: str, expected: str, observed: str, ok: bool, source: str) -> None:
+    checks.append({"item": item, "expected": expected, "observed": observed,
+                   "status": "PASS" if ok else "FAIL", "source": source})
+
+
+def main() -> None:
+    ms = MS.read_text(encoding="utf-8")
+    for i in range(1, 5):
+        for kind, folder in (("Fig", FIGDIR), ("Table", TABDIR)):
+            citation = f"{kind} {i}"
+            n = ms.count(citation)
+            rec(f"citation:{citation}", ">=1", str(n), n >= 1, str(MS.name))
+        n_caption = ms.count(f"**Fig {i}.") if False else ms.count(f"**Fig {i}.")
+        rec(f"caption:Fig {i}", ">=1", str(n_caption), n_caption >= 1, str(MS.name))
+        n_caption = ms.count(f"**Table {i}.")
+        rec(f"caption:Table {i}", ">=1", str(n_caption), n_caption >= 1, str(MS.name))
+    for path in sorted(FIGDIR.glob("*.png")):
+        ok = path.stat().st_size > 10000
+        rec(f"asset:{path.name}", ">10 kB", str(path.stat().st_size), ok, str(path))
+    for path in sorted(TABDIR.glob("*.tsv")):
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.reader(fh, delimiter="\t"))
+        ok = len(rows) >= 2 and all(len(r) == len(rows[0]) for r in rows)
+        rec(f"asset:{path.name}", "consistent columns", f"{len(rows)} rows x {len(rows[0])} cols",
+            ok, str(path))
+
+    # Table 1 must include all 11 cohorts and the GSE302628 row from preregistration.
+    with (TABDIR / "table1_cohorts.tsv").open(encoding="utf-8", newline="") as fh:
+        t1 = list(csv.DictReader(fh, delimiter="\t"))
+    rec("table1:11_cohorts", "11", str(len(t1)), len(t1) == 11, "table1_cohorts.tsv")
+    g302 = [r for r in t1 if r["GSE"] == "GSE302628"]
+    rec("table1:GSE302628", "present", str(len(g302)), len(g302) == 1 and g302[0]["n_samples"] == "18",
+        "prereg_study3.md")
+
+    # Table 3 effect columns must match the frozen result tables.
+    with (TABDIR / "table3_preregistered.tsv").open(encoding="utf-8", newline="") as fh:
+        t3 = list(csv.DictReader(fh, delimiter="\t"))
+    src_map = {
+        "H1": ("gse279693_prereg_results.tsv", "interaction_hfd_minus_nd", "p_exact_interaction"),
+        "H2": ("gse14951_prereg_results.tsv", "diff_reperfused_minus_base", "p_exact_permutation"),
+        "H3": ("gse302628_h3_results.tsv", "effect_g1_minus_g2", "p_exact_permutation"),
+        "H3b": ("gse302628_h3b_results.tsv", "effect_g1_minus_g2", "p_exact_permutation"),
+    }
+    for r in t3:
+        src, key, pkey = src_map[r["Hypothesis"]]
+        with (ROOT / "results/tables" / src).open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter="\t"))
+        row = next(x for x in rows if x["metric"] == "axis_score")
+        est_ok = abs(float(r["Effect"]) - float(row[key])) < 0.0006
+        p_ok = abs(float(r["Exact permutation p"]) - float(row[pkey])) < 0.00006
+        rec(f"table3:{r['Hypothesis']}_matches_source", "effect and p match",
+            f"est={est_ok} p={p_ok}", est_ok and p_ok, src)
+
+    # Manuscript table 4 must list five recommendations.
+    n_recs = ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 1 |") + \
+             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 2 |") + \
+             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 3 |") + \
+             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 4 |") + \
+             ms.split("**Table 4.")[1].split("This study has limitations")[0].count("| 5 |")
+    rec("table4:five_recommendations", "5", str(n_recs), n_recs == 5, str(MS.name))
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with OUT.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"], delimiter="\t")
+        w.writeheader(); w.writerows(checks)
+    n_pass = sum(1 for c in checks if c["status"] == "PASS")
+    for c in checks:
+        if c["status"] == "FAIL":
+            print(f"FAIL {c['item']}: {c['observed']} ({c['source']})")
+    print(f"submission_assets_audit: {n_pass}/{len(checks)} PASS, {len(checks) - n_pass} FAIL")
+    print(f"audit table: {OUT}")
+    if n_pass != len(checks):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

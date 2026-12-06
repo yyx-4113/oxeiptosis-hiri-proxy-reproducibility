@@ -1,0 +1,6 @@
+#	Recommendation supported by this study
+1	Distinguish transcript abundance from pathway activity; do not claim activity for post-translationally regulated pathways
+2	Preregister hypotheses, endpoints and decision rules before inspecting validation data
+3	Report effect sizes with intervals appropriate to sample size; use exact permutation for small n
+4	Check classical injury or pathway readouts so a negative result is not attributable to failed modeling
+5	Deposit frozen gene sets, checksums and scripts for independent reproduction

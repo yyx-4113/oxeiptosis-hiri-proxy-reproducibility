@@ -38,6 +38,8 @@ COPY_FILES = [
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
+    ("submission/figures", "*.png"),
+    ("submission/tables", "*.tsv"),
     ("results/tables", "*.tsv"),
     ("results/audit", "*.tsv"),
     ("results", "*.md"),
@@ -65,6 +67,8 @@ validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
 - `results/audit/` - full audit trails for every reported number.
 - `results/*.md` - human-readable reports for each analysis stage.
 - `logs/*.json` - machine-readable run summaries.
+- `submission/figures/` - main figures 1-4 (PNG, 300 dpi), uploaded separately at journal submission.
+- `submission/tables/` - main tables 1-4; identical content is embedded in the manuscript text.
 - `submission/` - verified journal requirements and manuscript figure/table plan.
 - `manuscript/` - the submitted manuscript source.
 - `MANIFEST.tsv` - path, byte size and SHA256 for every distributed file.
@@ -91,6 +95,9 @@ python scripts/11_prereg_study2.py
 python scripts/12_study2_audit.py
 python scripts/13_prereg_study3.py
 python scripts/14_study3_audit.py
+python scripts/15_manuscript_audit.py
+python scripts/17_figures_tables.py
+python scripts/18_submission_assets_audit.py
 python scripts/verify_manifest.py
 ```
 

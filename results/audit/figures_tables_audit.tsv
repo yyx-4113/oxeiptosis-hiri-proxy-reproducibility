@@ -1,0 +1,13 @@
+item	source	status
+fig2_train	direction_consistency.tsv axis_score	PASS
+fig2_external	direction_consistency.tsv axis_score validation	PASS
+fig2_h1	gse279693_prereg_results.tsv axis_score	PASS
+fig2_h2	gse14951_prereg_results.tsv axis_score	PASS
+fig2_h3	gse302628_h3_results.tsv axis_score	PASS
+fig3_detection	scrna_axis_distribution.tsv	PASS
+fig4_sanity	study3_prereg_report.md	PASS
+fig4_proxy	gse302628_h3_results.tsv axis_score	PASS
+table1_cohorts	data_manifest.tsv + prereg_study3.md	PASS
+table2_direction	direction_consistency.tsv	PASS
+table3_prereg	study2/study3 prereg result tables	PASS
+table4_reporting	manuscript Discussion	PASS

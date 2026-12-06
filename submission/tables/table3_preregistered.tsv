@@ -1,0 +1,5 @@
+Hypothesis	Cohort / contrast	Preregistered prediction	Effect	95% CI	Exact permutation p	BH q	Decision
+H1	GSE279693 high-fat x IRI interaction	Lower axis score with high-fat diet after IRI	-0.717	(-1.565, +0.184)	0.2150	0.7150	Direction hint only
+H2	GSE14951 reperfused-2h vs donor/normal	Lower axis score after reperfusion	-0.185	(-0.717, +0.386)	0.6081	0.6081	Direction hint only
+H3	GSE302628 IR vs sham (out-of-sample)	Lower axis score after IR	+0.039	(-0.861, +0.926)	0.9416	0.9416	Not supported; opposite direction
+H3b	GSE302628 IR+oridonin vs IR (exploratory)	Oridonin reverses the predicted decrease	-0.434	(-1.205, +0.304)	0.3203	0.5772	Not supported

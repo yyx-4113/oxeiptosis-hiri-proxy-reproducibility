@@ -1,0 +1,32 @@
+item	expected	observed	status	source
+citation:Fig 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Fig 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Table 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Fig 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Fig 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Table 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+caption:Table 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+asset:fig1_study_flow.png	>10 kB	312774	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\figures\fig1_study_flow.png
+asset:fig2_forest.png	>10 kB	151138	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\figures\fig2_forest.png
+asset:fig3_scrna_detection.png	>10 kB	273939	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\figures\fig3_scrna_detection.png
+asset:fig4_model_control.png	>10 kB	134247	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\figures\fig4_model_control.png
+asset:table1_cohorts.tsv	consistent columns	12 rows x 6 cols	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\tables\table1_cohorts.tsv
+asset:table2_direction.tsv	consistent columns	6 rows x 12 cols	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\tables\table2_direction.tsv
+asset:table3_preregistered.tsv	consistent columns	5 rows x 8 cols	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\tables\table3_preregistered.tsv
+asset:table4_reporting.tsv	consistent columns	6 rows x 2 cols	PASS	D:\2026.11\氧死亡\缺血再灌注损伤\project\submission\tables\table4_reporting.tsv
+table1:11_cohorts	11	11	PASS	table1_cohorts.tsv
+table1:GSE302628	present	1	PASS	prereg_study3.md
+table3:H1_matches_source	effect and p match	est=True p=True	PASS	gse279693_prereg_results.tsv
+table3:H2_matches_source	effect and p match	est=True p=True	PASS	gse14951_prereg_results.tsv
+table3:H3_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3_results.tsv
+table3:H3b_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3b_results.tsv
+table4:five_recommendations	5	5	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
