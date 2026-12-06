@@ -40,9 +40,10 @@
 - [x] **tag v0.3.0（第 5 轮编辑审核后）**：新增空间 spot 层面分析表、bootstrap 稳健性表、DOCX 可重建脚本（21）、参考文献完整性门禁。
 - [x] **tag v0.4.0（第 6 轮：精度与样本量追问后）**：bootstrap **10,000 次升为主分析**（点估计不变，无区间跨零关系改变）；纳入 GSE228783 SuperSeries 的两个配对人体队列（GSE228781 69 样本/11 例、GSE228782 83 样本/21 例，共 152 样本）作为 **post hoc 扩展**，分析计划先哈希后跑；稿件升 v0.4，Data Availability/cover letter/本清单统一指向 v0.4.0。
 - [x] **tag v0.5.0（第 7 轮编辑审核后）**：S4 bootstrap precision 表改为脚本可重跑（历史 1,000 次 vs 主分析 10,000 次，列名与配置对齐）；参考文献 [3] 年份更正为 2025 并分发 PubMed 核验表；清理 Study 4 脚本死代码；摘要/结果措辞校准。稿件、cover letter、本清单统一指向 v0.5.0
-- [x] **tag v0.5.1（投稿包准备）**：新增 `scripts/23_build_supporting_information.py`，从冻结产物生成 8 个可单独上传的 Supporting Information 文件（S1–S5 Table、S1–S3 File）及 `UPLOAD_MANIFEST.tsv`；稿件/cover letter 的数据可用性标签改为 v0.5.1
+- [x] **tag v0.5.1（投稿包准备，历史版本）**：新增 `scripts/23_build_supporting_information.py`，从冻结产物生成 8 个可单独上传的 Supporting Information 文件（S1–S5 Table、S1–S3 File）及 `UPLOAD_MANIFEST.tsv`；稿件/cover letter 的数据可用性标签当时为 v0.5.1
+- [x] **tag v0.5.2（第 8 轮可复现性修复）**：`17_figures_tables.py` 改为显式写 LF 字节；在干净 clone 重跑 17 曾使 MANIFEST 从 144/144 掉到 143/144（Windows `Path.write_text` 产生 CRLF），修复后新增 `regen:figures_tables_lf_writer` 与 `regen:figures_tables_no_crlf` 两条门禁；版本号改由 `central_config.json` 派生，CITATION/SOP 不再硬编码；稿件/cover letter/清单/上传包 DAS 统一指向 v0.5.2
 - [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
-- [ ] **提交当天：再次确认 v0.5.1 远端可访问、MANIFEST 在干净 clone 中全部 PASS（第 7 轮验证结果见 `peer_review_round7.md`）**
+- [ ] **提交当天：再次确认 v0.5.2 远端可访问、MANIFEST 在干净 clone 中全部 PASS（第 8 轮复现验证结果见 `peer_review_round8.md`）**
 
 ## 5. Cover letter 与投稿系统填报
 
@@ -52,7 +53,7 @@
 - [ ] 文章类型选 **Research Article**
 - [ ] 系统课题分类建议：Bioinformatics and computational biology / Computational biology
 - [ ] 关键词建议：oxeiptosis; hepatic ischemia-reperfusion injury; transcriptional proxy; reproducibility; permutation test
-- [ ] 数据可用性栏填写仓库 URL + tag v0.5.1
+- [ ] 数据可用性栏填写仓库 URL + tag v0.5.2
 - [ ] 伦理栏填 "Not applicable; publicly available de-identified GEO data only"
 - [ ] 利益冲突：无；基金：无具体资助
 - [ ] Build PDF for Approval → 逐页核对行号、页码、图表顺序 → Approve

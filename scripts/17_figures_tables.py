@@ -322,7 +322,10 @@ snippets = [
     "Fig 3. Detection of the three-gene transcriptional proxy at single-cell and spatial resolution. (A) Percentage of single cells with at least one detected core gene. (B) Percentage of single cells with all three core genes detected; co-detection is below 0.4% in every dataset and group. (C) Percentage of Visium spots with all three genes detected in four sections of GSE315482 (3.3-7.2%). A spot is multicellular, so panel C is not comparable with panels A and B.",
     "Fig 4. GSE302628 model-response control. Left: classical inflammatory injury markers increased in IR versus sham (log2 FPKM+1 differences). Right: the transcriptional proxy showed essentially no change (IR minus sham +0.039, exact permutation p=0.942, BH q=0.942). The negative proxy result is not explained by a failed IR model.",
 ]
-(SUB / "figures_tables_for_manuscript.md").write_text("\n".join(snippets) + "\n", encoding="utf-8")
+# Write explicit LF bytes: Path.write_text() translates "\n" to CRLF on
+# Windows, which makes a clean-clone rebuild break the MANIFEST checksum.
+(SUB / "figures_tables_for_manuscript.md").write_bytes(
+    ("\n".join(snippets) + "\n").encode("utf-8"))
 
 # ---------- audit ----------
 audit = [

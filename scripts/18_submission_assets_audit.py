@@ -135,6 +135,22 @@ def main() -> None:
         rec("si:script_zip_members", "04_axis_score.py + config + genesets",
             f"{len(names)} members", zip_ok, "scripts/23_build_supporting_information.py")
 
+    # A clean-clone rebuild must not change any distributed byte.  In round 8
+    # Path.write_text() emitted CRLF on Windows and broke the MANIFEST (143/144).
+    builder = (ROOT / "scripts/17_figures_tables.py").read_text(encoding="utf-8")
+    write_lines = [line for line in builder.splitlines()
+                   if 'figures_tables_for_manuscript.md").write_' in line]
+    lf_safe = (len(write_lines) == 1
+               and ("write_bytes(" in write_lines[0]
+                    or 'newline="\\n"' in write_lines[0]
+                    or "newline='\\n'" in write_lines[0]))
+    rec("regen:figures_tables_lf_writer", "explicit LF byte writer",
+        write_lines[0].strip() if write_lines else "not found", lf_safe,
+        "scripts/17_figures_tables.py")
+    ft_bytes = (ROOT / "submission/figures_tables_for_manuscript.md").read_bytes()
+    rec("regen:figures_tables_no_crlf", "0 CRLF", str(ft_bytes.count(b"\r\n")),
+        b"\r\n" not in ft_bytes, "submission/figures_tables_for_manuscript.md")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"],

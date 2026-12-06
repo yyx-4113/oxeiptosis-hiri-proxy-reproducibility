@@ -38,3 +38,5 @@ docx:tables	4	4	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
 si:eight_files_present	8 + manifest	present	PASS	scripts/23_build_supporting_information.py
 si:manifest_checksums	8/8 size+sha256 match	8 files	PASS	submission/supporting_information/UPLOAD_MANIFEST.tsv
 si:script_zip_members	04_axis_score.py + config + genesets	32 members	PASS	scripts/23_build_supporting_information.py
+regen:figures_tables_lf_writer	explicit LF byte writer	"(SUB / ""figures_tables_for_manuscript.md"").write_bytes("	PASS	scripts/17_figures_tables.py
+regen:figures_tables_no_crlf	0 CRLF	0	PASS	submission/figures_tables_for_manuscript.md

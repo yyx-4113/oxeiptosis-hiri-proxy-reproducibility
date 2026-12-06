@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import shutil
 from pathlib import Path
 
@@ -15,8 +16,11 @@ PROJECT = ROOT.parent
 DEST = PROJECT / "repro_repo"
 REPO_URL = "https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility"
 MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.5.md"
-# Single source of truth for the release referenced by the manuscript DAS.
-RELEASE_TAG = "v0.5.1"
+# Single source of truth: the manuscript DAS tag follows central_config.json.
+# Keep this derived rather than hard-coded; hard-coded release tags broke
+# earlier reproducibility gates.
+CFG = json.loads((ROOT / "config/central_config.json").read_text(encoding="utf-8"))
+RELEASE_TAG = "v" + str(CFG["version"])
 
 COPY_FILES = [
     "config/central_config.json",
@@ -49,6 +53,7 @@ COPY_FILES = [
     "submission/peer_review_round5.md",
     "submission/peer_review_round6.md",
     "submission/peer_review_round7.md",
+    "submission/peer_review_round8.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
@@ -165,10 +170,10 @@ No R packages are required for these stages.
    extension; the two subseries are never pooled.
 """
 
-CITATION = """cff-version: 1.2.0
+CITATION = f"""cff-version: 1.2.0
 message: "If you use these analysis artifacts, please cite the associated manuscript and this software release."
 title: "Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury"
-version: 0.5.1
+version: {CFG['version']}
 date-released: 2026-12-06
 license: MIT
 authors:
@@ -221,12 +226,12 @@ I, Yongxin Yang, confirm that:
 Signed: Yongxin Yang - ORCID 0009-0004-9698-6552 - 2026-12-06
 """
 
-SOP = """# GitHub 归档操作手册（中文）
+SOP = f"""# GitHub 归档操作手册（中文）
 
 ## 1. 仓库信息
 - 仓库名：`yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（kebab-case）
 - 默认分支：`main`
-- 当前稿件引用标签：`v0.5.1`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
+- 当前稿件引用标签：`{RELEASE_TAG}`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
 - 本地构建源：`project/scripts/16_build_repro_repo.py`（从冻结产物复制，不重算）
 
 ## 2. 首次创建与发布
