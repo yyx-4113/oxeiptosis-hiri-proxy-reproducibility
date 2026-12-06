@@ -273,6 +273,8 @@ data/raw/
 frames/
 """
 
+GITATTRIBUTES = "* -text\n"
+
 
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -300,6 +302,7 @@ def main() -> None:
     write(DEST / "scripts/verify_manifest.py", VERIFY)
     write(DEST / ".github/workflows/release.yml", WORKFLOW)
     write(DEST / ".gitignore", GITIGNORE)
+    write(DEST / ".gitattributes", GITATTRIBUTES)
     (DEST / "manuscript").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PROJECT / MANUSCRIPT_NAME, DEST / "manuscript" / MANUSCRIPT_NAME)
 
