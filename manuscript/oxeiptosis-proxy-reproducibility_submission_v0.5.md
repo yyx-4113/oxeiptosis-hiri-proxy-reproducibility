@@ -1,6 +1,6 @@
 # Reproducibility of a three-gene transcriptional proxy for oxeiptosis across hepatic ischemia–reperfusion cohorts
 
-**Short title:** Three-gene oxeiptosis proxy reproducibility
+**Short title:** Oxeiptosis proxy reproducibility in liver injury
 
 **Article type:** Research Article (methods and reproducibility assessment)
 
@@ -158,7 +158,7 @@ In conclusion, a three-gene oxeiptosis transcriptional proxy did not reproduce a
 
 ## Data Availability Statement
 
-All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628, and for the post hoc extension GSE228781 and GSE228782 (SuperSeries GSE228783). Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository `oxeiptosis-hiri-proxy-reproducibility` (https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility; MIT licence; release tag v0.5.2). File-level SHA256 checksums for every deposited artifact are listed in MANIFEST.tsv at that tag; `scripts/verify_manifest.py` verifies them and the tag was checked from a clean clone. Raw GEO data are not redistributed because of size; all accession numbers and download URLs are recorded in the repository.
+All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628, and for the post hoc extension GSE228781 and GSE228782 (SuperSeries GSE228783). Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository `oxeiptosis-hiri-proxy-reproducibility` (https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility; MIT licence; release tag v0.5.3). File-level SHA256 checksums for every deposited artifact are listed in MANIFEST.tsv at that tag; `scripts/verify_manifest.py` verifies them and the tag was checked from a clean clone. Raw GEO data are not redistributed because of size; all accession numbers and download URLs are recorded in the repository.
 
 ## Acknowledgments
 
