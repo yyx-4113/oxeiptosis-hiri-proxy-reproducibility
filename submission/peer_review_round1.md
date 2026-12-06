@@ -40,3 +40,33 @@ A21 | NICE | R2 | Reporting recommendations too generic; add PCD-specific items 
 - manuscript audit 58/58 PASS; submission assets audit 31/31 PASS; key stats independently recomputed.
 - Clean-clone MANIFEST 100% PASS at new tag.
 - No reviewer MAJOR left unresolved without documented justification.
+
+---
+
+## Review rounds 2–4 (2026-12-06)
+
+### Round 2 (four reviewers)
+- R1 statistics: A5 FIXED, A6 FIXED, A7 PARTIAL ( Methods null not stated ), A18 PARTIAL (q-family scope missing). Verdict Minor.
+- R2 mechanism: A8/A9/A10/A19/A20 FIXED, A21 PARTIAL (extra PCD controls). Verdict Accept on mechanism.
+- R3 reproducibility: A1/A2/A3/A4 FIXED at v0.2.1 (clean clone 114/114 PASS, audits runnable). NEW MAJOR B1: running README reproduction commands rewrote audit tables with CRLF + absolute paths, breaking MANIFEST (112/114 FAIL).
+- R4 editorial: A11–A17 FIXED. NEW MUST-FIX: remove Competing Interests/Funding from manuscript (PLOS: system-only), move Fig 3 caption after first citation, checklist stale numbers.
+
+### Round 2 fixes (v0.2.2)
+- B1: `csv.DictWriter(..., lineterminator="\n")` in scripts 15/18; relative source paths in audit table. Verified: running audits in clean clone leaves MANIFEST 114/114 PASS and git status clean.
+- Removed Competing Interests/Funding sections from manuscript (verified against PLOS ONE submission guidelines: "should not be in your manuscript file").
+- Moved Fig 3 caption after first citing paragraph; added Methods statement of interaction null; clarified Table 3 q-value family scope; added optional PCD-specific controls to wet-lab protocol; corrected checklist numbers.
+
+### Round 3 (editorial + reproducibility)
+- Both prior MAJORs FIXED. Remaining MINOR: reference first-citation order [8][9][11][12][10]; CITATION.cff version stale; no short title. v0.1.0 tag confirmed untouched.
+
+### Round 3 fixes (v0.2.3)
+- Reordered Methods citations to ascending [8][9][10][11][12]; added Short title; synced CITATION.cff version to 0.2.3 and annotated SOP version example.
+
+### Round 4 (final editorial check)
+- Verdict: **Accept**. No MUST-FIX. Abstract 287 words (audit rule), no citations; ascending references [1–12]; Short title present; DAS points to v0.2.3 with clean-clone MANIFEST verification; all audits PASS.
+
+## Final gate status (v0.2.3)
+- Clean-clone MANIFEST 114/114 PASS; manuscript audit 58/58 PASS; assets audit 31/31 PASS; audits re-run leave MANIFEST intact.
+- v0.1.0 tag object `13bb191a…` / commit `4440eca…` unchanged; all v0.1.x and v0.2.x tags retained.
+- This is an editorial simulation, not a real journal decision; final acceptance rests with PLOS ONE editors and peer reviewers.
+

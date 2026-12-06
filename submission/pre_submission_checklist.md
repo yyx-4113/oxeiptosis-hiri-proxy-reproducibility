@@ -6,7 +6,7 @@
 
 - [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.1.md`（文件名 51 字符，≤60）
 - [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.1.docx`
-- [x] 摘要 284 词（≤300，按稿件审计脚本词数规则），摘要内无引文
+- [x] 摘要 287 词（≤300，按稿件审计脚本词数规则），摘要内无引文
 - [x] 正文 Fig 1–4 / Table 1–4 已按首次引用升序出现；图注与表格在正文内
 - [x] Vancouver 引用 12 条，编号双向一致 12/12
 - [x] 作者无 MD/PhD/MS 头衔；单位全称正确
