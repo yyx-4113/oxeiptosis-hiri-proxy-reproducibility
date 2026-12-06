@@ -1,0 +1,9 @@
+metric	age_group	spearman_rho	p_two_sided	n_samples	note	p_bh_fdr
+z_Keap1	young	0.08636670341750609	0.7895566704874586	12	ischemia only, no reperfusion; descriptive trend	0.7895566704874586
+z_Keap1	old	-0.6693419514856722	0.017280972678901937	12	ischemia only, no reperfusion; descriptive trend	0.0783602661363205
+z_Pgam5	young	0.21591675854376524	0.500316221686878	12	ischemia only, no reperfusion; descriptive trend	0.5717899676421462
+z_Pgam5	old	-0.5613835722137897	0.0575309095254951	12	ischemia only, no reperfusion; descriptive trend	0.1150618190509902
+z_Aifm1	young	0.23750843439814176	0.45729586926772486	12	ischemia only, no reperfusion; descriptive trend	0.5717899676421462
+z_Aifm1	old	-0.6477502756312957	0.0227518060725767	12	ischemia only, no reperfusion; descriptive trend	0.0783602661363205
+axis_score	young	0.2806917861068948	0.3768448236890313	12	ischemia only, no reperfusion; descriptive trend	0.5717899676421462
+axis_score	old	-0.6261585997769192	0.029385099801120185	12	ischemia only, no reperfusion; descriptive trend	0.0783602661363205

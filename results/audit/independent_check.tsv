@@ -1,0 +1,9 @@
+check	observed	expected	abs_diff	status
+sha256:oxeiptosis_axis_human.gmt	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	0	PASS
+sha256:oxeiptosis_axis_mouse.gmt	2220336b0d2814eb37f21eafbde50216e44840c773f8f940c2fb61458c4b2d4a	2220336b0d2814eb37f21eafbde50216e44840c773f8f940c2fb61458c4b2d4a	0	PASS
+train.axis_score.mean_post_minus_pre	-0.57115393	-0.57115393	2.220e-16	PASS
+train.axis_score.cohens_dz	-0.84307242	-0.84307242	1.110e-16	PASS
+train.axis_score.p_t_two_sided	0.00000437	0.00000437	1.779e-20	PASS
+train.axis_score.independent_bootstrap_ci_contains_reported_mean	(-0.777490, -0.378177)	(-0.777983, -0.362824)	n/a	PASS
+train.sample_level_axis_score_max_abs_gap	4.972e-07	< 1e-6	4.972e-07	PASS
+report_numbers_traceable_to_tsv	all present	all present	n/a	PASS

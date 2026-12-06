@@ -1,0 +1,14 @@
+check	observed	expected	status	detail
+S2-0 prereg SHA256 unchanged	01a7deaf644f10678913d186f42e1f528894ce372f3b643096cd7837b5436d7d	listed	PASS	
+S2-1 H1 axis interaction	-0.717384	-0.717384	PASS	
+S2-2 H1 exact perm p	0.2150	0.2150	PASS	n=400
+S2-3 H1 secondary effect columns	0.107138	0.107138	PASS	regression: columns must not reuse axis
+S2-3b H1 metric-specific CIs	4	4	PASS	regression: bootstrap CI must not be shared across metrics
+S2-3c H1 bootstrap/permutation conflict disclosed	present	present	PASS	n=3/组 percentile CI may exclude 0 while exact perm p>0.5
+S2-4 H2 group sizes	5/10	5/10	PASS	
+S2-5 H2 axis diff	-0.185230	-0.185230	PASS	
+S2-6 H2 exact perm p	0.608059	0.608059	PASS	
+S2-7 H2 n permutations	3003	3003	PASS	
+S2-8 report H1 interaction	present	-0.717	PASS	
+S2-9 report H2 diff	present	-0.185	PASS	
+S2-10 verdicts honest	present	2x DIRECTION HINT ONLY	PASS	

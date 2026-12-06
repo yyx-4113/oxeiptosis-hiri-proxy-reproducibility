@@ -1,0 +1,15 @@
+check	observed	expected	status	detail
+S3-0 prereg SHA256 unchanged	36fbfb12d3f10d26a59fe6d71b9c3d3305d3e0f594b6b3be2cd1d474b23240a9	listed	PASS	
+S3-1 gene symbol column parse	42	int>=38	PASS	
+S3-2 H3 axis effect	0.039218	0.039218	PASS	recomputed via gene-symbol column
+S3-3 H3 exact perm p	0.941558	0.941558	PASS	n=924
+S3-4 H3b axis effect	-0.434309	-0.434309	PASS	
+S3-5 H3b exact perm p	0.320346	0.320346	PASS	
+S3-6 H3 z_Keap1 effect	0.257516	0.257516	PASS	
+S3-6 H3 z_Pgam5 effect	0.476947	0.476947	PASS	
+S3-6 H3 z_Aifm1 effect	-0.616811	-0.616811	PASS	
+S3-7 H3 metric-specific CIs	4	4	PASS	
+S3-7 H3b metric-specific CIs	4	4	PASS	
+S3-8 report H3 effect present	present	0.039	PASS	
+S3-9 honest verdicts	2	2	PASS	
+S3-10 H3 opposite direction disclosed	present	present	PASS	IR-sham effect positive; direction_as_predicted=False for axis

@@ -1,0 +1,59 @@
+item	expected	observed	status	source
+abstract_words_le_300	<=300	274	PASS	https://journals.plos.org/plosone/s/submission-guidelines
+filename_le_60_chars	<=60	51	PASS	user convention
+no_graduate_title	none	[]	PASS	user convention
+forbidden:oxeiptosis+nuclear translocation	none	[]	PASS	concept correction + user convention
+forbidden:nuclear translocation+oxeiptosis	none	[]	PASS	concept correction + user convention
+forbidden:unsourced PLOS novelty claim	none	[]	PASS	concept correction + user convention
+forbidden:available on request	none	[]	PASS	concept correction + user convention
+forbidden:overclaim wording	none	[]	PASS	concept correction + user convention
+number:train_axis_mean	MS contains -0.571 AND source contains -0.571	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_axis_ci_low	MS contains -0.778 AND source contains -0.778	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_axis_ci_high	MS contains -0.363 AND source contains -0.363	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_axis_mean	MS contains -0.253 AND source contains -0.253	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_axis_ci_low	MS contains -0.521 AND source contains -0.521	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_axis_ci_high	MS contains 0.013 AND source contains 0.013	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_keap1	MS contains -1.080 AND source contains -1.080	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_keap1	MS contains -0.626 AND source contains -0.626	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_aifm1	MS contains -0.687 AND source contains -0.687	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_aifm1	MS contains -0.493 AND source contains -0.493	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:iri_between_diff	MS contains -0.094 AND source contains -0.094	MS=True SRC=True	PASS	results/iri_severity_report.md
+number:iri_ci_low	MS contains -0.501 AND source contains -0.501	MS=True SRC=True	PASS	results/iri_severity_report.md
+number:iri_ci_high	MS contains 0.307 AND source contains 0.307	MS=True SRC=True	PASS	results/iri_severity_report.md
+number:iri_mc_se	MS contains 0.0033 AND source contains 0.0033	MS=True SRC=True	PASS	results/iri_severity_report.md
+number:age_interaction	MS contains -1.128 AND source contains -1.128	MS=True SRC=True	PASS	results/age_timecourse_report.md
+number:age_p	MS contains 0.310 AND source contains 0.310	MS=True SRC=True	PASS	results/age_timecourse_report.md
+number:trend_rho	MS contains -0.626 AND source contains -0.626	MS=True SRC=True	PASS	results/age_timecourse_report.md
+number:trend_q	MS contains 0.078 AND source contains 0.0784	MS=True SRC=True	PASS	results/age_timecourse_report.md
+number:irf8_diff	MS contains 1.274 AND source contains 1.274	MS=True SRC=True	PASS	results/irf8_perturbation_report.md
+number:h1_inter	MS contains -0.717 AND source contains -0.717	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h1_ci_low	MS contains -1.565 AND source contains -1.565	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h1_ci_high	MS contains 0.184 AND source contains 0.184	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h1_p	MS contains 0.215 AND source contains 0.2150	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h1_q	MS contains 0.715 AND source contains 0.7150	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h2_diff	MS contains -0.185 AND source contains -0.185	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h2_ci_low	MS contains -0.717 AND source contains -0.717	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h2_ci_high	MS contains 0.386 AND source contains 0.386	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h2_p	MS contains 0.608 AND source contains 0.6081	MS=True SRC=True	PASS	results/study2_prereg_report.md
+number:h3_diff	MS contains 0.039 AND source contains 0.039	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3_ci_low	MS contains -0.861 AND source contains -0.861	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3_ci_high	MS contains 0.926 AND source contains 0.926	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3_p	MS contains 0.942 AND source contains 0.9416	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3b_diff	MS contains -0.434 AND source contains -0.434	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3b_ci_low	MS contains -1.205 AND source contains -1.205	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3b_ci_high	MS contains 0.304 AND source contains 0.304	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:h3b_p	MS contains 0.320 AND source contains 0.3203	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:sanity_s100a9	MS contains 3.462 AND source contains 3.462	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:sanity_s100a8	MS contains 3.057 AND source contains 3.057	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:sanity_cxcl2	MS contains 2.682 AND source contains 2.682	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:sanity_ccl2	MS contains 2.590 AND source contains 2.590	MS=True SRC=True	PASS	results/study3_prereg_report.md
+number:sanity_il1b	MS contains 1.903 AND source contains 1.903	MS=True SRC=True	PASS	results/study3_prereg_report.md
+fact:n_train_pairs	present in both	MS=True SRC=True	PASS	results/axis_consistency_report.md
+fact:n_val_pairs	present in both	MS=True SRC=True	PASS	results/axis_consistency_report.md
+fact:n_iri_pos	present in both	MS=True SRC=True	PASS	results/iri_severity_report.md
+fact:n_iri_neg	present in both	MS=True SRC=True	PASS	results/iri_severity_report.md
+fact:scrna_co_detect	present in both	MS=True SRC=True	PASS	results/scrna_localization_report.md
+fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_report.md
+data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
+repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
+data_availability_tag	v0.1.0	present	PASS	versioned repository artifact

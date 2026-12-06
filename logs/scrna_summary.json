@@ -1,0 +1,9 @@
+{
+  "report": "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\results\\scrna_localization_report.md",
+  "n_groups": 8,
+  "n_correlations": 40,
+  "n_audit": 33,
+  "gse189539_sample_labels": "absent - pseudobulk impossible",
+  "gse171539_design": "1 sample per timepoint - descriptive only",
+  "gse315482_design": "2 IR / 2 sham - descriptive only"
+}

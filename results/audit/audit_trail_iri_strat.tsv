@@ -1,0 +1,23 @@
+metric	dataset	value	source_file	method	recorded_utc
+n_pairs_IRI_pos	GSE151648	23	gsm_characteristics.tsv	GEO submitter annotation	2026-11-30 06:48:28 UTC
+n_pairs_IRI_neg	GSE151648	17	gsm_characteristics.tsv	GEO submitter annotation	2026-11-30 06:48:28 UTC
+z_KEAP1.between_group_diff	GSE151648	-0.122922	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:28 UTC
+z_KEAP1.ci95_low	GSE151648	-0.570860	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:28 UTC
+z_KEAP1.ci95_high	GSE151648	0.334377	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:28 UTC
+z_KEAP1.p_mc_permutation	GSE151648	0.628069	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:28 UTC
+z_PGAM5.between_group_diff	GSE151648	0.282687	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_PGAM5.ci95_low	GSE151648	-0.183791	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_PGAM5.ci95_high	GSE151648	0.761560	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_PGAM5.p_mc_permutation	GSE151648	0.281786	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_AIFM1.between_group_diff	GSE151648	-0.442419	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_AIFM1.ci95_low	GSE151648	-1.169911	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_AIFM1.ci95_high	GSE151648	0.217102	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+z_AIFM1.p_mc_permutation	GSE151648	0.208040	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:29 UTC
+axis_score.between_group_diff	GSE151648	-0.094218	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:30 UTC
+axis_score.ci95_low	GSE151648	-0.500585	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:30 UTC
+axis_score.ci95_high	GSE151648	0.306578	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:30 UTC
+axis_score.p_mc_permutation	GSE151648	0.673566	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:30 UTC
+directional_proxy.between_group_diff	GSE151648	-0.200728	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:31 UTC
+directional_proxy.ci95_low	GSE151648	-0.429859	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:31 UTC
+directional_proxy.ci95_high	GSE151648	0.052224	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:31 UTC
+directional_proxy.p_mc_permutation	GSE151648	0.110044	axis_scores_train.tsv	between-group; bootstrap n=1000; seed=20261127	2026-11-30 06:48:31 UTC

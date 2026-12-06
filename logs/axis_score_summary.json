@@ -1,0 +1,16 @@
+{
+  "report": "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\results\\axis_consistency_report.md",
+  "consistency_table": "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\results\\tables\\direction_consistency.tsv",
+  "audit_rows": 68,
+  "n_train_pairs": 40,
+  "n_validation_pairs": 21,
+  "consistent_metrics": [
+    "z_KEAP1",
+    "z_PGAM5",
+    "z_AIFM1",
+    "axis_score"
+  ],
+  "discordant_metrics": [
+    "directional_proxy"
+  ]
+}

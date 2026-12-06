@@ -1,0 +1,9 @@
+{
+  "mapping_file": "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\data\\manifest\\gene_mapping.tsv",
+  "sha256": "08cb1bd55e51f298e1d16ac7e66895bd5b20d22b2660b6478fa14caedeb1ef94",
+  "mappings": {
+    "KEAP1": "ENSG00000079999",
+    "PGAM5": "ENSG00000247077",
+    "AIFM1": "ENSG00000156709"
+  }
+}

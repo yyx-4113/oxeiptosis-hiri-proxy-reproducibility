@@ -1,0 +1,4 @@
+gene_symbol	ensembl_gene	mygene_id	match_score	source	query_url	queried_utc
+KEAP1	ENSG00000079999	9817	148.79999	MyGene.info v3	https://mygene.info/v3/query?q=KEAP1&scopes=symbol&fields=symbol,ensembl.gene&species=human	2026-11-27 08:18:04 UTC
+PGAM5	ENSG00000247077	192111	148.79999	MyGene.info v3	https://mygene.info/v3/query?q=PGAM5&scopes=symbol&fields=symbol,ensembl.gene&species=human	2026-11-27 08:18:04 UTC
+AIFM1	ENSG00000156709	9131	148.79999	MyGene.info v3	https://mygene.info/v3/query?q=AIFM1&scopes=symbol&fields=symbol,ensembl.gene&species=human	2026-11-27 08:18:04 UTC

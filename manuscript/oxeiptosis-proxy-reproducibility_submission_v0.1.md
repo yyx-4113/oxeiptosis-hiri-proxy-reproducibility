@@ -1,0 +1,122 @@
+# Reproducibility of a three-gene transcriptional proxy for oxeiptosis across hepatic ischemia–reperfusion cohorts
+
+**Article type:** Research Article (methods and reproducibility assessment)
+
+**Author:** Yongxin Yang
+
+**Affiliation:** The Second Affiliated Hospital of Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350003, China
+
+**Correspondence:** 960856791@qq.com
+
+---
+
+## Abstract
+
+Oxeiptosis is a ROS-induced, caspase-independent cell death pathway whose decisive molecular events—PGAM5-mediated dephosphorylation of AIFM1 at Ser116 and dissociation of the KEAP1–PGAM5 complex—are post-translational and therefore not directly observable in transcriptomic data. Despite this, hepatic ischemia–reperfusion injury (HIRI) studies increasingly interpret messenger RNA abundance of the three core genes KEAP1, PGAM5 and AIFM1 as an "oxeiptosis axis". We asked whether this three-gene transcriptional proxy is reproducible and statistically robust across independent HIRI cohorts. We analysed eleven GEO cohorts spanning human and mouse bulk, single-cell and spatial transcriptomes. Two hypotheses were preregistered and frozen before their respective out-of-sample analyses. Scores were computed as within-cohort z-score averages; inference used exact or Monte Carlo permutation, per-metric bootstrap confidence intervals and Benjamini–Hochberg correction, with independent recalculation of key statistics. In the training cohort (GSE151648, 40 paired samples) the proxy decreased after transplantation (mean −0.571, 95% CI −0.778 to −0.363), and the direction was concordant in an external cohort (GSE12720, 21 pairs; −0.253, 95% CI −0.521 to 0.013) although its interval crossed zero. No association was detected with IRI severity, age, or genetic perturbation. In a preregistered, previously unanalysed cohort with verified successful ischemia–reperfusion modeling (GSE302628, n=6 per group), the proxy showed no response (IR minus sham +0.039, exact permutation p=0.942). In single-cell data, all three genes were simultaneously detected in only 0.03–0.38% of cells. These results do not support the reproducibility of a three-gene transcriptional proxy as an indicator of oxeiptosis activity in HIRI. We recommend that transcriptomic cell-death studies distinguish transcriptional proxies from pathway activity, preregister hypotheses, and report exact small-sample inference alongside effect sizes. All findings are observational predictions and require protein-level experimental validation.
+
+---
+
+## Introduction
+
+Hepatic ischemia–reperfusion injury (HIRI) is a central determinant of graft outcomes after liver transplantation and resection, and oxidative stress is a well-established driver of its inflammatory and cell-death cascades [1,2]. In recent years, transcriptome-based studies of HIRI have increasingly adopted a recurring template: a programmed cell death (PCD) gene set intersected with differentially expressed genes, followed by machine-learning signature construction, immune infiltration analysis and molecular docking [3]. This template has been applied to multiple PCD modalities, including metabolic cell death [3]. Its breadth has outpaced scrutiny of whether the resulting gene signatures actually report the underlying cell-death pathway.
+
+Oxeiptosis was defined by Holze and colleagues in 2018 as a ROS-induced, caspase-independent apoptosis-like cell death pathway [4]. Mechanistically, oxidative modification of KEAP1 releases PGAM5, which dephosphorylates AIFM1 at Ser116; AIFM1 remains mitochondrial, and cell death proceeds independently of caspases [4,5]. This distinction matters: AIFM1 nuclear translocation with DNA fragmentation is the hallmark of parthanatos, a different PCD modality [6,7], and the two mechanisms must not be conflated. Because the decisive events of oxeiptosis are a post-translational modification and a protein–protein dissociation, messenger RNA abundance of KEAP1, PGAM5 and AIFM1 cannot by itself demonstrate that the pathway is active. Any score built from these three transcripts is a transcriptional proxy, not a measurement of pathway activity.
+
+Nevertheless, three-gene "oxeiptosis signatures" are being used in transcriptomic studies as though they indexed pathway activity. Whether such a proxy behaves consistently across cohorts, and whether it can survive appropriate small-sample statistical inference, has not been systematically evaluated. Here we address that question directly. Rather than asking whether oxeiptosis contributes to HIRI—a biological claim that transcriptomics cannot adjudicate—we ask whether the three-gene transcriptional proxy is reproducible and statistically robust across independent HIRI cohorts. We report all analyses, including those that failed to support our preregistered hypotheses, and provide an audit trail linking every reported number to a source artifact.
+
+## Materials and Methods
+
+### Study design and data sources
+
+This study is a retrospective, multi-cohort methodological evaluation of publicly available transcriptomic datasets. No new patient samples or animal experiments were generated; ethical approval was therefore not required. Eleven GEO series were included after metadata verification against official NCBI GEO SOFT records (S1 Table). Verification confirmed sample numbers, platforms and group labels for every series; cohort provenance is described in the original publications [8,9,10,11,12]. Human cohorts comprised GSE151648 (bulk RNA-seq; 80 samples, 40 pre-/40 post-transplant pairs; 23 IRI-positive and 17 IRI-negative patients), GSE12720 (array, GPL570; 63 samples forming 21 donor/pre/post triplets), GSE14951 (array, GPL570; 5 donor, 5 normal and 5 reperfused-2h samples), and single-cell series GSE171539 (3 samples), GSE189539 (8 samples), and GSE315482. Mouse cohorts comprised GSE10652, GSE10654, GSE171982, GSE279693, GSE302628 and the spatial/single-cell series GSE315482. Full details are in S1 Table and in the metadata audit report (S2 File).
+
+A crucial caveat was established during metadata review: GSE12720 was designed to compare living- versus deceased-donor grafts, not as a dedicated IRI cohort. Its pre/post pairs therefore provide only limited external validation. Similarly, GSE189539's merged count matrix contains no sample-identity column, precluding pseudobulk grouping; GSE171539 contains one sample per time point, so cells are not independent biological replicates.
+
+### Gene set definition and provenance
+
+The gene set was defined a priori as the three core genes of the oxeiptosis axis: KEAP1, PGAM5 and AIFM1. Human and mouse Ensembl identifiers were obtained from MyGene (query URLs and results recorded in the mapping table; S2 File); they were not taken from memory. The frozen GMT files and their SHA256 checksums are provided in S2 File. This is a study-defined gene set, not an MSigDB collection; we found no official MSigDB oxeiptosis gene set at the time of analysis. Probe-level mapping for GPL570 and GPL5759 used the highest-mean-expression probe per gene across all samples of the respective cohort, with probe identities recorded in S2 Table.
+
+### Transcriptional proxy scoring
+
+For bulk cohorts, counts or FPKM values were converted to log2(x+1) after library-size normalisation where applicable, and each gene was transformed to a within-cohort z-score. The axis score was the arithmetic mean of the three z-scores. A second, directional proxy was pre-specified as a sensitivity check only, encoding the prior hypothesis that KEAP1 and PGAM5 decrease and total AIFM1 increases after reperfusion; because its direction was contradicted by the data, conclusions are based on the direction-agnostic axis score. For single-cell data, the same three-gene z-score average was computed within each dataset, but because of extreme sparsity we report both the all-cell and the expression-positive subsets. Cell-type localisation used classic marker score correlations and is exploratory only.
+
+### Statistical analysis
+
+Paired post-to-pre changes were assessed with two-sided t-tests and Wilcoxon signed-rank tests, with 1,000 paired bootstrap resamples (seed 20261127) for 95% percentile confidence intervals. Group comparisons used exact permutation tests where the number of label assignments was tractable (400 assignments for the 2×2 age design; C(15,5)=3,003 for GSE14951; C(6,3)=20 for the IRF8-cKO design; 924 for the n=6 versus n=6 GSE302628 comparison). For the IRI-severity comparison, C(40,23)≈8.9×10^10 assignments could not be enumerated exactly; we used 20,000 fixed-seed Monte Carlo permutations with a continuity correction and reported the Monte Carlo standard error. Bootstrap and permutation streams used independent seeds. Benjamini–Hochberg correction was applied within pre-specified families of tests. Where percentile bootstrap intervals conflicted with exact permutation p-values, the permutation result governed inference, as specified in the frozen analysis plan. Each metric received its own bootstrap resampling; an initial implementation error that shared one bootstrap distribution across metrics was detected during audit and corrected before final analysis. Single-cell data were treated as descriptive only, with no between-group tests for cohorts lacking independent biological replicates.
+
+### Preregistration and independent audit
+
+Two sets of out-of-sample hypotheses were written and hashed before the corresponding datasets were analysed (SHA256 01a7deaf… for study 2 and 36fbfb12… for study 3; both verified unchanged at execution). Hypothesis H1 predicted that a high-fat diet would amplify the post-IRI decrease in axis score in GSE279693; H2 predicted lower axis scores 2 hours after reperfusion in GSE14951; H3 predicted lower axis scores after IR than sham in the previously unanalysed GSE302628, with an exploratory H3b for oridonin treatment. No endpoint, grouping or decision rule was changed after data inspection. An independent audit script recalculated key statistics from raw source files using different implementation paths without importing the analysis scripts; all audit checks passed (23/23, 13/13, 14/14 for the three audit rounds). As a data-quality control for the negative H3 result, we examined classical HIRI inflammatory markers in GSE302628; this check was exploratory and did not alter the preregistered decision.
+
+## Results
+
+### Directional consistency between training and external cohorts
+
+In the training cohort GSE151648, the axis score decreased from pre- to post-transplantation (mean −0.571, 95% CI −0.778 to −0.363; paired t p<0.0001; Table 2). The external cohort GSE12720 showed a concordant direction (−0.253, 95% CI −0.521 to 0.013; p=0.0779), but its confidence interval crossed zero. Individual genes were concordant in direction: KEAP1 decreased by −1.080 (95% CI −1.325 to −0.838) in training and −0.626 (−1.027 to −0.204) in validation; AIFM1 decreased by −0.687 (−1.026 to −0.345) and −0.493 (−0.932 to −0.133); PGAM5 did not change appreciably in either cohort. The prespecified directional proxy was not concordant and was discarded as a hypothesis contradicted by the data. Because GSE12720 is a donor-type study, this concordance is descriptive rather than confirmatory.
+
+### Severity, age and genetic-context analyses
+
+Among 23 IRI-positive and 17 IRI-negative paired patients in GSE151648, the between-group difference in post-minus-pre axis change was −0.094 (95% CI −0.501 to 0.307; Welch p=0.666; Monte Carlo permutation p=0.674, SE 0.0033; BH q=0.674). No severity association was detected. In GSE10654 (young and old mice, sham versus 90-minute ischemia plus 1-hour reperfusion, n=3 per cell), the age-by-reperfusion interaction for axis score was −1.128 (exact permutation p=0.310). A descriptive ischemia-duration trend in old mice in GSE10652 (Spearman ρ=−0.626, nominal p=0.029) did not survive Benjamini–Hochberg correction across eight trend tests (q=0.078). In the hepatocyte-specific IRF8 knockout cohort GSE171982, the KO-minus-WT axis difference was +1.274, but with three samples per group the minimum attainable two-sided permutation p-value is 0.10, which is exactly what was observed; this design cannot yield a statistically significant result and is reported only as a direction check.
+
+### Single-cell sparsity limits the proxy
+
+Across three single-cell datasets, the fraction of cells with any of the three core genes detected ranged from 0.126 to 0.221, but simultaneous detection of all three occurred in only 0.03–0.38% of cells (GSE171539: 0.38%, 0.12% and 0.03% at pre-procurement, end-preservation and post-reperfusion; GSE189539: 0.10%; GSE315482: 0.17–0.35%). Under such sparsity, whole-population z-score distributions are dominated by undetected values; we therefore reported the expression-positive subset. Correlations between axis score and cell-type marker scores were small (approximately |ρ|<0.25) and are exploratory; they do not establish cell-type-specific pathway activity. These data indicate that a three-gene z-score proxy is poorly supported at single-cell resolution.
+
+### Preregistered out-of-sample hypotheses
+
+For H1 in GSE279693 (normal or high-fat diet × sham or IRI, n=3 per group), the high-fat minus normal difference in IRI effect on axis score was −0.717 (95% CI −1.565 to 0.184; exact permutation p=0.215; BH q=0.715), concordant in direction with the hypothesis but not significant. For H2 in GSE14951, the reperfused-2h minus donor/normal difference was −0.185 (95% CI −0.717 to 0.386; exact permutation p=0.608; q=0.608), again directionally concordant but not significant. A secondary metric in H1 showed a bootstrap interval excluding zero while the exact permutation p-value was 0.585; with n=3 per group, percentile bootstrap coverage is unreliable, and the permutation result governs inference, as preregistered. Neither hypothesis was treated as supported.
+
+For H3 in the previously unanalysed GSE302628 cohort (6 sham, 6 IR, 6 IR plus oridonin), the axis score after IR was +0.039 relative to sham (95% CI −0.861 to 0.926; exact permutation p=0.942 among 924 assignments; BH q=0.942). The direction was opposite to the preregistered prediction. The exploratory H3b comparison was −0.434 (95% CI −1.205 to 0.304; p=0.320; q=0.577), also not supported. To exclude a failed model as an explanation, we checked classical injury markers in the same samples: S100a9 increased by 3.462, S100a8 by 3.057, Cxcl2 by 2.682, Ccl2 by 2.590 and Il1b by 1.903 log2 units in IR versus sham. The model was therefore biologically responsive while the oxeiptosis transcriptional proxy was not.
+
+## Discussion
+
+We evaluated whether a three-gene transcriptional proxy for oxeiptosis behaves reproducibly across HIRI cohorts. The principal finding is that it does not. A decrease observed in a human transplantation cohort was directionally echoed in a second cohort whose confidence interval crossed zero, but did not extend to severity stratification, age interaction, genetic perturbation or two preregistered out-of-sample tests; in a third, larger cohort with verified successful IR modeling, the point estimate was essentially zero and slightly positive. At single-cell resolution, all three genes were simultaneously detectable in fewer than 0.4% of cells. Taken together, these results do not support the use of KEAP1/PGAM5/AIFM1 transcript levels as a reproducible indicator of oxeiptosis activity in HIRI.
+
+The biological interpretation follows from the pathway's mechanism. Oxeiptosis is triggered by ROS-induced KEAP1 oxidation, PGAM5 release and AIFM1 Ser116 dephosphorylation [4,5]. These events are post-translational; mRNA abundance may be unchanged while pathway flux changes substantially. Asking whether three transcript levels track oxeiptosis activity is therefore analogous to asking whether transcript levels of a phosphorylated kinase report its phosphorylation state. The appropriate readout is protein-level: p-AIFM1 Ser116 normalised to total AIFM1, and KEAP1–PGAM5 association by co-immunoprecipitation. Nuclear AIFM1 or DNA fragmentation would instead index parthanatos [6] and should not be used as an oxeiptosis endpoint. Our results do not exclude a role for oxeiptosis in HIRI; they show that transcriptomic proxies cannot establish it.
+
+Several statistical lessons emerge. First, small cohorts permit only limited inference: with three samples per group the exact permutation p-value cannot fall below 0.10, so a non-significant result is uninformative rather than negative evidence. Second, percentile bootstrap intervals at n=3 can exclude zero while exact permutation tests do not; where label exchangeability is defensible, the permutation test should govern. Third, an audit detected that a shared bootstrap distribution had been reused across metrics, producing identical confidence intervals for different genes; independent resampling per metric is essential. Fourth, public datasets are frequently reused beyond their original design: GSE12720 is a donor-type study, and treating it as an IRI validation cohort inflates apparent support. These issues are amplified in gene-set-intersection workflows, where the same data may be used both to define and to evaluate a signature.
+
+We therefore recommend the following reporting standards for transcriptomic PCD studies: (i) state explicitly whether the signature measures transcript abundance or pathway activity, and avoid activity claims for post-translationally regulated pathways; (ii) preregister hypotheses, endpoints and decision rules before examining the validation data; (iii) report effect sizes with intervals derived from methods appropriate to the sample size, and prefer exact permutation for small n; (iv) verify that a negative result is not attributable to failed modeling by checking classical injury or pathway readouts; and (v) deposit frozen gene sets, checksums and analysis scripts so that claims can be independently reproduced.
+
+This study has limitations. All data are retrospective and drawn from public repositories with heterogeneous platforms and ischemia protocols; cross-cohort direction comparisons do not control for these differences. Several cohorts are small, so several analyses are hypothesis-generating rather than confirmatory. We did not perform wet-lab validation, and our conclusions concern the reliability of a transcriptional proxy, not the presence or absence of oxeiptosis in HIRI. Conversely, the study's strengths are its preregistered out-of-sample design, exact small-sample inference, independent recalculation of key statistics, and a complete audit trail.
+
+In conclusion, a three-gene oxeiptosis transcriptional proxy is not reproducible as an indicator of pathway activity in HIRI across the cohorts examined. Claims that oxeiptosis is activated in HIRI should rest on protein-level evidence—AIFM1 Ser116 dephosphorylation and KEAP1–PGAM5 dissociation—rather than on transcript-level signatures.
+
+## Supporting Information
+
+- **S1 Table.** Cohort characteristics and metadata verification results.
+- **S2 Table.** Probe selection for GPL570 and GPL5759.
+- **S3 Table.** Full single-cell marker correlation results.
+- **S1 File.** Frozen preregistration documents for studies 2 and 3 with SHA256 checksums.
+- **S2 File.** Analysis scripts, central configuration and gene-set provenance.
+
+## Data Availability Statement
+
+All source data are publicly available from the NCBI Gene Expression Omnibus under accessions GSE151648, GSE12720, GSE14951, GSE171539, GSE189539, GSE315482, GSE171982, GSE279693, GSE10652, GSE10654 and GSE302628. Derivative tables, frozen gene sets with SHA256 checksums, preregistration files, analysis scripts and complete audit trails are available in the versioned repository https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility (release tag v0.1.0). File-level SHA256 checksums for the deposited artifacts are listed in MANIFEST.tsv at that tag.
+
+## Acknowledgments
+
+The author thanks the investigators who deposited the public datasets used in this study.
+
+## Competing Interests
+
+The author declares no competing interests.
+
+## Funding
+
+No specific funding was received for this work.
+
+## References
+
+1. Choi EK, Lim DG. Hepatic ischemia-reperfusion injury with respect to oxidative stress and inflammatory response: a narrative review. J Yeungnam Med Sci. 2023;40(2):115–122. PMID: 35306779.
+2. George J, Lu Y, Tsuchishima M, Tsutsumi M. Cellular and molecular mechanisms of hepatic ischemia-reperfusion injury: the role of oxidative stress and therapeutic approaches. Redox Biol. 2024. PMID: 38970988. DOI: 10.1016/j.redox.2024.103258.
+3. Yu H, Cao Y, Wang J, et al. Identification of key genes related to metabolic cell death in hepatic ischemia-reperfusion injury from transcriptome data and mechanism research using single-cell data. Front Immunol. 2025;16:1695979. PMID: 41550926.
+4. Holze C, Michaudel C, Mackowiak C, et al. Oxeiptosis, a ROS-induced caspase-independent apoptosis-like cell-death pathway. Nat Immunol. 2018;19(2):130–140. DOI: 10.1038/s41590-017-0013-y. PMID: 29255269.
+5. Scaturro P, Pichlmair A. Oxeiptosis—a cell death pathway to mitigate damage caused by radicals. Cell Death Differ. 2018;25(7):1191–1193. DOI: 10.1038/s41418-018-0134-3.
+6. Fatokun AA, Dawson VL, Dawson TM. Parthanatos: mitochondrial-linked mechanisms and therapeutic opportunities. Br J Pharmacol. 2014;171(8):2000–2016. PMID: 24684389. DOI: 10.1111/bph.12416.
+7. Huang P, Chen G, Jin W, Mao K, Wan H, He Y. Molecular mechanisms of parthanatos and its role in diverse diseases. Int J Mol Sci. 2022;23(13):7292. PMID: 35806303. DOI: 10.3390/ijms23137292.
+8. Sosa RA, Terry AQ, Kaldas FM, et al. Disulfide High-Mobility Group Box 1 Drives Ischemia-Reperfusion Injury in Human Liver Transplantation. Hepatology. 2021. PMID: 32426849.
+9. Wang L, Li J, He S, et al. Resolving the graft ischemia-reperfusion injury during liver transplantation at the single cell resolution. Cell Death Dis. 2021. PMID: 34103479.
+10. Sun XL, Zhang YL, Xi SM, et al. MiR-330-3p suppresses phosphoglycerate mutase family member 5-induced mitophagy to alleviate hepatic ischemia-reperfusion injury. J Cell Biochem. 2018. PMID: 30269356. DOI: 10.1002/jcb.27711.
+11. Liu R, Wang G, Qian Y, et al. Hexosamine biosynthesis dysfunction-induced LIFR N-glycosylation deficiency exacerbates steatotic liver ischemia/reperfusion injury. Metabolism. 2025. PMID: 40185397. DOI: 10.1016/j.metabol.2025.156258.
+12. Huber N, Sakai N, Eismann T, et al. Age-related decrease in proteasome expression contributes to defective nuclear factor-kappaB activation during hepatic ischemia/reperfusion. PMID: 19206148.

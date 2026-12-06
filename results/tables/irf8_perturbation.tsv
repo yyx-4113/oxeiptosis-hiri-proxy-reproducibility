@@ -1,0 +1,5 @@
+metric	mean_kO_minus_wt	p_exact_two_sided	n_permutations	min_attainable_p	null_ci95
+z_Keap1	1.5348174647217092	0.1	20	0.1	(-1.399, 1.399)
+z_Pgam5	1.0574453697087365	0.2	20	0.1	(-1.393, 1.393)
+z_Aifm1	1.228306130045143	0.2	20	0.1	(-1.404, 1.404)
+axis_score	1.2735229881585295	0.1	20	0.1	(-1.263, 1.263)

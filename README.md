@@ -1,0 +1,72 @@
+# Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury
+
+This repository contains the versioned analysis artifacts for the PLOS ONE
+Research Article "Reproducibility of a three-gene transcriptional proxy for
+oxeiptosis across hepatic ischemia-reproducibility cohorts". It is a methods
+and reproducibility assessment, not a claim that oxeiptosis is active in HIRI.
+All computational results are predictions/descriptions and require protein-level
+validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
+
+## File map
+
+- `config/central_config.json` - frozen dataset roles, seed, gene set definition.
+- `scripts/01-15_*.py` - staged analysis, audits and manuscript audit.
+- `scripts/verify_manifest.py` - integrity check used by the release workflow.
+- `data/manifest/` - GEO metadata verification, gene-ID mapping, SHA256 of raw downloads.
+- `genesets/` - frozen three-gene GMT files, SHA256SUMS and provenance note.
+- `preregistration/` - frozen hypotheses for studies 2 and 3, checksums, clarification.
+- `results/tables/` - sample-level scores and all inferential result tables.
+- `results/audit/` - full audit trails for every reported number.
+- `results/*.md` - human-readable reports for each analysis stage.
+- `logs/*.json` - machine-readable run summaries.
+- `submission/` - verified journal requirements and manuscript figure/table plan.
+- `manuscript/` - the submitted manuscript source.
+- `MANIFEST.tsv` - path, byte size and SHA256 for every distributed file.
+
+## Reproduction
+
+Raw GEO files are NOT redistributed here (286 MB); download them from the NCBI
+GEO URLs recorded in `data/manifest/data_manifest.tsv` into `data/raw/`, then
+verify against `data/manifest/raw_sha256_study2.tsv` and
+`raw_sha256_study3.tsv`. Run the stages from the repository root:
+
+```bash
+python scripts/01_geo_metadata_audit.py
+python scripts/02_freeze_geneset.py
+python scripts/03_gene_mapping.py
+python scripts/04_axis_score.py
+python scripts/05_independent_check.py
+python scripts/06_age_timecourse.py
+python scripts/07_irf8_perturbation.py
+python scripts/08_scrna_localization.py
+python scripts/09_iri_stratification.py
+python scripts/10_round2_audit.py
+python scripts/11_prereg_study2.py
+python scripts/12_study2_audit.py
+python scripts/13_prereg_study3.py
+python scripts/14_study3_audit.py
+python scripts/verify_manifest.py
+```
+
+`15_manuscript_audit.py` expects the manuscript one directory above the
+analysis root in the original project workspace; in this repository the
+manuscript is placed under `manuscript/` for reading only.
+
+## Software
+
+Python 3.13.14; pandas 3.1.2, numpy 2.5.4, scipy 1.18.1. Seed 20261127.
+No R packages are required for these stages.
+
+## Caveats
+
+1. The gene set is study-defined (three mechanistic genes), not an MSigDB set.
+2. RNA abundance cannot report AIFM1 Ser116 dephosphorylation or KEAP1-PGAM5
+   dissociation; AIFM1 nuclear translocation/DNA fragmentation is parthanatos,
+   not oxeiptosis.
+3. GSE12720 is a donor-type study and provides only limited external validation.
+4. GSE171539 has one sample per time point and GSE189539 has no sample-identity
+   column; no between-group tests were performed on these single-cell data.
+5. With n=3 per group the minimum attainable two-sided exact permutation p is
+   0.10; non-significance in those cohorts is uninformative, not proof of no effect.
+6. Monte Carlo permutation for IRI severity used 20,000 draws (fixed seed) with
+   reported MC standard error; exact enumeration was infeasible.

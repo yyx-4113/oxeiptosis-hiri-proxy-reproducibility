@@ -1,0 +1,24 @@
+check	observed	expected	status	detail
+A1 IRF8 axis delta	1.273523	1.273523	PASS	
+A2 IRF8 exact p	0.1000	0.1000	PASS	
+A3 IRF8 n_permutations	20	20	PASS	
+B1 GSE10654 interaction	-1.127661	-1.127661	PASS	
+B2 young IR effect	-0.332637	-0.332637	PASS	
+B3 old IR effect	-1.460298	-1.460298	PASS	
+B4 GSE10654 perm p	0.3100	0.3100	PASS	n=400
+C1 IRI n_pos	23	23	PASS	
+C2 IRI n_neg	17	17	PASS	
+C3 IRI between-group diff	-0.094218	-0.094218	PASS	
+C4 IRI Welch p	0.666022	0.666022	PASS	
+C5 IRI Mann-Whitney p	0.912855	0.912855	PASS	
+C6 IRI bootstrap CI overlap	(-0.533,0.283)	(-0.501,0.307)	PASS	different seed, 2000 vs 1000 draws -- intervals should overlap
+C7 IRI MC perm p (diff seed)	0.6761	0.6736	PASS	tolerance +/-0.0133 = 4x MC SE
+D1 report IRI axis diff	present	-0.094	PASS	
+D2 report IRI sample counts	present	23/17	PASS	
+D3 report axis train delta	present	match TSV	PASS	
+D4 report IRF8 delta	present	1.274	PASS	
+D5 report GSE10654 interaction	present	-1.128	PASS	
+D6 proposal no stale GSE12720 11/9	absent	absent	PASS	
+D7 scRNA report detection limit stated	present	0.0003-0.0038 + stated limit	PASS	
+E1 GMT SHA256	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	listed in SHA256SUMS	PASS	
+F1 no frac_axis_positive_expressing in TSV	absent	absent	PASS	

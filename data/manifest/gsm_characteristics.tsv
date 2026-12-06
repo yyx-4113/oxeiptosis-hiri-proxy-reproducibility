@@ -1,0 +1,454 @@
+gse	gsm	title	key	value	phase	organism	platform	sample_type
+GSE151648	GSM4587525	100-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587525	100-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587526	100-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587526	100-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587527	102-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587527	102-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587528	102-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587528	102-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587529	103-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587529	103-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587530	103-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587530	103-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587531	105-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587531	105-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587532	105-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587532	105-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587533	106-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587533	106-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587534	106-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587534	106-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587535	107-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587535	107-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587536	107-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587536	107-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587537	108-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587537	108-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587538	108-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587538	108-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587539	109-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587539	109-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587540	109-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587540	109-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587541	111-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587541	111-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587542	111-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587542	111-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587543	112-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587543	112-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587544	112-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587544	112-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587545	113-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587545	113-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587546	113-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587546	113-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587547	114-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587547	114-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587548	114-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587548	114-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587549	115-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587549	115-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587550	115-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587550	115-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587551	116-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587551	116-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587552	116-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587552	116-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587553	117-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587553	117-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587554	117-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587554	117-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587555	118-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587555	118-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587556	118-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587556	118-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587557	120-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587557	120-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587558	120-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587558	120-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587559	121-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587559	121-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587560	121-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587560	121-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587561	122-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587561	122-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587562	122-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587562	122-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587563	123-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587563	123-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587564	123-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587564	123-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587565	124-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587565	124-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587566	124-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587566	124-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587567	125-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587567	125-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587568	125-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587568	125-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587569	126-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587569	126-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587570	126-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587570	126-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587571	127-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587571	127-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587572	127-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587572	127-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587573	128-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587573	128-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587574	128-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587574	128-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587575	129-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587575	129-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587576	129-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587576	129-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587577	82-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587577	82-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587578	82-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587578	82-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587579	85-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587579	85-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587580	85-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587580	85-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587581	86-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587581	86-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587582	86-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587582	86-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587583	87-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587583	87-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587584	87-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587584	87-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587585	88-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587585	88-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587586	88-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587586	88-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587587	89-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587587	89-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587588	89-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587588	89-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587589	91-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587589	91-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587590	91-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587590	91-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587591	92-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587591	92-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587592	92-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587592	92-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587593	93-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587593	93-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587594	93-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587594	93-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587595	94-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587595	94-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587596	94-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587596	94-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587597	95-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587597	95-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587598	95-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587598	95-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587599	96-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587599	96-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587600	96-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587600	96-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587601	97-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587601	97-Bx1	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587602	97-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587602	97-Bx2	iri	IRI+		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587603	98-Bx1	timepoint	Pre-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587603	98-Bx1	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587604	98-Bx2	timepoint	Post-transplant		Homo sapiens	GPL21290	SRA
+GSE151648	GSM4587604	98-Bx2	iri	IRI-		Homo sapiens	GPL21290	SRA
+GSE12720	GSM319257	LivPAPost	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319258	LivVCUDon(RC)	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319259	LivVCUPost(RC)	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319260	LivVCUPre(RC)	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319261	Liv19Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319262	Liv20Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319263	Liv20Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319264	Liv21Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319265	Liv23Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319266	Liv23Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319267	Liv24Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319268	Liv24Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319269	Liv19 Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319270	Liv19Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319271	Liv20Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319272	Liv21Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319273	Liv21Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319274	Liv23Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319275	Liv24Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319276	Liv25Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319277	Liv26Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319278	Liv29Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319279	Liv31Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319280	Liv32Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319281	Liv33Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319282	Liv42Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319283	Liv46Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319284	Liv26Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319285	Liv29Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319286	Liv32Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319287	Liv47Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319288	Liv48Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319289	Liv49Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319290	Liv50Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319291	Liv25Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319292	Liv33Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319293	Liv42Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319294	Liv46Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319295	Liv47Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319296	Liv48Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319297	Liv49Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319298	Liv50Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319299	Liv29Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319300	Liv31Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319301	Liv32Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319302	Liv33Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319303	Liv42Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319304	Liv46Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319305	Liv47Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319306	Liv48Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319307	Liv25Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319308	Liv26Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319309	Liv31Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319310	Liv49Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319311	Liv50Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319312	Liv27Don	unparsed	Donor type = Deceased Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319313	Liv27Pre	unparsed	Donor type = Deceased Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319314	Liv30Post	unparsed	Donor type = Living Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319315	LivPAPre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319316	Liv27Post	unparsed	Donor type = Deceased Donor	Post	Homo sapiens	GPL570	RNA
+GSE12720	GSM319317	Liv30Don	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE12720	GSM319318	Liv30Pre	unparsed	Donor type = Living Donor	Pre	Homo sapiens	GPL570	RNA
+GSE12720	GSM319319	LivPADon	unparsed	Donor type = Living Donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372247	Normal liver N10_E-AFMX-11-448274747	tissue	normal liver		Homo sapiens	GPL570	RNA
+GSE14951	GSM372247	Normal liver N10_E-AFMX-11-448274747	arrayexpress repository sample id	data retrieved from arrayexpress database, E-AFMX-11-448274747		Homo sapiens	GPL570	RNA
+GSE14951	GSM372247	Normal liver N10_E-AFMX-11-448274747	age	27 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM372247	Normal liver N10_E-AFMX-11-448274747	gender	female		Homo sapiens	GPL570	RNA
+GSE14951	GSM372248	Normal liver N11_E-AFMX-11-448274825	tissue	normal liver		Homo sapiens	GPL570	RNA
+GSE14951	GSM372248	Normal liver N11_E-AFMX-11-448274825	arrayexpress repository sample id	data retrieved from arrayexpress database, E-AFMX-11-448274825		Homo sapiens	GPL570	RNA
+GSE14951	GSM372248	Normal liver N11_E-AFMX-11-448274825	age	29 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM372248	Normal liver N11_E-AFMX-11-448274825	gender	female		Homo sapiens	GPL570	RNA
+GSE14951	GSM372249	Normal liver N12_E-AFMX-11-448274905	tissue	normal liver		Homo sapiens	GPL570	RNA
+GSE14951	GSM372249	Normal liver N12_E-AFMX-11-448274905	arrayexpress repository sample id	data retrieved from arrayexpress database, E-AFMX-11-448274905		Homo sapiens	GPL570	RNA
+GSE14951	GSM372249	Normal liver N12_E-AFMX-11-448274905	age	29 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM372249	Normal liver N12_E-AFMX-11-448274905	gender	male		Homo sapiens	GPL570	RNA
+GSE14951	GSM372250	Normal liver N13_E-AFMX-11-448274985	tissue	normal liver		Homo sapiens	GPL570	RNA
+GSE14951	GSM372250	Normal liver N13_E-AFMX-11-448274985	arrayexpress repository sample id	data retrieved from arrayexpress database, E-AFMX-11-448274985		Homo sapiens	GPL570	RNA
+GSE14951	GSM372250	Normal liver N13_E-AFMX-11-448274985	age	Not available		Homo sapiens	GPL570	RNA
+GSE14951	GSM372250	Normal liver N13_E-AFMX-11-448274985	gender	male		Homo sapiens	GPL570	RNA
+GSE14951	GSM372251	Normal liver N15_E-AFMX-11-448274667	tissue	normal liver		Homo sapiens	GPL570	RNA
+GSE14951	GSM372251	Normal liver N15_E-AFMX-11-448274667	arrayexpress repository sample id	data retrieved from arrayexpress database, E-AFMX-11-448274667		Homo sapiens	GPL570	RNA
+GSE14951	GSM372251	Normal liver N15_E-AFMX-11-448274667	age	not available		Homo sapiens	GPL570	RNA
+GSE14951	GSM372251	Normal liver N15_E-AFMX-11-448274667	gender	male		Homo sapiens	GPL570	RNA
+GSE14951	GSM372252	Donor liver T0-08	tissue	donor liver	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372252	Donor liver T0-08	donor	brain dead donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372252	Donor liver T0-08	age	48 years	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372252	Donor liver T0-08	gender	female	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372254	Donor liver T0-10	tissue	donor liver	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372254	Donor liver T0-10	donor	brain dead donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372254	Donor liver T0-10	age	83 years	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372254	Donor liver T0-10	gender	female	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372256	Donor liver T0-15	tissue	donor liver	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372256	Donor liver T0-15	donor	brain dead donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372256	Donor liver T0-15	age	40 years	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372256	Donor liver T0-15	gender	male	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372257	Donor liver T0-16	tissue	donor liver	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372257	Donor liver T0-16	donor	brain dead donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372257	Donor liver T0-16	age	38 years	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372257	Donor liver T0-16	gender	male	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372567	Donor liver T0-17	tissue	donor liver	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372567	Donor liver T0-17	donor	brain dead donor	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372567	Donor liver T0-17	age	58 years	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372567	Donor liver T0-17	gender	female	Don	Homo sapiens	GPL570	RNA
+GSE14951	GSM372599	Transplanted-reperfused liver T2-08	tissue	transplanted liver, 2 hours after reperfusion		Homo sapiens	GPL570	RNA
+GSE14951	GSM372599	Transplanted-reperfused liver T2-08	gender	female		Homo sapiens	GPL570	RNA
+GSE14951	GSM372599	Transplanted-reperfused liver T2-08	age	48 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM372599	Transplanted-reperfused liver T2-08	protocol	cold ischemia_8h 15min; Warm ischemia_60min		Homo sapiens	GPL570	RNA
+GSE14951	GSM372600	Transplanted-reperfused liver T2-10	tissue	transplanted liver, 2 hours after reperfusion		Homo sapiens	GPL570	RNA
+GSE14951	GSM372600	Transplanted-reperfused liver T2-10	gender	male		Homo sapiens	GPL570	RNA
+GSE14951	GSM372600	Transplanted-reperfused liver T2-10	age	34 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM372600	Transplanted-reperfused liver T2-10	protocol	cold ischemia_8h 15min; Warm ischemia_60min		Homo sapiens	GPL570	RNA
+GSE14951	GSM373314	Transplanted-reperfused liver T2-15	tissue	transplanted liver, 2 hours after reperfusion		Homo sapiens	GPL570	RNA
+GSE14951	GSM373314	Transplanted-reperfused liver T2-15	gender	male		Homo sapiens	GPL570	RNA
+GSE14951	GSM373314	Transplanted-reperfused liver T2-15	age	53 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM373314	Transplanted-reperfused liver T2-15	protocol	cold ischemia_6h 50min; Warm ischemia_40min		Homo sapiens	GPL570	RNA
+GSE14951	GSM373315	Transplanted-reperfused liver T2-16	tissue	transplanted liver, 2 hours after reperfusion		Homo sapiens	GPL570	RNA
+GSE14951	GSM373315	Transplanted-reperfused liver T2-16	gender	female		Homo sapiens	GPL570	RNA
+GSE14951	GSM373315	Transplanted-reperfused liver T2-16	age	48 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM373315	Transplanted-reperfused liver T2-16	protocol	cold ischemia_7h 30min; Warm ischemia_40min		Homo sapiens	GPL570	RNA
+GSE14951	GSM373324	Transplanted-reperfused liver T2-17	tissue	transplanted liver, 2 hours after reperfusion		Homo sapiens	GPL570	RNA
+GSE14951	GSM373324	Transplanted-reperfused liver T2-17	gender	female		Homo sapiens	GPL570	RNA
+GSE14951	GSM373324	Transplanted-reperfused liver T2-17	age	47 years		Homo sapiens	GPL570	RNA
+GSE14951	GSM373324	Transplanted-reperfused liver T2-17	protocol	cold ischemia_6h 50min; Warm ischemia_50min		Homo sapiens	GPL570	RNA
+GSE171539	GSM5226813	Pre-procurement liver sample [PP]	tissue	liver	Pre	Homo sapiens	GPL20795	SRA
+GSE171539	GSM5226813	Pre-procurement liver sample [PP]	treatment	Pre-procurement donor liver tisseue in liver transplatation	Pre	Homo sapiens	GPL20795	SRA
+GSE171539	GSM5226814	End of preservation liver sample [EP]	tissue	liver	Pre	Homo sapiens	GPL20795	SRA
+GSE171539	GSM5226814	End of preservation liver sample [EP]	treatment	End of preservation donor liver in liver transplatation	Pre	Homo sapiens	GPL20795	SRA
+GSE171539	GSM5226815	Post-reperfusion liver sample [PR]	tissue	liver	Post	Homo sapiens	GPL20795	SRA
+GSE171539	GSM5226815	Post-reperfusion liver sample [PR]	treatment	Post-reperfusion donor liver in liver transplatation	Post	Homo sapiens	GPL20795	SRA
+GSE189539	GSM5703380	Con_1	condition	before LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703380	Con_1	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703380	Con_1	age	63		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703381	Con_2	condition	before LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703381	Con_2	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703381	Con_2	age	62		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703382	Con_3	condition	before LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703382	Con_3	Sex	Female		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703382	Con_3	age	65		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703383	Con_4	condition	before LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703383	Con_4	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703383	Con_4	age	53		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703384	IR_1	condition	after LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703384	IR_1	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703384	IR_1	age	63		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703385	IR_2	condition	after LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703385	IR_2	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703385	IR_2	age	62		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703386	IR_3	condition	after LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703386	IR_3	Sex	Female		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703386	IR_3	age	65		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703387	IR_4	condition	after LT		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703387	IR_4	Sex	Male		Homo sapiens	GPL24676	SRA
+GSE189539	GSM5703387	IR_4	age	53		Homo sapiens	GPL24676	SRA
+GSE315482	GSM9429339	Sham_1 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429339	Sham_1 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429339	Sham_1 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429339	Sham_1 single-cell RNA-seq library	treatment	sham operation		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429339	Sham_1 single-cell RNA-seq library	batch	batch: Batch1		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429340	Sham_2 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429340	Sham_2 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429340	Sham_2 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429340	Sham_2 single-cell RNA-seq library	treatment	sham operation		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429340	Sham_2 single-cell RNA-seq library	batch	batch: Batch1		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429341	SedIR_1 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429341	SedIR_1 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429341	SedIR_1 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429341	SedIR_1 single-cell RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429341	SedIR_1 single-cell RNA-seq library	batch	batch: Batch1		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429342	SedIR_2 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429342	SedIR_2 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429342	SedIR_2 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429342	SedIR_2 single-cell RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429342	SedIR_2 single-cell RNA-seq library	batch	batch: Batch1		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429343	SedIR_3 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429343	SedIR_3 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429343	SedIR_3 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429343	SedIR_3 single-cell RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429343	SedIR_3 single-cell RNA-seq library	batch	batch: Batch2		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429344	SedIR_4 single-cell RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429344	SedIR_4 single-cell RNA-seq library	cell type	CD45+ immune cells		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429344	SedIR_4 single-cell RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429344	SedIR_4 single-cell RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429344	SedIR_4 single-cell RNA-seq library	batch	batch: Batch2		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	cell type	tissue section		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	treatment	sham operation		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429345	Spatial_SedSham_1  Spatial RNA-seq library	batch	batch: Batch3		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	cell type	tissue section		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	treatment	sham operation		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429346	Spatial_SedSham_2  Spatial RNA-seq library	batch	batch: Batch3		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	cell type	tissue section		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429347	Spatial_SedIR_1  Spatial RNA-seq library	batch	batch: Batch3		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	tissue	liver		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	cell type	tissue section		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	genotype	wild-type (WT C57BL/6)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	treatment	ischemia-reperfusion injury (60min ischemia/6h reperfusion)		Mus musculus	GPL24247	SRA
+GSE315482	GSM9429348	Spatial_SedIR_2  Spatial RNA-seq library	batch	batch: Batch3		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239383	IRF8-cKO-71	strain	C57bl/6 mice with hepatocyte-specific IRF8-deficient mice (IRF8-cKO)		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239383	IRF8-cKO-71	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239383	IRF8-cKO-71	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239384	IRF8-cKO-88	strain	C57bl/6 mice with hepatocyte-specific IRF8-deficient mice (IRF8-cKO)		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239384	IRF8-cKO-88	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239384	IRF8-cKO-88	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239385	IRF8-cKO-106	strain	C57bl/6 mice with hepatocyte-specific IRF8-deficient mice (IRF8-cKO)		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239385	IRF8-cKO-106	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239385	IRF8-cKO-106	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239386	WT-14	strain	C57bl/6 mice of wild type		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239386	WT-14	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239386	WT-14	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239387	WT-44	strain	C57bl/6 mice of wild type		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239387	WT-44	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239387	WT-44	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239388	WT-77	strain	C57bl/6 mice of wild type		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239388	WT-77	tissue	ischemic injury lobe of liver tissues		Mus musculus	GPL24247	SRA
+GSE171982	GSM5239388	WT-77	treatment	1 hour ischemia and 12 hour  reperfusion		Mus musculus	GPL24247	SRA
+GSE279693	GSM8578226	NS1	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578226	NS1	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578226	NS1	treatment	ND-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578227	NS2	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578227	NS2	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578227	NS2	treatment	ND-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578228	NS3	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578228	NS3	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578228	NS3	treatment	ND-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578229	NI1	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578229	NI1	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578229	NI1	treatment	ND-IRI		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578230	NI2	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578230	NI2	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578230	NI2	treatment	ND-IRI		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578231	NI3	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578231	NI3	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578231	NI3	treatment	ND-IRI		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578232	HS1	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578232	HS1	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578232	HS1	treatment	HFD-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578233	HS2	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578233	HS2	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578233	HS2	treatment	HFD-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578234	HS3	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578234	HS3	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578234	HS3	treatment	HFD-Sham		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578235	HI1	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578235	HI1	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578235	HI1	treatment	HFD-IRI		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578236	HI2	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578236	HI2	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578236	HI2	treatment	HFD-IRI		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578237	HI3	tissue	Liver		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578237	HI3	genotype	WT		Mus musculus	GPL28330	SRA
+GSE279693	GSM8578237	HI3	treatment	HFD-IRI		Mus musculus	GPL28330	SRA
+GSE10652	GSM269536	1month_sham (060712_05)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269537	1month_sham (060713_05)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269538	1month_sham (060714_01)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269539	1month_30/0 (060711_03)	unparsed	1month_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269540	1month_30/0 (060714_02)	unparsed	1month_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269541	1month_30/0 (060714_03)	unparsed	1month_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269542	1month_60/0 (060711_04)	unparsed	1month_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269543	1month_60/0 (060712_04)	unparsed	1month_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269544	1month_60/0 (060713_04)	unparsed	1month_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269545	1month_90/0 (060711_02)	unparsed	1month_90/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269546	1month_90/0 (060712_02)	unparsed	1month_90/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269547	1month_90/0 (060713_02)	unparsed	1month_90/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269548	1year_sham (060705_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269549	1year_sham (060706_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269550	1year_sham (060707_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10652	GSM269551	1year_30/0 (060705_03)	unparsed	1year_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269552	1year_30/0 (060706_03)	unparsed	1year_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269553	1year_30/0 (060707_03)	unparsed	1year_30/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269554	1year_60/0 (060705_04)	unparsed	1year_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269555	1year_60/0 (060706_04)	unparsed	1year_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269556	1year_60/0 (060707_04)	unparsed	1year_60/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269557	1year_90/0 (060706_02)	unparsed	1year_90/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269558	1year_90/0 (060707_02)	unparsed	1year_90/0		Mus musculus	GPL5759	RNA
+GSE10652	GSM269559	1year_90/0 (060707_06)	unparsed	1year_90/0		Mus musculus	GPL5759	RNA
+GSE10654	GSM269536	1month_sham (060712_05)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269537	1month_sham (060713_05)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269538	1month_sham (060714_01)	unparsed	1month_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269548	1year_sham (060705_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269549	1year_sham (060706_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269550	1year_sham (060707_05)	unparsed	1year_sham		Mus musculus	GPL5759	RNA
+GSE10654	GSM269560	1month_90/1 (060711_01)	unparsed	1month_90/1		Mus musculus	GPL5759	RNA
+GSE10654	GSM269561	1month_90/1 (060712_01)	unparsed	1month_90/1		Mus musculus	GPL5759	RNA
+GSE10654	GSM269562	1month_90/1 (060713_01)	unparsed	1month_90/1		Mus musculus	GPL5759	RNA
+GSE10654	GSM269563	1year_90/1 (060705_01)	unparsed	1year_90/1		Mus musculus	GPL5759	RNA
+GSE10654	GSM269564	1year_90/1 (060706_01)	unparsed	1year_90/1		Mus musculus	GPL5759	RNA
+GSE10654	GSM269565	1year_90/1 (060707_01)	unparsed	1year_90/1		Mus musculus	GPL5759	RNA

@@ -1,0 +1,164 @@
+"""Audit the draft manuscript against source artifacts.
+
+No number may appear in the manuscript unless the same number is present in a
+source artifact. Also checks PLOS ONE format constraints and forbidden wording.
+"""
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT.parent
+MANUSCRIPT = PROJECT / "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+AUDIT_OUT = ROOT / "results/audit/manuscript_audit.tsv"
+
+
+def norm(s: str) -> str:
+    """Normalise minus signs and whitespace for cross-file comparison."""
+    return (s.replace("\u2212", "-").replace("\u2013", "-")
+             .replace("\u2014", "-").replace("−", "-").replace("–", "-"))
+
+
+checks: list[dict] = []
+
+
+def rec(item: str, expected: str, observed: str, ok: bool, source: str) -> None:
+    checks.append({"item": item, "expected": expected, "observed": observed,
+                   "status": "PASS" if ok else "FAIL", "source": source})
+
+
+def main() -> None:
+    ms = norm(MANUSCRIPT.read_text(encoding="utf-8"))
+    ms_flat = re.sub(r"\s+", " ", ms)
+
+    # 1. Abstract length (PLOS ONE: <=300 words)
+    abstract = ms.split("## Abstract")[1].split("## Introduction")[0]
+    n_words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'.–—-]*", abstract))
+    rec("abstract_words_le_300", "<=300", str(n_words), n_words <= 300,
+        "https://journals.plos.org/plosone/s/submission-guidelines")
+
+    # 2. File name discipline (<=60 chars)
+    n_chars = len(MANUSCRIPT.name)
+    rec("filename_le_60_chars", "<=60", str(n_chars), n_chars <= 60, "user convention")
+
+    # 3. No MD/PhD title after author name
+    bad_titles = re.findall(r"Yongxin Yang,?\s*(?:MD|PhD|MS|M\.D\.|Ph\.D\.)", ms)
+    rec("no_graduate_title", "none", str(bad_titles), not bad_titles, "user convention")
+
+    # 4. Forbidden wording: oxeiptosis equated with nuclear translocation
+    forb = [
+        (r"oxeiptosis[^\n]{0,120}nuclear translocation", "oxeiptosis+nuclear translocation"),
+        (r"nuclear translocation[^\n]{0,80}oxeiptosis", "nuclear translocation+oxeiptosis"),
+        (r"DO NOT consider novelty", "unsourced PLOS novelty claim"),
+        (r"available on request", "available on request"),
+        (r"proved|confirmed that oxeiptosis", "overclaim wording"),
+    ]
+    for pat, label in forb:
+        hits = re.findall(pat, ms, flags=re.I)
+        rec(f"forbidden:{label}", "none", str(hits[:3]), not hits, "concept correction + user convention")
+
+    # 5. Every reported numeric anchor must exist in its source artifact.
+    anchors = [
+        # (label, substring to find in manuscript, source file, substring in source)
+        ("train_axis_mean", "-0.571", "results/axis_consistency_report.md", "-0.571"),
+        ("train_axis_ci_low", "-0.778", "results/axis_consistency_report.md", "-0.778"),
+        ("train_axis_ci_high", "-0.363", "results/axis_consistency_report.md", "-0.363"),
+        ("val_axis_mean", "-0.253", "results/axis_consistency_report.md", "-0.253"),
+        ("val_axis_ci_low", "-0.521", "results/axis_consistency_report.md", "-0.521"),
+        ("val_axis_ci_high", "0.013", "results/axis_consistency_report.md", "0.013"),
+        ("train_keap1", "-1.080", "results/axis_consistency_report.md", "-1.080"),
+        ("val_keap1", "-0.626", "results/axis_consistency_report.md", "-0.626"),
+        ("train_aifm1", "-0.687", "results/axis_consistency_report.md", "-0.687"),
+        ("val_aifm1", "-0.493", "results/axis_consistency_report.md", "-0.493"),
+        ("iri_between_diff", "-0.094", "results/iri_severity_report.md", "-0.094"),
+        ("iri_ci_low", "-0.501", "results/iri_severity_report.md", "-0.501"),
+        ("iri_ci_high", "0.307", "results/iri_severity_report.md", "0.307"),
+        ("iri_mc_se", "0.0033", "results/iri_severity_report.md", "0.0033"),
+        ("age_interaction", "-1.128", "results/age_timecourse_report.md", "-1.128"),
+        ("age_p", "0.310", "results/age_timecourse_report.md", "0.310"),
+        ("trend_rho", "-0.626", "results/age_timecourse_report.md", "-0.626"),
+        ("trend_q", "0.078", "results/age_timecourse_report.md", "0.0784"),
+        ("irf8_diff", "1.274", "results/irf8_perturbation_report.md", "1.274"),
+        ("h1_inter", "-0.717", "results/study2_prereg_report.md", "-0.717"),
+        ("h1_ci_low", "-1.565", "results/study2_prereg_report.md", "-1.565"),
+        ("h1_ci_high", "0.184", "results/study2_prereg_report.md", "0.184"),
+        ("h1_p", "0.215", "results/study2_prereg_report.md", "0.2150"),
+        ("h1_q", "0.715", "results/study2_prereg_report.md", "0.7150"),
+        ("h2_diff", "-0.185", "results/study2_prereg_report.md", "-0.185"),
+        ("h2_ci_low", "-0.717", "results/study2_prereg_report.md", "-0.717"),
+        ("h2_ci_high", "0.386", "results/study2_prereg_report.md", "0.386"),
+        ("h2_p", "0.608", "results/study2_prereg_report.md", "0.6081"),
+        ("h3_diff", "0.039", "results/study3_prereg_report.md", "0.039"),
+        ("h3_ci_low", "-0.861", "results/study3_prereg_report.md", "-0.861"),
+        ("h3_ci_high", "0.926", "results/study3_prereg_report.md", "0.926"),
+        ("h3_p", "0.942", "results/study3_prereg_report.md", "0.9416"),
+        ("h3b_diff", "-0.434", "results/study3_prereg_report.md", "-0.434"),
+        ("h3b_ci_low", "-1.205", "results/study3_prereg_report.md", "-1.205"),
+        ("h3b_ci_high", "0.304", "results/study3_prereg_report.md", "0.304"),
+        ("h3b_p", "0.320", "results/study3_prereg_report.md", "0.3203"),
+        ("sanity_s100a9", "3.462", "results/study3_prereg_report.md", "3.462"),
+        ("sanity_s100a8", "3.057", "results/study3_prereg_report.md", "3.057"),
+        ("sanity_cxcl2", "2.682", "results/study3_prereg_report.md", "2.682"),
+        ("sanity_ccl2", "2.590", "results/study3_prereg_report.md", "2.590"),
+        ("sanity_il1b", "1.903", "results/study3_prereg_report.md", "1.903"),
+    ]
+    src_cache: dict[str, str] = {}
+    for label, ms_val, src_rel, src_val in anchors:
+        if src_rel not in src_cache:
+            src_cache[src_rel] = norm((ROOT / src_rel).read_text(encoding="utf-8"))
+        src = src_cache[src_rel]
+        in_ms = ms_val in ms_flat
+        in_src = src_val in src
+        rec(f"number:{label}", f"MS contains {ms_val} AND source contains {src_val}",
+            f"MS={in_ms} SRC={in_src}", in_ms and in_src, src_rel)
+
+    # 6. Key cohort facts
+    facts = [
+        ("n_train_pairs", "40 paired", "results/axis_consistency_report.md", "40 对配对"),
+        ("n_val_pairs", "21 pairs", "results/axis_consistency_report.md", "21 对配对"),
+        ("n_iri_pos", "23 IRI-positive", "results/iri_severity_report.md", "23 对 IRI+"),
+        ("n_iri_neg", "17 IRI-negative", "results/iri_severity_report.md", "17 对 IRI-"),
+        ("scrna_co_detect", "0.03–0.38%", "results/scrna_localization_report.md", "0.0003"),
+        ("gse302628_n", "6 sham, 6 IR, 6 IR plus oridonin", "results/study3_prereg_report.md", "6 sham / 6 IR / 6 IR-Ori"),
+    ]
+    for label, ms_val, src_rel, src_val in facts:
+        if src_rel not in src_cache:
+            src_cache[src_rel] = norm((ROOT / src_rel).read_text(encoding="utf-8"))
+        in_ms = norm(ms_val) in ms_flat
+        in_src = norm(src_val) in src_cache[src_rel]
+        rec(f"fact:{label}", "present in both", f"MS={in_ms} SRC={in_src}",
+            in_ms and in_src, src_rel)
+
+    # 7. Repository URL present and flagged as draft
+    rec("data_availability_repo", "github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility",
+        "present" if "github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility" in ms else "absent",
+        "github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility" in ms,
+        "user convention: real-name repository URL")
+    rec("repo_creation_warning_removed", "draft note absent",
+        "absent" if "repository must be created" not in ms else "present",
+        "repository must be created" not in ms, "honesty guard: repository released")
+    rec("data_availability_tag", "v0.1.0",
+        "present" if "release tag v0.1.0" in ms else "absent",
+        "release tag v0.1.0" in ms, "versioned repository artifact")
+
+    AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
+    with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["item", "expected", "observed", "status", "source"], delimiter="\t")
+        w.writeheader()
+        w.writerows(checks)
+
+    n_pass = sum(1 for c in checks if c["status"] == "PASS")
+    n_fail = len(checks) - n_pass
+    for c in checks:
+        if c["status"] == "FAIL":
+            print(f"FAIL  {c['item']}: expected={c['expected']} observed={c['observed']} src={c['source']}")
+    print(f"manuscript_audit: {n_pass}/{len(checks)} PASS, {n_fail} FAIL")
+    print(f"audit table: {AUDIT_OUT}")
+    if n_fail:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

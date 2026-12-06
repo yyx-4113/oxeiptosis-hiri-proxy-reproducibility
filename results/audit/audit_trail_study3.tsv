@@ -1,0 +1,10 @@
+check	dataset	value	source_file	method	recorded_utc
+prereg_sha256	GSE302628	36fbfb12d3f10d26a59fe6d71b9c3d3305d3e0f594b6b3be2cd1d474b23240a9	prereg_study3.md	verified unchanged before execution	2026-12-05 23:33:28 UTC
+H3.z_Keap1.effect	GSE302628	0.257516	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261206	2026-12-05 23:33:29 UTC
+H3.z_Pgam5.effect	GSE302628	0.476947	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261207	2026-12-05 23:33:29 UTC
+H3.z_Aifm1.effect	GSE302628	-0.616811	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261208	2026-12-05 23:33:29 UTC
+H3.axis_score.effect	GSE302628	0.039218	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261209	2026-12-05 23:33:29 UTC
+H3b.z_Keap1.effect	GSE302628	-0.834078	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261206	2026-12-05 23:33:29 UTC
+H3b.z_Pgam5.effect	GSE302628	-0.117733	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261207	2026-12-05 23:33:29 UTC
+H3b.z_Aifm1.effect	GSE302628	-0.351116	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261208	2026-12-05 23:33:29 UTC
+H3b.axis_score.effect	GSE302628	-0.434309	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261209	2026-12-05 23:33:29 UTC

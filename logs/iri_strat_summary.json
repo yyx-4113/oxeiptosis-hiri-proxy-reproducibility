@@ -1,0 +1,9 @@
+{
+  "report": "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\results\\iri_severity_report.md",
+  "n_pos": 23,
+  "n_neg": 17,
+  "n_audit": 22,
+  "axis_between_group_diff": -0.0942179616368286,
+  "axis_p_perm": 0.6735663216839158,
+  "axis_q_fdr": 0.6735663216839158
+}

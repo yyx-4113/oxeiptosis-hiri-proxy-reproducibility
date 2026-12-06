@@ -1,0 +1,321 @@
+"""Build the public reproducibility repository from frozen project artifacts.
+
+No analysis is recomputed here. The script only copies the white-listed
+artifacts, writes the standard repository files and computes a SHA256 manifest.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT.parent
+DEST = PROJECT / "repro_repo"
+REPO_URL = "https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility"
+MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+
+COPY_FILES = [
+    "config/central_config.json",
+    "data/manifest/data_manifest.tsv",
+    "data/manifest/gsm_characteristics.tsv",
+    "data/manifest/gene_mapping.tsv",
+    "data/manifest/geo_audit_report.md",
+    "data/manifest/raw_sha256_study2.tsv",
+    "data/manifest/raw_sha256_study3.tsv",
+    "genesets/oxeiptosis_axis_human.gmt",
+    "genesets/oxeiptosis_axis_mouse.gmt",
+    "genesets/SHA256SUMS",
+    "genesets/gene_set_provenance.md",
+    "preregistration/prereg_study2.md",
+    "preregistration/SHA256SUMS_STUDY2",
+    "preregistration/clarification_zscore.md",
+    "preregistration/prereg_study3.md",
+    "preregistration/SHA256SUMS_STUDY3",
+    "submission/plos_one_requirements_verified.md",
+    "submission/manuscript_outline.md",
+]
+COPY_GLOBS = [
+    ("scripts", "*.py"),
+    ("results/tables", "*.tsv"),
+    ("results/audit", "*.tsv"),
+    ("results", "*.md"),
+    ("logs", "*.json"),
+]
+
+README = """# Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury
+
+This repository contains the versioned analysis artifacts for the PLOS ONE
+Research Article "Reproducibility of a three-gene transcriptional proxy for
+oxeiptosis across hepatic ischemia-reproducibility cohorts". It is a methods
+and reproducibility assessment, not a claim that oxeiptosis is active in HIRI.
+All computational results are predictions/descriptions and require protein-level
+validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
+
+## File map
+
+- `config/central_config.json` - frozen dataset roles, seed, gene set definition.
+- `scripts/01-15_*.py` - staged analysis, audits and manuscript audit.
+- `scripts/verify_manifest.py` - integrity check used by the release workflow.
+- `data/manifest/` - GEO metadata verification, gene-ID mapping, SHA256 of raw downloads.
+- `genesets/` - frozen three-gene GMT files, SHA256SUMS and provenance note.
+- `preregistration/` - frozen hypotheses for studies 2 and 3, checksums, clarification.
+- `results/tables/` - sample-level scores and all inferential result tables.
+- `results/audit/` - full audit trails for every reported number.
+- `results/*.md` - human-readable reports for each analysis stage.
+- `logs/*.json` - machine-readable run summaries.
+- `submission/` - verified journal requirements and manuscript figure/table plan.
+- `manuscript/` - the submitted manuscript source.
+- `MANIFEST.tsv` - path, byte size and SHA256 for every distributed file.
+
+## Reproduction
+
+Raw GEO files are NOT redistributed here (286 MB); download them from the NCBI
+GEO URLs recorded in `data/manifest/data_manifest.tsv` into `data/raw/`, then
+verify against `data/manifest/raw_sha256_study2.tsv` and
+`raw_sha256_study3.tsv`. Run the stages from the repository root:
+
+```bash
+python scripts/01_geo_metadata_audit.py
+python scripts/02_freeze_geneset.py
+python scripts/03_gene_mapping.py
+python scripts/04_axis_score.py
+python scripts/05_independent_check.py
+python scripts/06_age_timecourse.py
+python scripts/07_irf8_perturbation.py
+python scripts/08_scrna_localization.py
+python scripts/09_iri_stratification.py
+python scripts/10_round2_audit.py
+python scripts/11_prereg_study2.py
+python scripts/12_study2_audit.py
+python scripts/13_prereg_study3.py
+python scripts/14_study3_audit.py
+python scripts/verify_manifest.py
+```
+
+`15_manuscript_audit.py` expects the manuscript one directory above the
+analysis root in the original project workspace; in this repository the
+manuscript is placed under `manuscript/` for reading only.
+
+## Software
+
+Python 3.13.14; pandas 3.1.2, numpy 2.5.4, scipy 1.18.1. Seed 20261127.
+No R packages are required for these stages.
+
+## Caveats
+
+1. The gene set is study-defined (three mechanistic genes), not an MSigDB set.
+2. RNA abundance cannot report AIFM1 Ser116 dephosphorylation or KEAP1-PGAM5
+   dissociation; AIFM1 nuclear translocation/DNA fragmentation is parthanatos,
+   not oxeiptosis.
+3. GSE12720 is a donor-type study and provides only limited external validation.
+4. GSE171539 has one sample per time point and GSE189539 has no sample-identity
+   column; no between-group tests were performed on these single-cell data.
+5. With n=3 per group the minimum attainable two-sided exact permutation p is
+   0.10; non-significance in those cohorts is uninformative, not proof of no effect.
+6. Monte Carlo permutation for IRI severity used 20,000 draws (fixed seed) with
+   reported MC standard error; exact enumeration was infeasible.
+"""
+
+CITATION = """cff-version: 1.2.0
+message: "If you use these analysis artifacts, please cite the associated manuscript and this software release."
+title: "Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury"
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+authors:
+  - family-names: Yang
+    given-names: Yongxin
+    affiliation: "The Second Affiliated Hospital of Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350003, China"
+    orcid: "https://orcid.org/0009-0004-9698-6552"
+repository-code: "https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility"
+keywords:
+  - oxeiptosis
+  - hepatic ischemia-reperfusion injury
+  - transcriptional proxy
+  - reproducibility
+  - permutation test
+"""
+
+LICENSE = """MIT License
+
+Copyright (c) 2026 Yongxin Yang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
+
+AUTHOR_STATEMENT = """# Author verification statement
+
+I, Yongxin Yang, confirm that:
+
+1. I designed the study, performed all analyses and wrote the manuscript.
+2. I have no graduate-degree title; my name must appear as "Yongxin Yang" with no MD, PhD or MS suffix.
+3. Every numerical statement in the manuscript is traceable to the artifacts listed in `MANIFEST.tsv` and in `results/audit/`.
+4. The computational findings are descriptive predictions and are not presented as evidence of oxeiptosis activity without protein-level validation.
+5. The hypotheses in `preregistration/` were frozen before the corresponding datasets were analysed.
+
+Signed: Yongxin Yang - ORCID 0009-0004-9698-6552 - 2026-12-06
+"""
+
+SOP = """# GitHub 归档操作手册（中文）
+
+## 1. 仓库信息
+- 仓库名：`yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（kebab-case）
+- 默认分支：`main`
+- 发布标签：`v0.1.0`
+- 本地构建源：`project/scripts/16_build_repro_repo.py`（从冻结产物复制，不重算）
+
+## 2. 首次创建与发布
+1. 在项目根目录运行 `python project/scripts/16_build_repro_repo.py`，生成 `repro_repo/`。
+2. 进入 `repro_repo/`，执行：
+   - `git init -b main`
+   - `git remote add origin https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility.git`
+   - `git add -A && git commit -m "Release v0.1.0: reproducible three-gene oxeiptosis proxy assessment"`
+   - `git tag -a v0.1.0 -m "Artifacts supporting manuscript v0.1"`
+   - `git push -u origin main --tags`
+3. 确认 GitHub Releases 页面存在基于该 tag 的 release；不需要重新上传文件。
+
+## 3. 校验
+- 本地或 CI 运行 `python scripts/verify_manifest.py`，输出 `n_fail = 0` 才算完整。
+- 稿件 Data Availability 必须写实名 URL + tag，禁止 "available on request"。
+- 原始 GEO 数据不入库，仅保留下载地址与 SHA256；README 已说明。
+
+## 4. 更新纪律
+- 任何产物改动须升版本并重新生成 MANIFEST；不得覆盖 v0.1.0 标签。
+- 基因集、预注册文件的 SHA256 为冻结值，不得静默改动。
+"""
+
+VERIFY = """\"\"\"Verify every file listed in MANIFEST.tsv against its recorded SHA256.\"\"\"
+from __future__ import annotations
+
+import csv
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main() -> None:
+    manifest = ROOT / "MANIFEST.tsv"
+    with manifest.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\\t"))
+    n_fail = 0
+    for row in rows:
+        p = ROOT / row["path"]
+        if not p.is_file():
+            print(f"FAIL missing: {row['path']}")
+            n_fail += 1
+            continue
+        size_ok = p.stat().st_size == int(row["bytes"])
+        hash_ok = sha256(p) == row["sha256"]
+        if not (size_ok and hash_ok):
+            print(f"FAIL mismatch: {row['path']} size_ok={size_ok} hash_ok={hash_ok}")
+            n_fail += 1
+    print(f"verify_manifest: {len(rows) - n_fail}/{len(rows)} PASS, {n_fail} FAIL")
+    if n_fail:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+"""
+
+WORKFLOW = """name: Release checks
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify manifest integrity
+        run: python scripts/verify_manifest.py
+"""
+
+GITIGNORE = """__pycache__/
+*.pyc
+data/raw/
+*.gz
+*.tar
+.workbuddy/
+frames/
+"""
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def main() -> None:
+    DEST.mkdir(parents=True, exist_ok=True)
+    for rel in COPY_FILES:
+        src = ROOT / rel
+        dst = DEST / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    for folder, pattern in COPY_GLOBS:
+        for src in sorted((ROOT / folder).glob(pattern)):
+            dst = DEST / folder / src.name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+
+    write(DEST / "README.md", README)
+    write(DEST / "CITATION.cff", CITATION)
+    write(DEST / "LICENSE", LICENSE)
+    write(DEST / "GITHUB_DEPOSIT_SOP.md", SOP)
+    write(DEST / "author_verification_statement.md", AUTHOR_STATEMENT)
+    write(DEST / "scripts/verify_manifest.py", VERIFY)
+    write(DEST / ".github/workflows/release.yml", WORKFLOW)
+    write(DEST / ".gitignore", GITIGNORE)
+    (DEST / "manuscript").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(PROJECT / MANUSCRIPT_NAME, DEST / "manuscript" / MANUSCRIPT_NAME)
+
+    rows = []
+    for p in sorted(x for x in DEST.rglob("*") if x.is_file()):
+        rel = p.relative_to(DEST).as_posix()
+        if rel == "MANIFEST.tsv":
+            continue
+        rows.append((rel, str(p.stat().st_size), hashlib.sha256(p.read_bytes()).hexdigest()))
+    with (DEST / "MANIFEST.tsv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["path", "bytes", "sha256"])
+        w.writerows(rows)
+    print(f"built {DEST}: {len(rows)} files in MANIFEST.tsv")
+    print(f"repository URL: {REPO_URL}")
+
+
+if __name__ == "__main__":
+    main()

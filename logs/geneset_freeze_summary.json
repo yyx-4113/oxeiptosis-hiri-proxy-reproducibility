@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-11-27 08:16:31 UTC",
+  "human_genes": [
+    "KEAP1",
+    "PGAM5",
+    "AIFM1"
+  ],
+  "mouse_genes": [
+    "Keap1",
+    "Pgam5",
+    "Aifm1"
+  ],
+  "checksums": {
+    "oxeiptosis_axis_human.gmt": "31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d",
+    "oxeiptosis_axis_mouse.gmt": "2220336b0d2814eb37f21eafbde50216e44840c773f8f940c2fb61458c4b2d4a"
+  },
+  "files": [
+    "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\genesets\\oxeiptosis_axis_human.gmt",
+    "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\genesets\\oxeiptosis_axis_mouse.gmt",
+    "D:\\2026.11\\氧死亡\\缺血再灌注损伤\\project\\genesets\\gene_set_provenance.md"
+  ]
+}

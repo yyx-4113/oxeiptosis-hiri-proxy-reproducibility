@@ -1,0 +1,11 @@
+{
+  "prereg_sha256": "01a7deaf644f10678913d186f42e1f528894ce372f3b643096cd7837b5436d7d",
+  "H1_verdict": "DIRECTION HINT ONLY",
+  "H1_interaction": -0.7173842945536142,
+  "H1_p": 0.215,
+  "H1_q": 0.715,
+  "H2_verdict": "DIRECTION HINT ONLY",
+  "H2_diff": -0.18522967469347626,
+  "H2_p": 0.608058608058608,
+  "H2_q": 0.608058608058608
+}
