@@ -159,7 +159,11 @@ def build_s1_file() -> None:
 
 
 def build_s2_file() -> None:
-    paths = sorted((ROOT / "scripts").glob("*.py"))
+    # verify_manifest.py is injected into the public repo by the build script,
+    # not a frozen analysis script in the project tree; excluding it keeps the
+    # archive byte-identical whether built from the project or a clean clone.
+    paths = [p for p in sorted((ROOT / "scripts").glob("*.py"))
+             if p.name != "verify_manifest.py"]
     paths += [
         ROOT / "config" / "central_config.json",
         ROOT / "genesets" / "SHA256SUMS",
