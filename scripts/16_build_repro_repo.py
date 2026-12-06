@@ -35,6 +35,7 @@ COPY_FILES = [
     "preregistration/SHA256SUMS_STUDY3",
     "submission/plos_one_requirements_verified.md",
     "submission/manuscript_outline.md",
+    "submission/figures_tables_for_manuscript.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
