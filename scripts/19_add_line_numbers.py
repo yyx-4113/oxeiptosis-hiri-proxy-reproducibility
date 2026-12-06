@@ -20,8 +20,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-DOCX = ROOT / "project" / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
+# Resolve in both layouts: source project (project/submission) and clean clone
+# (submission/ at the repository root), so the documented reproduction commands
+# work after cloning.
+_BASE = Path(__file__).resolve().parents[1]
+_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
+DOCX = (_BASE / "submission" / _NAME if (_BASE / "submission" / _NAME).exists()
+        else _BASE.parent / "project" / "submission" / _NAME)
 PART = "word/document.xml"
 NODE = '<w:lnNumType w:countBy="1" w:start="1" w:restart="continuous"/>'
 

@@ -365,6 +365,31 @@ def main() -> None:
     (DEST / "manuscript").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PROJECT / MANUSCRIPT_NAME, DEST / "manuscript" / MANUSCRIPT_NAME)
 
+    # Clean build: drop files this release no longer produces (for example a
+    # superseded manuscript DOCX), so a stale artifact cannot survive in MANIFEST.
+    expected = set(COPY_FILES)
+    for folder, pattern in COPY_GLOBS:
+        for src in sorted((ROOT / folder).glob(pattern)):
+            expected.add(f"{folder}/{src.name}")
+    expected |= {
+        "README.md", "CITATION.cff", "LICENSE", "GITHUB_DEPOSIT_SOP.md",
+        "author_verification_statement.md", "scripts/verify_manifest.py",
+        ".github/workflows/release.yml", ".gitignore", ".gitattributes",
+        f"manuscript/{MANUSCRIPT_NAME}",
+    }
+    pruned = []
+    for candidate in sorted(DEST.rglob("*")):
+        if not candidate.is_file():
+            continue
+        rel = candidate.relative_to(DEST).as_posix()
+        if ".git" in candidate.relative_to(DEST).parts or rel == "MANIFEST.tsv":
+            continue
+        if rel not in expected:
+            candidate.unlink()
+            pruned.append(rel)
+    if pruned:
+        print("pruned stale files: " + ", ".join(pruned))
+
     normalised = normalise_text_to_lf(DEST)
 
     rows = []
