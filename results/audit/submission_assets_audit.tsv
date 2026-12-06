@@ -1,35 +1,37 @@
 item	expected	observed	status	source
-citation:Fig 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Table 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Fig 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Table 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Fig 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Table 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Fig 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Table 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Fig 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Table 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Fig 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-citation:Table 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-caption:Table 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
+citation:Fig 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Table 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Fig 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Table 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Fig 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Table 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Fig 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Table 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Fig 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Table 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Fig 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+citation:Table 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+caption:Table 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
 asset:fig1_study_flow.png	>10 kB	317963	PASS	submission/figures/fig1_study_flow.png
-asset:fig2_forest.png	>10 kB	152224	PASS	submission/figures/fig2_forest.png
+asset:fig2_forest.png	>10 kB	193865	PASS	submission/figures/fig2_forest.png
 asset:fig3_scrna_detection.png	>10 kB	365446	PASS	submission/figures/fig3_scrna_detection.png
 asset:fig4_model_control.png	>10 kB	134247	PASS	submission/figures/fig4_model_control.png
-asset:table1_cohorts.tsv	consistent columns	12 rows x 6 cols	PASS	submission/tables/table1_cohorts.tsv
+asset:table1_cohorts.tsv	consistent columns	14 rows x 6 cols	PASS	submission/tables/table1_cohorts.tsv
 asset:table2_direction.tsv	consistent columns	6 rows x 12 cols	PASS	submission/tables/table2_direction.tsv
-asset:table3_preregistered.tsv	consistent columns	5 rows x 8 cols	PASS	submission/tables/table3_preregistered.tsv
-asset:table4_reporting.tsv	consistent columns	6 rows x 2 cols	PASS	submission/tables/table4_reporting.tsv
-table1:11_cohorts	11	11	PASS	table1_cohorts.tsv
+asset:table3_preregistered.tsv	consistent columns	7 rows x 8 cols	PASS	submission/tables/table3_preregistered.tsv
+asset:table4_reporting.tsv	consistent columns	9 rows x 2 cols	PASS	submission/tables/table4_reporting.tsv
+table1:13_cohorts	13 (11 frozen + 2 post hoc subseries)	13	PASS	table1_cohorts.tsv
 table1:GSE302628	present	1	PASS	prereg_study3.md
 table3:H1_matches_source	effect and p match	est=True p=True	PASS	gse279693_prereg_results.tsv
 table3:H2_matches_source	effect and p match	est=True p=True	PASS	gse14951_prereg_results.tsv
 table3:H3_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3_results.tsv
 table3:H3b_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3b_results.tsv
-table4:seven_recommendations	7	7	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
-docx:present	>20 kB	53163	PASS	scripts/21_build_docx.py
+table3:H4a_matches_source	effect and p match	est=True p=True	PASS	study4_paired_results.tsv
+table3:H4b_matches_source	effect and p match	est=True p=True	PASS	study4_paired_results.tsv
+table4:eight_recommendations	8	8	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md
+docx:present	>20 kB	55369	PASS	scripts/21_build_docx.py
 docx:line_numbers	w:lnNumType present	present	PASS	scripts/19_add_line_numbers.py
-docx:tables	4	4	PASS	oxeiptosis-proxy-reproducibility_submission_v0.3.md
+docx:tables	4	4	PASS	oxeiptosis-proxy-reproducibility_submission_v0.4.md

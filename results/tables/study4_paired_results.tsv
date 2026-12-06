@@ -1,0 +1,3 @@
+subseries	n_patients	n_sign_patterns	mean_change	ci95_low	ci95_high	cohens_dz	p_exact_signflip	p_wilcoxon	direction	ci_excludes_zero	supported	bh_q
+GSE228781	10	1024	-0.594095	-1.752846	0.177567	-0.3446	0.34765625	0.4921875	down	False	False	0.34765625
+GSE228782	20	1048576	0.175643	-0.163368	0.498029	0.2254	0.3208046	0.2942524	up	False	False	0.34765625

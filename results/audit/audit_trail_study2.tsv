@@ -1,12 +1,12 @@
 check	dataset	value	source_file	method	recorded_utc
-z_Keap1.interaction	GSE279693	-1.052295	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-05 15:25:59 UTC
-z_Pgam5.interaction	GSE279693	-0.467487	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-05 15:25:59 UTC
-z_Aifm1.interaction	GSE279693	-0.632371	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-05 15:25:59 UTC
-axis_score.interaction	GSE279693	-0.717384	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-05 15:25:59 UTC
-probe.KEAP1	GSE14951	202417_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-05 15:25:59 UTC
-probe.PGAM5	GSE14951	1553837_at	GPL570.annot.gz	highest mean among 2 annotated probes	2026-12-05 15:25:59 UTC
-probe.AIFM1	GSE14951	205512_s_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-05 15:25:59 UTC
-z_KEAP1.rep_minus_base	GSE14951	0.654308	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-05 15:25:59 UTC
-z_PGAM5.rep_minus_base	GSE14951	-0.426122	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-05 15:25:59 UTC
-z_AIFM1.rep_minus_base	GSE14951	-0.783875	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-05 15:25:59 UTC
-axis_score.rep_minus_base	GSE14951	-0.185230	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-05 15:26:00 UTC
+z_Keap1.interaction	GSE279693	-1.052295	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+z_Pgam5.interaction	GSE279693	-0.467487	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+z_Aifm1.interaction	GSE279693	-0.632371	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+axis_score.interaction	GSE279693	-0.717384	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+probe.KEAP1	GSE14951	202417_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-06 01:38:18 UTC
+probe.PGAM5	GSE14951	1553837_at	GPL570.annot.gz	highest mean among 2 annotated probes	2026-12-06 01:38:18 UTC
+probe.AIFM1	GSE14951	205512_s_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-06 01:38:18 UTC
+z_KEAP1.rep_minus_base	GSE14951	0.654308	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:18 UTC
+z_PGAM5.rep_minus_base	GSE14951	-0.426122	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC
+z_AIFM1.rep_minus_base	GSE14951	-0.783875	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC
+axis_score.rep_minus_base	GSE14951	-0.185230	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC

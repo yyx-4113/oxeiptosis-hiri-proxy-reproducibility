@@ -10,7 +10,7 @@ validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
 ## File map
 
 - `config/central_config.json` - frozen dataset roles, seed, gene set definition.
-- `scripts/01-21_*.py` - staged analysis, audits, bootstrap stability check and DOCX build.
+- `scripts/01-22_*.py` - staged analysis, audits, study-4 paired analysis and DOCX build.
 - `scripts/verify_manifest.py` - integrity check used by the release workflow.
 - `data/manifest/` - GEO metadata verification, gene-ID mapping, SHA256 of raw downloads.
 - `genesets/` - frozen three-gene GMT files, SHA256SUMS and provenance note.
@@ -53,6 +53,9 @@ python scripts/18_submission_assets_audit.py
 python scripts/20_bootstrap_stability.py
 python scripts/21_build_docx.py
 python scripts/19_add_line_numbers.py
+# Study 4 needs the two GSE228781/GSE228782 series matrices (not redistributed):
+# download *_series_matrix.txt.gz into data/raw/gse228781/ first.
+python scripts/22_prereg_study4.py
 python scripts/verify_manifest.py
 ```
 
@@ -85,6 +88,11 @@ No R packages are required for these stages.
 7. GSE315482 lists six CD45+ single-cell libraries but only four have deposited
    matrices; the four Visium sections are scored per spot, and a spot is
    multicellular, so those fractions are not comparable with per-cell fractions.
-8. Bootstrap intervals use 1,000 resamples; a 10,000-resample stability check is
-   deposited (results/tables/bootstrap_stability.tsv) and the largest change in
-   any bound is 0.024 z units.
+8. Bootstrap intervals use 10,000 resamples; the earlier 1,000-resample run is
+   retained as the convergence comparison (results/tables/bootstrap_stability.tsv,
+   largest change in any bound 0.024 z units, no interval changed its relation
+   to zero).
+9. Study 4 (GSE228781/GSE228782) was identified after the preregistered results
+   were known. Its analysis plan was hashed first
+   (preregistration/preregistration_study4.md) and it is reported as a post hoc
+   extension; the two subseries are never pooled.

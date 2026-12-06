@@ -1,0 +1,3 @@
+subseries	patient	reason	labels
+GSE228781	5	baseline only	0
+GSE228782	pat 3	no baseline sample	1;2;3

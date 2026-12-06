@@ -1,0 +1,59 @@
+{
+  "n_pass": 3,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "probe_list_has_each_gene",
+      "expected": "3 genes present",
+      "observed": "KEAP1=1,PGAM5=4,AIFM1=1",
+      "status": "PASS",
+      "source": "data/manifest/gpl13667_core_probes.tsv"
+    },
+    {
+      "check": "study4_two_subseries",
+      "expected": "2",
+      "observed": "2",
+      "status": "PASS",
+      "source": "results/tables/study4_paired_results.tsv"
+    },
+    {
+      "check": "study4_patient_accounting",
+      "expected": "listed = analysed + excluded, every exclusion named",
+      "observed": "GSE228781: 11=10+1;GSE228782: 21=20+1",
+      "status": "PASS",
+      "source": "results/tables/study4_exclusions.tsv"
+    }
+  ],
+  "results": [
+    {
+      "subseries": "GSE228781",
+      "n_patients": 10,
+      "n_sign_patterns": 1024,
+      "mean_change": -0.594095,
+      "ci95_low": -1.752846,
+      "ci95_high": 0.177567,
+      "cohens_dz": -0.3446,
+      "p_exact_signflip": 0.34765625,
+      "p_wilcoxon": 0.4921875,
+      "direction": "down",
+      "ci_excludes_zero": false,
+      "supported": false,
+      "bh_q": 0.34765625
+    },
+    {
+      "subseries": "GSE228782",
+      "n_patients": 20,
+      "n_sign_patterns": 1048576,
+      "mean_change": 0.175643,
+      "ci95_low": -0.163368,
+      "ci95_high": 0.498029,
+      "cohens_dz": 0.2254,
+      "p_exact_signflip": 0.3208046,
+      "p_wilcoxon": 0.2942524,
+      "direction": "up",
+      "ci_excludes_zero": false,
+      "supported": false,
+      "bh_q": 0.34765625
+    }
+  ]
+}

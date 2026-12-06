@@ -10,3 +10,5 @@ GSE279693	Mus musculus	GPL28330	12	3 each: ND/HFD x Sham/IRI	Prereg H1 (diet x I
 GSE10652	Mus musculus	GPL5759	24	3 each: young/old x sham/30/60/90 min ischemia	Ischemia duration trend
 GSE10654	Mus musculus	GPL5759	12	3 each: young/old x sham/90 min ischemia + 1 h reperfusion	Age x reperfusion interaction
 GSE302628	Mus musculus	GPL24247 (RNA-seq)	18	6 sham / 6 IR / 6 IR+oridonin	Prereg H3 (out-of-sample)
+GSE228781	Homo sapiens	GPL13667	69	11 patients; up to 7 intraoperative points (Pringle)	Post hoc paired cohort
+GSE228782	Homo sapiens	GPL13667	83	21 patients; 4 ordinal points	Post hoc paired cohort

@@ -1,39 +1,39 @@
 metric	dataset	value	source_file	method	recorded_utc
-probe.Keap1	GPL5759+GSE10654	NM_016679_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-probe.Pgam5	GPL5759+GSE10654	NM_028273_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-probe.Aifm1	GPL5759+GSE10654	NM_012019_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-GSE10654.z_Keap1.observed_interaction	GSE10654	-1.281484	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Keap1.young_ir_effect	GSE10654	-0.234786	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Keap1.old_ir_effect	GSE10654	-1.516271	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Keap1.p_exact_two_sided	GSE10654	0.275000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Pgam5.observed_interaction	GSE10654	-0.538293	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Pgam5.young_ir_effect	GSE10654	-0.870073	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Pgam5.old_ir_effect	GSE10654	-1.408366	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Pgam5.p_exact_two_sided	GSE10654	0.670000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Aifm1.observed_interaction	GSE10654	-1.563206	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Aifm1.young_ir_effect	GSE10654	0.106947	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Aifm1.old_ir_effect	GSE10654	-1.456259	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.z_Aifm1.p_exact_two_sided	GSE10654	0.160000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.axis_score.observed_interaction	GSE10654	-1.127661	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.axis_score.young_ir_effect	GSE10654	-0.332637	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.axis_score.old_ir_effect	GSE10654	-1.460298	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-GSE10654.axis_score.p_exact_two_sided	GSE10654	0.310000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-11-30 05:11:48 UTC
-probe.Keap1	GPL5759+GSE10652	NM_016679_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-probe.Pgam5	GPL5759+GSE10652	NM_028273_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-probe.Aifm1	GPL5759+GSE10652	NM_012019_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-11-30 05:11:48 UTC
-GSE10652.z_Keap1.young.spearman_rho	GSE10652	0.086367	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Keap1.old.spearman_rho	GSE10652	-0.669342	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Pgam5.young.spearman_rho	GSE10652	0.215917	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Pgam5.old.spearman_rho	GSE10652	-0.561384	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Aifm1.young.spearman_rho	GSE10652	0.237508	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Aifm1.old.spearman_rho	GSE10652	-0.647750	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.axis_score.young.spearman_rho	GSE10652	0.280692	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.axis_score.old.spearman_rho	GSE10652	-0.626159	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-11-30 05:11:48 UTC
-GSE10652.z_Keap1.young.p_bh_fdr	GSE10652	0.789557	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.z_Keap1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.z_Pgam5.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.z_Pgam5.old.p_bh_fdr	GSE10652	0.115062	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.z_Aifm1.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.z_Aifm1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.axis_score.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
-GSE10652.axis_score.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-11-30 05:11:48 UTC
+probe.Keap1	GPL5759+GSE10654	NM_016679_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+probe.Pgam5	GPL5759+GSE10654	NM_028273_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+probe.Aifm1	GPL5759+GSE10654	NM_012019_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+GSE10654.z_Keap1.observed_interaction	GSE10654	-1.281484	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Keap1.young_ir_effect	GSE10654	-0.234786	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Keap1.old_ir_effect	GSE10654	-1.516271	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Keap1.p_exact_two_sided	GSE10654	0.275000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Pgam5.observed_interaction	GSE10654	-0.538293	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Pgam5.young_ir_effect	GSE10654	-0.870073	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Pgam5.old_ir_effect	GSE10654	-1.408366	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Pgam5.p_exact_two_sided	GSE10654	0.670000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Aifm1.observed_interaction	GSE10654	-1.563206	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Aifm1.young_ir_effect	GSE10654	0.106947	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Aifm1.old_ir_effect	GSE10654	-1.456259	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.z_Aifm1.p_exact_two_sided	GSE10654	0.160000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.axis_score.observed_interaction	GSE10654	-1.127661	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.axis_score.young_ir_effect	GSE10654	-0.332637	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.axis_score.old_ir_effect	GSE10654	-1.460298	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+GSE10654.axis_score.p_exact_two_sided	GSE10654	0.310000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+probe.Keap1	GPL5759+GSE10652	NM_016679_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+probe.Pgam5	GPL5759+GSE10652	NM_028273_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+probe.Aifm1	GPL5759+GSE10652	NM_012019_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+GSE10652.z_Keap1.young.spearman_rho	GSE10652	0.086367	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Keap1.old.spearman_rho	GSE10652	-0.669342	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Pgam5.young.spearman_rho	GSE10652	0.215917	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Pgam5.old.spearman_rho	GSE10652	-0.561384	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Aifm1.young.spearman_rho	GSE10652	0.237508	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Aifm1.old.spearman_rho	GSE10652	-0.647750	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.axis_score.young.spearman_rho	GSE10652	0.280692	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.axis_score.old.spearman_rho	GSE10652	-0.626159	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+GSE10652.z_Keap1.young.p_bh_fdr	GSE10652	0.789557	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.z_Keap1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.z_Pgam5.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.z_Pgam5.old.p_bh_fdr	GSE10652	0.115062	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.z_Aifm1.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.z_Aifm1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.axis_score.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+GSE10652.axis_score.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC

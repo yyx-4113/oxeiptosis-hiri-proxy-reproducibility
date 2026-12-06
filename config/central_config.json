@@ -1,33 +1,107 @@
 {
   "project_id": "oxeiptosis-hiri",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "created": "2026-11-27",
   "seed": 20261127,
   "description": "Oxeiptosis axis in hepatic ischemia-reperfusion injury: metadata audit and transcriptional proxy validation",
   "datasets": [
-    {"gse": "GSE151648", "role": "training", "species": "Homo sapiens", "priority": "P0", "claimed": "80 samples: Pre 40 / Post 40; 23 IRI+ / 17 IRI- patients (46/34 samples)"},
-    {"gse": "GSE12720", "role": "external_validation", "species": "Homo sapiens", "priority": "P0", "claimed": "63 samples: 21 donors x Don/Pre/Post; study question is donor type, not IRI severity"},
-    {"gse": "GSE14951", "role": "sensitivity", "species": "Homo sapiens", "priority": "P2", "claimed": "15 samples: donor 5 / normal 5 / reperfused-2h 5"},
-    {"gse": "GSE171539", "role": "scRNA_localization", "species": "Homo sapiens", "priority": "P1", "claimed": "3 samples (1 per timepoint): descriptive only, no group testing"},
-    {"gse": "GSE189539", "role": "scRNA_validation", "species": "Homo sapiens", "priority": "P1", "claimed": "8 samples: 4 before LT / 4 after LT"},
-    {"gse": "GSE315482", "role": "scRNA_spatial", "species": "Mus musculus", "priority": "P1", "claimed": "10 samples: scRNA 6 CD45+ (IR/sham) + ST 4"},
-    {"gse": "GSE171982", "role": "in_silico_perturbation", "species": "Mus musculus", "priority": "P2", "claimed": "6 samples: 3 WT / 3 IRF8-cKO, 1h ischemia / 12h reperfusion"},
-    {"gse": "GSE279693", "role": "metabolic_context", "species": "Mus musculus", "priority": "P2", "claimed": "12 samples: ND-Sham/ND-IRI/HFD-Sham/HFD-IRI 3 each"},
-    {"gse": "GSE10652", "role": "ischemia_time_course", "species": "Mus musculus", "priority": "P1", "claimed": "24 samples: 1month/1year x sham/30/60/90min ischemia, no reperfusion"},
-    {"gse": "GSE10654", "role": "age_time_course", "species": "Mus musculus", "priority": "P1", "claimed": "12 samples: 1month/1year x sham / 90min ischemia + 1h reperfusion, 3 each"},
-    {"gse": "GSE302628", "role": "preregistered_out_of_sample", "species": "Mus musculus", "priority": "P0", "claimed": "18 samples: sham 6 / IR 6 / IR+oridonin 6; never analysed before study 3; IR model verified by injury markers"}
+    {
+      "gse": "GSE151648",
+      "role": "training",
+      "species": "Homo sapiens",
+      "priority": "P0",
+      "claimed": "80 samples: Pre 40 / Post 40; 23 IRI+ / 17 IRI- patients (46/34 samples)"
+    },
+    {
+      "gse": "GSE12720",
+      "role": "external_validation",
+      "species": "Homo sapiens",
+      "priority": "P0",
+      "claimed": "63 samples: 21 donors x Don/Pre/Post; study question is donor type, not IRI severity"
+    },
+    {
+      "gse": "GSE14951",
+      "role": "sensitivity",
+      "species": "Homo sapiens",
+      "priority": "P2",
+      "claimed": "15 samples: donor 5 / normal 5 / reperfused-2h 5"
+    },
+    {
+      "gse": "GSE171539",
+      "role": "scRNA_localization",
+      "species": "Homo sapiens",
+      "priority": "P1",
+      "claimed": "3 samples (1 per timepoint): descriptive only, no group testing"
+    },
+    {
+      "gse": "GSE189539",
+      "role": "scRNA_validation",
+      "species": "Homo sapiens",
+      "priority": "P1",
+      "claimed": "8 samples: 4 before LT / 4 after LT"
+    },
+    {
+      "gse": "GSE315482",
+      "role": "scRNA_spatial",
+      "species": "Mus musculus",
+      "priority": "P1",
+      "claimed": "10 samples: scRNA 6 CD45+ (IR/sham) + ST 4"
+    },
+    {
+      "gse": "GSE171982",
+      "role": "in_silico_perturbation",
+      "species": "Mus musculus",
+      "priority": "P2",
+      "claimed": "6 samples: 3 WT / 3 IRF8-cKO, 1h ischemia / 12h reperfusion"
+    },
+    {
+      "gse": "GSE279693",
+      "role": "metabolic_context",
+      "species": "Mus musculus",
+      "priority": "P2",
+      "claimed": "12 samples: ND-Sham/ND-IRI/HFD-Sham/HFD-IRI 3 each"
+    },
+    {
+      "gse": "GSE10652",
+      "role": "ischemia_time_course",
+      "species": "Mus musculus",
+      "priority": "P1",
+      "claimed": "24 samples: 1month/1year x sham/30/60/90min ischemia, no reperfusion"
+    },
+    {
+      "gse": "GSE10654",
+      "role": "age_time_course",
+      "species": "Mus musculus",
+      "priority": "P1",
+      "claimed": "12 samples: 1month/1year x sham / 90min ischemia + 1h reperfusion, 3 each"
+    },
+    {
+      "gse": "GSE302628",
+      "role": "preregistered_out_of_sample",
+      "species": "Mus musculus",
+      "priority": "P0",
+      "claimed": "18 samples: sham 6 / IR 6 / IR+oridonin 6; never analysed before study 3; IR model verified by injury markers"
+    }
   ],
   "geneset": {
     "name": "OXEIPTOSIS_AXIS_CORE",
-    "human_genes": ["KEAP1", "PGAM5", "AIFM1"],
-    "mouse_orthologs": ["Keap1", "Pgam5", "Aifm1"],
+    "human_genes": [
+      "KEAP1",
+      "PGAM5",
+      "AIFM1"
+    ],
+    "mouse_orthologs": [
+      "Keap1",
+      "Pgam5",
+      "Aifm1"
+    ],
     "source": "Holze C et al. Nat Immunol 2018;19(2):130-140. PMID 29255269. DOI 10.1038/s41590-017-0013-y",
     "note": "Study-defined transcriptional proxy, not an MSigDB canonical gene set."
   },
   "analysis": {
     "dataset": "GSE151648",
     "validation_dataset": "GSE12720",
-    "bootstrap_n": 1000,
+    "bootstrap_n": 10000,
     "alpha": 0.05
   },
   "paths": {

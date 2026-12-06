@@ -6,12 +6,14 @@ source artifact. Also checks PLOS ONE format constraints and forbidden wording.
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
 # Works both in the source project (manuscript at project parent) and in a clean
 # clone of repro_repo (manuscript copied into ROOT/manuscript/).
 MANUSCRIPT = (PROJECT / _MANUSCRIPT_NAME
@@ -80,6 +82,15 @@ def main() -> None:
         "train": (fmt_ci("ci95_low"), fmt_ci("ci95_high")),
         "val": (fmt_ci("ci95_low_validation"), fmt_ci("ci95_high_validation")),
     }
+    # IRI-severity CI and the release tag are derived, not hard-coded: a
+    # recompute must move the expectation with the artifact (round-5 lesson).
+    sev_row = next(r for r in csv.DictReader(
+        (ROOT / "results/tables/iri_severity_stratification.tsv").open(encoding="utf-8"),
+        delimiter="\t") if r["metric"] == "axis_score")
+    iri_lo, iri_hi = f"{float(sev_row['ci95_low']):.3f}", f"{float(sev_row['ci95_high']):.3f}"
+    cfg = json.loads((ROOT / "config/central_config.json").read_text(encoding="utf-8"))
+    release_tag = "v" + str(cfg["version"])
+
     anchors = [
         # (label, substring to find in manuscript, source file, substring in source)
         ("train_axis_mean", "-0.571", "results/axis_consistency_report.md", "-0.571"),
@@ -93,8 +104,8 @@ def main() -> None:
         ("train_aifm1", "-0.687", "results/axis_consistency_report.md", "-0.687"),
         ("val_aifm1", "-0.493", "results/axis_consistency_report.md", "-0.493"),
         ("iri_between_diff", "-0.094", "results/iri_severity_report.md", "-0.094"),
-        ("iri_ci_low", "-0.501", "results/iri_severity_report.md", "-0.501"),
-        ("iri_ci_high", "0.307", "results/iri_severity_report.md", "0.307"),
+        ("iri_ci_low", iri_lo, "results/iri_severity_report.md", iri_lo),
+        ("iri_ci_high", iri_hi, "results/iri_severity_report.md", iri_hi),
         ("iri_mc_se", "0.0033", "results/iri_severity_report.md", "0.0033"),
         ("age_interaction", "-1.128", "results/age_timecourse_report.md", "-1.128"),
         ("age_p", "0.310", "results/age_timecourse_report.md", "0.310"),
@@ -160,9 +171,9 @@ def main() -> None:
     rec("repo_creation_warning_removed", "draft note absent",
         "absent" if "repository must be created" not in ms else "present",
         "repository must be created" not in ms, "honesty guard: repository released")
-    rec("data_availability_tag", "v0.3.0",
-        "present" if "release tag v0.3.0" in ms else "absent",
-        "release tag v0.3.0" in ms, "versioned repository artifact")
+    rec("data_availability_tag", release_tag,
+        "present" if f"release tag {release_tag}" in ms else "absent",
+        f"release tag {release_tag}" in ms, "central_config version")
 
     # 8. Reference completeness (PLOS ONE Vancouver: year;volume(issue):pages)
     refs_block = ms.split("## References")[1].split("## Supporting Information")[0]
@@ -230,6 +241,36 @@ def main() -> None:
         len(spatial_rows) == 4 and spatial_min > 0.03 and spatial_max < 0.073
         and "3.3-7.2% of spatial spots" in ms_flat,
         "results/tables/scrna_spatial_detection.tsv")
+
+    # 13. Post hoc extension: every stated effect must match its artifact, and
+    # the post hoc status must be visible wherever the result is used.
+    with (ROOT / "results/tables/study4_paired_results.tsv").open(encoding="utf-8") as fh:
+        s4 = {r["subseries"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    for acc in ("GSE228781", "GSE228782"):
+        row = s4[acc]
+        for key in ("mean_change", "ci95_low", "ci95_high"):
+            val = f"{float(row[key]):+.3f}"
+            rec(f"study4_{acc}_{key}", val,
+                "present" if val in ms_flat else "absent", val in ms_flat,
+                "results/tables/study4_paired_results.tsv")
+    rec("study4_post_hoc_labelled", "post hoc label in abstract, Table 1, Table 3",
+        f"abstract={'post hoc' in ms_flat}",
+        "post hoc" in ms_flat and "Post hoc paired cohort" in ms,
+        "preregistration_study4.md")
+    rec("study4_accessions_listed", "GSE228781 and GSE228782 in Data Availability",
+        "present" if "GSE228781" in ms and "GSE228782" in ms else "absent",
+        "GSE228781" in ms and "GSE228782" in ms, "data availability")
+    rec("study4_patient_accounting", "10 and 20 pairs; exclusions named",
+        ",".join(f"{a}={s4[a]['n_patients']}" for a in s4),
+        s4["GSE228781"]["n_patients"] == "10" and s4["GSE228782"]["n_patients"] == "20"
+        and "patient 5" in ms_flat and "pat 3" in ms_flat,
+        "results/tables/study4_exclusions.tsv")
+    freeze_path = ROOT / "results/audit/prereg_study4_freeze.json"
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+    real = hashlib.sha256((ROOT / "preregistration/preregistration_study4.md").read_bytes()).hexdigest()
+    rec("study4_prereg_hash", "recorded hash equals current file",
+        f"{freeze['prereg_sha256'][:12]} vs {real[:12]}",
+        freeze["prereg_sha256"] == real, "results/audit/prereg_study4_freeze.json")
 
     AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:

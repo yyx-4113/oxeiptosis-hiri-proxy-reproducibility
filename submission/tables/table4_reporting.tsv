@@ -4,3 +4,6 @@
 3	Report effect sizes with intervals appropriate to sample size; use exact permutation for small n
 4	Check classical injury or pathway readouts so a negative result is not attributable to failed modeling
 5	Deposit frozen gene sets, checksums and scripts for independent reproduction
+6	State the sequence in which cohorts were identified, including any search performed after null results
+7	Report composite scores with their components, and do not count them as independent evidence
+8	When a larger cohort is found after a null result, hash the analysis plan before reading its expression values and label the analysis post hoc

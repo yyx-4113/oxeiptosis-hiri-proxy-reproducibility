@@ -1,6 +1,6 @@
-Metric	Train n pairs	Train Post-Pre	Train 95% CI	Train p (t)	Train direction	Validation n pairs	Validation Post-Pre	Validation 95% CI	Validation p (t)	Validation direction	Direction consistent
-axis_score	40	-0.571	(-0.782, -0.368)	4.372e-06	down	21	-0.253	(-0.509, +0.001)	0.07791	down	True
-KEAP1 (z)	40	-1.080	(-1.334, -0.843)	8.596e-11	down	21	-0.626	(-1.002, -0.190)	0.008417	down	True
-PGAM5 (z)	40	+0.054	(-0.203, +0.306)	0.6723	up	21	+0.360	(-0.092, +0.829)	0.1516	up	True
-AIFM1 (z)	40	-0.687	(-1.048, -0.373)	0.0002756	down	21	-0.493	(-0.874, -0.110)	0.01978	down	True
-directional_proxy (sensitivity)	40	+0.113	(-0.007, +0.220)	0.07321	up	21	-0.075	(-0.286, +0.147)	0.5228	down	False
+Metric	Primary n pairs	Primary Post-Pre	Primary 95% CI	Primary p (t)	Primary direction	External n pairs	External Post-Pre	External 95% CI	External p (t)	External direction	Direction consistent
+axis_score	40	-0.571	(-0.779, -0.366)	4.372e-06	down	21	-0.253	(-0.514, +0.005)	0.07791	down	True
+KEAP1 (z)	40	-1.080	(-1.324, -0.846)	8.596e-11	down	21	-0.626	(-1.022, -0.209)	0.008417	down	True
+PGAM5 (z)	40	+0.054	(-0.196, +0.310)	0.6723	up	21	+0.360	(-0.092, +0.832)	0.1516	up	True
+AIFM1 (z)	40	-0.687	(-1.025, -0.358)	0.0002756	down	21	-0.493	(-0.882, -0.133)	0.01978	down	True
+directional_proxy (sensitivity)	40	+0.113	(-0.007, +0.230)	0.07321	up	21	-0.075	(-0.303, +0.145)	0.5228	down	False

@@ -50,6 +50,7 @@ h1 = {r["metric"]: r for r in read_tsv("gse279693_prereg_results.tsv")}
 h2 = {r["metric"]: r for r in read_tsv("gse14951_prereg_results.tsv")}
 h3 = {r["metric"]: r for r in read_tsv("gse302628_h3_results.tsv")}
 h3b = {r["metric"]: r for r in read_tsv("gse302628_h3b_results.tsv")}
+s4 = {r["subseries"]: r for r in read_tsv("study4_paired_results.tsv")}
 scrna = read_tsv("scrna_axis_distribution.tsv")
 manifest = read_tsv("../data/manifest/data_manifest.tsv") if False else []
 with (ROOT / "data/manifest/data_manifest.tsv").open(encoding="utf-8", newline="") as fh:
@@ -109,8 +110,10 @@ effects = [
     ("Prereg H1: GSE279693 HFD x IRI interaction (n=3/group)", h1["axis_score"], "interaction_hfd_minus_nd", "ci95_low", "ci95_high", "p_exact_interaction"),
     ("Prereg H2: GSE14951 reperfused vs donor/normal (n=5 vs 10)", h2["axis_score"], "diff_reperfused_minus_base", "ci95_low", "ci95_high", "p_exact_permutation"),
     ("Prereg H3: GSE302628 IR vs sham (n=6 vs 6)", h3["axis_score"], "effect_g1_minus_g2", "ci95_low", "ci95_high", "p_exact_permutation"),
+    ("Post hoc: GSE228781 baseline vs last (n=10)", s4["GSE228781"], "mean_change", "ci95_low", "ci95_high", "p_exact_signflip"),
+    ("Post hoc: GSE228782 ordinal 0 vs 3 (n=20)", s4["GSE228782"], "mean_change", "ci95_low", "ci95_high", "p_exact_signflip"),
 ]
-fig, ax = plt.subplots(figsize=(10, 3.9))
+fig, ax = plt.subplots(figsize=(10, 4.75))
 ys = list(range(len(effects)))[::-1]
 for y, (label, row, k_est, k_lo, k_hi, k_p) in zip(ys, effects):
     est, lo, hi, p = f(row[k_est]), f(row[k_lo]), f(row[k_hi]), f(row[k_p])
@@ -125,7 +128,7 @@ ax.set_yticks(ys)
 ax.set_yticklabels([e[0] for e in effects], fontsize=8.4)
 ax.set_xlim(-1.85, 1.60)
 ax.set_xlabel("Axis-score effect (95% CI), z-score units")
-ax.set_title("Fig 2. Effect estimates across cohorts and preregistered tests", fontsize=11, fontweight="bold")
+ax.set_title("Fig 2. Effect estimates across cohorts, preregistered tests and the post hoc extension", fontsize=11, fontweight="bold")
 ax.spines[["top", "right", "left"]].set_visible(False)
 fig.tight_layout()
 fig.savefig(FIGDIR / "fig2_forest.png", dpi=300, bbox_inches="tight")
@@ -224,6 +227,11 @@ for r in manifest:
 # sample structure is recorded in the frozen preregistration file.
 rows1.append(["GSE302628", "Mus musculus", "GPL24247 (RNA-seq)", "18",
               groups1["GSE302628"], role_cn["GSE302628"]])
+# Post hoc extension added in revision (subseries of the GSE228783 SuperSeries).
+rows1.append(["GSE228781", "Homo sapiens", "GPL13667", "69",
+              "11 patients; up to 7 intraoperative points (Pringle)", "Post hoc paired cohort"])
+rows1.append(["GSE228782", "Homo sapiens", "GPL13667", "83",
+              "21 patients; 4 ordinal points", "Post hoc paired cohort"])
 write_tsv("table1_cohorts.tsv", ["GSE", "Species", "Platform", "n_samples", "Groups", "Use in study"], rows1)
 
 # ---------- Table 2 ----------
@@ -244,9 +252,9 @@ for m in order:
         r["direction_consistent"],
     ])
 write_tsv("table2_direction.tsv",
-          ["Metric", "Train n pairs", "Train Post-Pre", "Train 95% CI", "Train p (t)", "Train direction",
-           "Validation n pairs", "Validation Post-Pre", "Validation 95% CI", "Validation p (t)",
-           "Validation direction", "Direction consistent"], rows2)
+          ["Metric", "Primary n pairs", "Primary Post-Pre", "Primary 95% CI", "Primary p (t)", "Primary direction",
+           "External n pairs", "External Post-Pre", "External 95% CI", "External p (t)",
+           "External direction", "Direction consistent"], rows2)
 
 # ---------- Table 3 ----------
 def pr(row: dict[str, str], keys: tuple[str, str, str, str, str], decision: str) -> list[str]:
@@ -262,6 +270,12 @@ rows3 = [
      pr(h3["axis_score"], ("effect_g1_minus_g2", "ci95_low", "ci95_high", "p_exact_permutation", "p_bh_fdr"), "Not supported; opposite direction"),
     ["H3b", "GSE302628 IR+oridonin vs IR (exploratory)", "Oridonin reverses the predicted decrease"] +
      pr(h3b["axis_score"], ("effect_g1_minus_g2", "ci95_low", "ci95_high", "p_exact_permutation", "p_bh_fdr"), "Not supported"),
+    ["H4a", "GSE228781 baseline vs last intraoperative point (post hoc)", "Lower axis score"] +
+     pr(s4["GSE228781"], ("mean_change", "ci95_low", "ci95_high", "p_exact_signflip", "bh_q"),
+        "Not supported (interval includes zero)"),
+    ["H4b", "GSE228782 ordinal 0 vs 3 (post hoc)", "Lower axis score"] +
+     pr(s4["GSE228782"], ("mean_change", "ci95_low", "ci95_high", "p_exact_signflip", "bh_q"),
+        "Not supported; opposite direction"),
 ]
 write_tsv("table3_preregistered.tsv",
           ["Hypothesis", "Cohort / contrast", "Preregistered prediction", "Effect", "95% CI",
@@ -274,6 +288,9 @@ recs = [
     ["3", "Report effect sizes with intervals appropriate to sample size; use exact permutation for small n"],
     ["4", "Check classical injury or pathway readouts so a negative result is not attributable to failed modeling"],
     ["5", "Deposit frozen gene sets, checksums and scripts for independent reproduction"],
+    ["6", "State the sequence in which cohorts were identified, including any search performed after null results"],
+    ["7", "Report composite scores with their components, and do not count them as independent evidence"],
+    ["8", "When a larger cohort is found after a null result, hash the analysis plan before reading its expression values and label the analysis post hoc"],
 ]
 write_tsv("table4_reporting.tsv", ["#", "Recommendation supported by this study"], recs)
 
@@ -301,7 +318,7 @@ snippets = [
     "",
     "## Figure captions (place in manuscript after first in-text citation)",
     "Fig 1. Study flow. Eleven GEO cohorts were identified from official SOFT records; ten were verified in the first-round metadata audit and the eleventh from its frozen preregistration file and GEO record. All were scored with a frozen three-gene GMT and analysed in three streams (directional consistency; severity, age, genetic context and single-cell or spatial localization; preregistered out-of-sample tests), with independent recalculation of key statistics. RNA-level scores are descriptive predictions requiring protein-level validation.",
-    "Fig 2. Forest plot of axis-score effects with 95% confidence intervals across the primary cohort, the external cohort and the three preregistered contrasts. Effects are in within-cohort z-score units; intervals crossing zero indicate that the data do not distinguish the effect from no change.",
+    "Fig 2. Forest plot of axis-score effects with 95% confidence intervals across the primary cohort, the external cohort, the three preregistered contrasts and the two post hoc paired subseries. Effects are in within-cohort z-score units; intervals crossing zero indicate that the data do not distinguish the effect from no change.",
     "Fig 3. Detection of the three-gene transcriptional proxy at single-cell and spatial resolution. (A) Percentage of single cells with at least one detected core gene. (B) Percentage of single cells with all three core genes detected; co-detection is below 0.4% in every dataset and group. (C) Percentage of Visium spots with all three genes detected in four sections of GSE315482 (3.3-7.2%). A spot is multicellular, so panel C is not comparable with panels A and B.",
     "Fig 4. GSE302628 model-response control. Left: classical inflammatory injury markers increased in IR versus sham (log2 FPKM+1 differences). Right: the transcriptional proxy showed essentially no change (IR minus sham +0.039, exact permutation p=0.942, BH q=0.942). The negative proxy result is not explained by a failed IR model.",
 ]
@@ -316,6 +333,10 @@ audit = [
     ("fig2_h3", "gse302628_h3_results.tsv axis_score"),
     ("fig3_detection", "scrna_axis_distribution.tsv"),
     ("fig3_spatial", "scrna_spatial_detection.tsv"),
+    ("fig2_gse228781", "study4_paired_results.tsv GSE228781"),
+    ("fig2_gse228782", "study4_paired_results.tsv GSE228782"),
+    ("table1_gse228781", "table1_cohorts.tsv GSE228781"),
+    ("table3_h4a", "study4_paired_results.tsv bh_q"),
     ("fig4_sanity", "study3_prereg_report.md"),
     ("fig4_proxy", "gse302628_h3_results.tsv axis_score"),
     ("table1_cohorts", "data_manifest.tsv + prereg_study3.md"),

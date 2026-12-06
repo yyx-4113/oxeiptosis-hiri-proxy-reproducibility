@@ -24,7 +24,7 @@ from pathlib import Path
 # (submission/ at the repository root), so the documented reproduction commands
 # work after cloning.
 _BASE = Path(__file__).resolve().parents[1]
-_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
+_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.docx"
 DOCX = (_BASE / "submission" / _NAME if (_BASE / "submission" / _NAME).exists()
         else _BASE.parent / "project" / "submission" / _NAME)
 PART = "word/document.xml"

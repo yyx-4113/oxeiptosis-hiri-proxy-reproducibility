@@ -1,9 +1,9 @@
 metric	dataset	value	source_file	method	recorded_utc
-z_Keap1.mean_ko_minus_wt	GSE171982	1.534817	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-11-30 05:12:30 UTC
-z_Keap1.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-11-30 05:12:30 UTC
-z_Pgam5.mean_ko_minus_wt	GSE171982	1.057445	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-11-30 05:12:30 UTC
-z_Pgam5.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-11-30 05:12:30 UTC
-z_Aifm1.mean_ko_minus_wt	GSE171982	1.228306	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-11-30 05:12:30 UTC
-z_Aifm1.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-11-30 05:12:30 UTC
-axis_score.mean_ko_minus_wt	GSE171982	1.273523	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-11-30 05:12:30 UTC
-axis_score.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-11-30 05:12:30 UTC
+z_Keap1.mean_ko_minus_wt	GSE171982	1.534817	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+z_Keap1.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+z_Pgam5.mean_ko_minus_wt	GSE171982	1.057445	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+z_Pgam5.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+z_Aifm1.mean_ko_minus_wt	GSE171982	1.228306	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+z_Aifm1.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+axis_score.mean_ko_minus_wt	GSE171982	1.273523	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+axis_score.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC

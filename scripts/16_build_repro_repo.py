@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 DEST = PROJECT / "repro_repo"
 REPO_URL = "https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility"
-MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.md"
+MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
 # Single source of truth for the release referenced by the manuscript DAS.
-RELEASE_TAG = "v0.3.0"
+RELEASE_TAG = "v0.4.0"
 
 COPY_FILES = [
     "config/central_config.json",
@@ -27,6 +27,7 @@ COPY_FILES = [
     "data/manifest/raw_sha256_study2.tsv",
     "data/manifest/raw_sha256_study3.tsv",
     "data/manifest/gse315482_sample_accounting.tsv",
+    "data/manifest/gpl13667_core_probes.tsv",
     "genesets/oxeiptosis_axis_human.gmt",
     "genesets/oxeiptosis_axis_mouse.gmt",
     "genesets/SHA256SUMS",
@@ -37,12 +38,14 @@ COPY_FILES = [
     "preregistration/prereg_study3.md",
     "preregistration/SHA256SUMS_STUDY3",
     "preregistration/decision_bootstrap_vs_permutation.md",
+    "preregistration/preregistration_study4.md",
     "submission/plos_one_requirements_verified.md",
     "submission/manuscript_outline.md",
     "submission/figures_tables_for_manuscript.md",
     "submission/human_participants_checklist.md",
     "submission/peer_review_round1.md",
     "submission/peer_review_round5.md",
+    "submission/peer_review_round6.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
@@ -54,6 +57,7 @@ COPY_GLOBS = [
     ("submission", "wet_lab_*.md"),
     ("results/tables", "*.tsv"),
     ("results/audit", "*.tsv"),
+    ("results/audit", "*.json"),
     ("results", "*.md"),
     ("logs", "*.json"),
 ]
@@ -70,7 +74,7 @@ validation (p-AIFM1 Ser116 normalised to total AIFM1; KEAP1-PGAM5 dissociation).
 ## File map
 
 - `config/central_config.json` - frozen dataset roles, seed, gene set definition.
-- `scripts/01-21_*.py` - staged analysis, audits, bootstrap stability check and DOCX build.
+- `scripts/01-22_*.py` - staged analysis, audits, study-4 paired analysis and DOCX build.
 - `scripts/verify_manifest.py` - integrity check used by the release workflow.
 - `data/manifest/` - GEO metadata verification, gene-ID mapping, SHA256 of raw downloads.
 - `genesets/` - frozen three-gene GMT files, SHA256SUMS and provenance note.
@@ -113,6 +117,9 @@ python scripts/18_submission_assets_audit.py
 python scripts/20_bootstrap_stability.py
 python scripts/21_build_docx.py
 python scripts/19_add_line_numbers.py
+# Study 4 needs the two GSE228781/GSE228782 series matrices (not redistributed):
+# download *_series_matrix.txt.gz into data/raw/gse228781/ first.
+python scripts/22_prereg_study4.py
 python scripts/verify_manifest.py
 ```
 
@@ -145,15 +152,20 @@ No R packages are required for these stages.
 7. GSE315482 lists six CD45+ single-cell libraries but only four have deposited
    matrices; the four Visium sections are scored per spot, and a spot is
    multicellular, so those fractions are not comparable with per-cell fractions.
-8. Bootstrap intervals use 1,000 resamples; a 10,000-resample stability check is
-   deposited (results/tables/bootstrap_stability.tsv) and the largest change in
-   any bound is 0.024 z units.
+8. Bootstrap intervals use 10,000 resamples; the earlier 1,000-resample run is
+   retained as the convergence comparison (results/tables/bootstrap_stability.tsv,
+   largest change in any bound 0.024 z units, no interval changed its relation
+   to zero).
+9. Study 4 (GSE228781/GSE228782) was identified after the preregistered results
+   were known. Its analysis plan was hashed first
+   (preregistration/preregistration_study4.md) and it is reported as a post hoc
+   extension; the two subseries are never pooled.
 """
 
 CITATION = """cff-version: 1.2.0
 message: "If you use these analysis artifacts, please cite the associated manuscript and this software release."
 title: "Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury"
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-06
 license: MIT
 authors:
@@ -211,7 +223,7 @@ SOP = """# GitHub 归档操作手册（中文）
 ## 1. 仓库信息
 - 仓库名：`yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（kebab-case）
 - 默认分支：`main`
-- 当前稿件引用标签：`v0.3.0`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
+- 当前稿件引用标签：`v0.4.0`（本节下方的 `v0.1.0` 命令仅作首次发布示例；新版本须改标签号，不得覆盖既有 tag）
 - 本地构建源：`project/scripts/16_build_repro_repo.py`（从冻结产物复制，不重算）
 
 ## 2. 首次创建与发布

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.3.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.4.md"
 MS = (PROJECT / _MANUSCRIPT_NAME
       if (PROJECT / _MANUSCRIPT_NAME).exists()
       else ROOT / "manuscript" / _MANUSCRIPT_NAME)
@@ -50,7 +50,8 @@ def main() -> None:
     # Table 1 must include all 11 cohorts and the GSE302628 row from preregistration.
     with (TABDIR / "table1_cohorts.tsv").open(encoding="utf-8", newline="") as fh:
         t1 = list(csv.DictReader(fh, delimiter="\t"))
-    rec("table1:11_cohorts", "11", str(len(t1)), len(t1) == 11, "table1_cohorts.tsv")
+    rec("table1:13_cohorts", "13 (11 frozen + 2 post hoc subseries)", str(len(t1)), len(t1) == 13,
+        "table1_cohorts.tsv")
     g302 = [r for r in t1 if r["GSE"] == "GSE302628"]
     rec("table1:GSE302628", "present", str(len(g302)), len(g302) == 1 and g302[0]["n_samples"] == "18",
         "prereg_study3.md")
@@ -63,24 +64,29 @@ def main() -> None:
         "H2": ("gse14951_prereg_results.tsv", "diff_reperfused_minus_base", "p_exact_permutation"),
         "H3": ("gse302628_h3_results.tsv", "effect_g1_minus_g2", "p_exact_permutation"),
         "H3b": ("gse302628_h3b_results.tsv", "effect_g1_minus_g2", "p_exact_permutation"),
+        "H4a": ("study4_paired_results.tsv", "mean_change", "p_exact_signflip"),
+        "H4b": ("study4_paired_results.tsv", "mean_change", "p_exact_signflip"),
     }
+    subseries = {"H4a": "GSE228781", "H4b": "GSE228782"}
     for r in t3:
         src, key, pkey = src_map[r["Hypothesis"]]
         with (ROOT / "results/tables" / src).open(encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh, delimiter="\t"))
-        row = next(x for x in rows if x["metric"] == "axis_score")
+        row = (next(x for x in rows if x["subseries"] == subseries[r["Hypothesis"]])
+               if r["Hypothesis"] in subseries
+               else next(x for x in rows if x["metric"] == "axis_score"))
         est_ok = abs(float(r["Effect"]) - float(row[key])) < 0.0006
         p_ok = abs(float(r["Exact permutation p"]) - float(row[pkey])) < 0.00006
         rec(f"table3:{r['Hypothesis']}_matches_source", "effect and p match",
             f"est={est_ok} p={p_ok}", est_ok and p_ok, src)
 
-    # Manuscript table 4 must list seven recommendations (round 5 added two).
+    # Manuscript table 4 must list eight recommendations (rounds 5-6 added three).
     t4_block = ms.split("**Table 4.")[1].split("This study has limitations")[0]
-    n_recs = sum(1 for k in range(1, 8) if f"| {k} |" in t4_block)
-    rec("table4:seven_recommendations", "7", str(n_recs), n_recs == 7, str(MS.name))
+    n_recs = sum(1 for k in range(1, 9) if f"| {k} |" in t4_block)
+    rec("table4:eight_recommendations", "8", str(n_recs), n_recs == 8, str(MS.name))
 
     # The submission DOCX must be regenerable from source and carry line numbers.
-    docx_path = ROOT / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.3.docx"
+    docx_path = ROOT / "submission" / "oxeiptosis-proxy-reproducibility_submission_v0.4.docx"
     size = docx_path.stat().st_size if docx_path.exists() else 0
     rec("docx:present", ">20 kB", str(size), docx_path.exists() and size > 20000,
         "scripts/21_build_docx.py")

@@ -6,6 +6,10 @@ fig2_h2	gse14951_prereg_results.tsv axis_score	PASS
 fig2_h3	gse302628_h3_results.tsv axis_score	PASS
 fig3_detection	scrna_axis_distribution.tsv	PASS
 fig3_spatial	scrna_spatial_detection.tsv	PASS
+fig2_gse228781	study4_paired_results.tsv GSE228781	PASS
+fig2_gse228782	study4_paired_results.tsv GSE228782	PASS
+table1_gse228781	table1_cohorts.tsv GSE228781	PASS
+table3_h4a	study4_paired_results.tsv bh_q	PASS
 fig4_sanity	study3_prereg_report.md	PASS
 fig4_proxy	gse302628_h3_results.tsv axis_score	PASS
 table1_cohorts	data_manifest.tsv + prereg_study3.md	PASS

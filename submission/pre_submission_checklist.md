@@ -4,8 +4,8 @@
 
 ## 1. 稿件本体
 
-- [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.3.md`（文件名 51 字符，≤60）
-- [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.3.docx`（由 `scripts/21_build_docx.py` 从 md 重建，不再手工生成）
+- [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.4.md`（文件名 51 字符，≤60）
+- [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.4.docx`（由 `scripts/21_build_docx.py` 从 md 重建，不再手工生成）
 - [x] 摘要 293 词（≤300，按稿件审计脚本词数规则），摘要内无引文
 - [x] 正文 Fig 1–4 / Table 1–4 已按首次引用升序出现；图注与表格在正文内
 - [x] Vancouver 引用 12 条，逐条含年份;卷(期):页（2026-12-06 经 PubMed esummary 核实；审计脚本新增 `references_complete` 门禁）

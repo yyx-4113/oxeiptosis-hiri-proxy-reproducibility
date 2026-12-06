@@ -3,3 +3,5 @@ H1	GSE279693 high-fat x IRI interaction	Lower axis score with high-fat diet afte
 H2	GSE14951 reperfused-2h vs donor/normal	Lower axis score after reperfusion	-0.185	(-0.717, +0.386)	0.6081	0.6081	Direction hint only
 H3	GSE302628 IR vs sham (out-of-sample)	Lower axis score after IR	+0.039	(-0.861, +0.926)	0.9416	0.9416	Not supported; opposite direction
 H3b	GSE302628 IR+oridonin vs IR (exploratory)	Oridonin reverses the predicted decrease	-0.434	(-1.205, +0.304)	0.3203	0.5772	Not supported
+H4a	GSE228781 baseline vs last intraoperative point (post hoc)	Lower axis score	-0.594	(-1.753, +0.178)	0.3477	0.3477	Not supported (interval includes zero)
+H4b	GSE228782 ordinal 0 vs 3 (post hoc)	Lower axis score	+0.176	(-0.163, +0.498)	0.3208	0.3477	Not supported; opposite direction

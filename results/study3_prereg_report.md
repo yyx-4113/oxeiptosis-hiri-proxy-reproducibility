@@ -1,6 +1,6 @@
 # 研究 3：全新独立队列 GSE302628 预设假设检验
 
-生成时间：2026-12-05 23:33:29 UTC
+生成时间：2026-12-06 01:38:22 UTC
 
 - 预注册 SHA256：`36fbfb12d3f10d26a59fe6d71b9c3d3305d3e0f594b6b3be2cd1d474b23240a9`（执行前校验通过，未修改）
 - 数据：`GSE302628_all.fpkm_anno.txt.gz`，6 sham / 6 IR / 6 IR-Ori，FPKM→log2(FPKM+1)→队列内 z。

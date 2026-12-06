@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these analysis artifacts, please cite the associated manuscript and this software release."
 title: "Reproducibility of a three-gene oxeiptosis transcriptional proxy in hepatic ischemia-reperfusion injury"
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-06
 license: MIT
 authors:
