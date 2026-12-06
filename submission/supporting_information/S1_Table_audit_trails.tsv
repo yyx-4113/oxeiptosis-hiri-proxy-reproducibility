@@ -1,0 +1,488 @@
+source_file	line_number	content
+results/audit/audit_trail.tsv	1	metric	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail.tsv	2	training.n_samples	GSE151648	80	GSE151648_liver-iri-counts.txt.gz	count matrix header	2026-12-06 01:35:19 UTC
+results/audit/audit_trail.tsv	3	training.n_samples_with_timepoint	GSE151648	80	gsm_characteristics.tsv	GEO SOFT characteristics	2026-12-06 01:35:19 UTC
+results/audit/audit_trail.tsv	4	validation.probe.KEAP1	GSE12720	202417_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	5	validation.probe.PGAM5	GSE12720	1555943_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	6	validation.probe.AIFM1	GSE12720	205512_s_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	7	validation.n_samples	GSE12720	63	GSE12720_series_matrix.txt.gz	series matrix header	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	8	training.n_pairs	GSE151648	40	GSE151648_liver-iri-counts.txt.gz	patient id = title prefix before '-'; Pre/Post from GEO characteristics	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	9	validation.n_pairs	GSE12720	21	GSE12720_series_matrix.txt.gz	pair key from sample title; Pre/Post from title	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	10	z_KEAP1.mean_post_minus_pre	GSE151648	-1.080457	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	11	z_KEAP1.cohens_dz	GSE151648	-1.390117	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	12	z_KEAP1.ci95_low	GSE151648	-1.324421	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	13	z_KEAP1.ci95_high	GSE151648	-0.846004	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	14	z_KEAP1.p_t_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	15	z_KEAP1.p_wilcoxon_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	16	z_KEAP1.mean_post_minus_pre	GSE12720	-0.625955	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	17	z_KEAP1.cohens_dz	GSE12720	-0.637775	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	18	z_KEAP1.ci95_low	GSE12720	-1.022125	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	19	z_KEAP1.ci95_high	GSE12720	-0.208899	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	20	z_KEAP1.p_t_two_sided	GSE12720	0.008417	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	21	z_KEAP1.p_wilcoxon_two_sided	GSE12720	0.014166	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	22	z_PGAM5.mean_post_minus_pre	GSE151648	0.054052	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	23	z_PGAM5.cohens_dz	GSE151648	0.067382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	24	z_PGAM5.ci95_low	GSE151648	-0.196088	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	25	z_PGAM5.ci95_high	GSE151648	0.309518	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	26	z_PGAM5.p_t_two_sided	GSE151648	0.672332	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	27	z_PGAM5.p_wilcoxon_two_sided	GSE151648	0.826382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	28	z_PGAM5.mean_post_minus_pre	GSE12720	0.359713	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	29	z_PGAM5.cohens_dz	GSE12720	0.325351	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	30	z_PGAM5.ci95_low	GSE12720	-0.091605	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	31	z_PGAM5.ci95_high	GSE12720	0.831760	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	32	z_PGAM5.p_t_two_sided	GSE12720	0.151580	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	33	z_PGAM5.p_wilcoxon_two_sided	GSE12720	0.247145	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:21 UTC
+results/audit/audit_trail.tsv	34	z_AIFM1.mean_post_minus_pre	GSE151648	-0.687057	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	35	z_AIFM1.cohens_dz	GSE151648	-0.632120	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	36	z_AIFM1.ci95_low	GSE151648	-1.025164	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	37	z_AIFM1.ci95_high	GSE151648	-0.357684	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	38	z_AIFM1.p_t_two_sided	GSE151648	0.000276	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	39	z_AIFM1.p_wilcoxon_two_sided	GSE151648	0.000031	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	40	z_AIFM1.mean_post_minus_pre	GSE12720	-0.492571	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	41	z_AIFM1.cohens_dz	GSE12720	-0.552776	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	42	z_AIFM1.ci95_low	GSE12720	-0.882376	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	43	z_AIFM1.ci95_high	GSE12720	-0.133330	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	44	z_AIFM1.p_t_two_sided	GSE12720	0.019780	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	45	z_AIFM1.p_wilcoxon_two_sided	GSE12720	0.031919	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	46	axis_score.mean_post_minus_pre	GSE151648	-0.571154	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	47	axis_score.cohens_dz	GSE151648	-0.843072	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	48	axis_score.ci95_low	GSE151648	-0.779102	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	49	axis_score.ci95_high	GSE151648	-0.366480	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	50	axis_score.p_t_two_sided	GSE151648	0.000004	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	51	axis_score.p_wilcoxon_two_sided	GSE151648	0.000001	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	52	axis_score.mean_post_minus_pre	GSE12720	-0.252938	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	53	axis_score.cohens_dz	GSE12720	-0.405506	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	54	axis_score.ci95_low	GSE12720	-0.513815	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	55	axis_score.ci95_high	GSE12720	0.005204	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	56	axis_score.p_t_two_sided	GSE12720	0.077914	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	57	axis_score.p_wilcoxon_two_sided	GSE12720	0.075980	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	58	directional_proxy.mean_post_minus_pre	GSE151648	0.113116	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	59	directional_proxy.cohens_dz	GSE151648	0.291113	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	60	directional_proxy.ci95_low	GSE151648	-0.006973	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	61	directional_proxy.ci95_high	GSE151648	0.230271	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	62	directional_proxy.p_t_two_sided	GSE151648	0.073214	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	63	directional_proxy.p_wilcoxon_two_sided	GSE151648	0.079329	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	64	directional_proxy.mean_post_minus_pre	GSE12720	-0.075443	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	65	directional_proxy.cohens_dz	GSE12720	-0.141930	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	66	directional_proxy.ci95_low	GSE12720	-0.302688	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	67	directional_proxy.ci95_high	GSE12720	0.145346	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	68	directional_proxy.p_t_two_sided	GSE12720	0.522832	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail.tsv	69	directional_proxy.p_wilcoxon_two_sided	GSE12720	0.585402	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=10000; seed=20261127	2026-12-06 01:35:22 UTC
+results/audit/audit_trail_age_timecourse.tsv	1	metric	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_age_timecourse.tsv	2	probe.Keap1	GPL5759+GSE10654	NM_016679_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	3	probe.Pgam5	GPL5759+GSE10654	NM_028273_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	4	probe.Aifm1	GPL5759+GSE10654	NM_012019_at	GPL5759+GSE10654	highest mean signal among annotated probes	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	5	GSE10654.z_Keap1.observed_interaction	GSE10654	-1.281484	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	6	GSE10654.z_Keap1.young_ir_effect	GSE10654	-0.234786	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	7	GSE10654.z_Keap1.old_ir_effect	GSE10654	-1.516271	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	8	GSE10654.z_Keap1.p_exact_two_sided	GSE10654	0.275000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	9	GSE10654.z_Pgam5.observed_interaction	GSE10654	-0.538293	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	10	GSE10654.z_Pgam5.young_ir_effect	GSE10654	-0.870073	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	11	GSE10654.z_Pgam5.old_ir_effect	GSE10654	-1.408366	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	12	GSE10654.z_Pgam5.p_exact_two_sided	GSE10654	0.670000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	13	GSE10654.z_Aifm1.observed_interaction	GSE10654	-1.563206	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	14	GSE10654.z_Aifm1.young_ir_effect	GSE10654	0.106947	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	15	GSE10654.z_Aifm1.old_ir_effect	GSE10654	-1.456259	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	16	GSE10654.z_Aifm1.p_exact_two_sided	GSE10654	0.160000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	17	GSE10654.axis_score.observed_interaction	GSE10654	-1.127661	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	18	GSE10654.axis_score.young_ir_effect	GSE10654	-0.332637	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	19	GSE10654.axis_score.old_ir_effect	GSE10654	-1.460298	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	20	GSE10654.axis_score.p_exact_two_sided	GSE10654	0.310000	GSE10654_series_matrix.txt.gz	exact permutation within age strata, n=400	2026-12-06 01:38:04 UTC
+results/audit/audit_trail_age_timecourse.tsv	21	probe.Keap1	GPL5759+GSE10652	NM_016679_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	22	probe.Pgam5	GPL5759+GSE10652	NM_028273_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	23	probe.Aifm1	GPL5759+GSE10652	NM_012019_at	GPL5759+GSE10652	highest mean signal among annotated probes	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	24	GSE10652.z_Keap1.young.spearman_rho	GSE10652	0.086367	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	25	GSE10652.z_Keap1.old.spearman_rho	GSE10652	-0.669342	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	26	GSE10652.z_Pgam5.young.spearman_rho	GSE10652	0.215917	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	27	GSE10652.z_Pgam5.old.spearman_rho	GSE10652	-0.561384	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	28	GSE10652.z_Aifm1.young.spearman_rho	GSE10652	0.237508	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	29	GSE10652.z_Aifm1.old.spearman_rho	GSE10652	-0.647750	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	30	GSE10652.axis_score.young.spearman_rho	GSE10652	0.280692	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	31	GSE10652.axis_score.old.spearman_rho	GSE10652	-0.626159	GSE10652_series_matrix.txt.gz	Spearman trend across ischemia duration	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	32	GSE10652.z_Keap1.young.p_bh_fdr	GSE10652	0.789557	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	33	GSE10652.z_Keap1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	34	GSE10652.z_Pgam5.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	35	GSE10652.z_Pgam5.old.p_bh_fdr	GSE10652	0.115062	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	36	GSE10652.z_Aifm1.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	37	GSE10652.z_Aifm1.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	38	GSE10652.axis_score.young.p_bh_fdr	GSE10652	0.571790	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_age_timecourse.tsv	39	GSE10652.axis_score.old.p_bh_fdr	GSE10652	0.078360	GSE10652_series_matrix.txt.gz	BH-FDR across 8 trend tests	2026-12-06 01:38:05 UTC
+results/audit/audit_trail_irf8.tsv	1	metric	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_irf8.tsv	2	z_Keap1.mean_ko_minus_wt	GSE171982	1.534817	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	3	z_Keap1.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	4	z_Pgam5.mean_ko_minus_wt	GSE171982	1.057445	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	5	z_Pgam5.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	6	z_Aifm1.mean_ko_minus_wt	GSE171982	1.228306	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	7	z_Aifm1.p_exact_two_sided	GSE171982	0.200000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	8	axis_score.mean_ko_minus_wt	GSE171982	1.273523	GSE171982_gene_count.txt.gz	exact permutation, n=20	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_irf8.tsv	9	axis_score.p_exact_two_sided	GSE171982	0.100000	GSE171982_gene_count.txt.gz	two-sided exact permutation	2026-12-06 01:38:06 UTC
+results/audit/audit_trail_iri_strat.tsv	1	metric	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_iri_strat.tsv	2	n_pairs_IRI_pos	GSE151648	23	gsm_characteristics.tsv	GEO submitter annotation	2026-12-06 01:38:08 UTC
+results/audit/audit_trail_iri_strat.tsv	3	n_pairs_IRI_neg	GSE151648	17	gsm_characteristics.tsv	GEO submitter annotation	2026-12-06 01:38:08 UTC
+results/audit/audit_trail_iri_strat.tsv	4	z_KEAP1.between_group_diff	GSE151648	-0.122922	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	5	z_KEAP1.ci95_low	GSE151648	-0.596628	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	6	z_KEAP1.ci95_high	GSE151648	0.344287	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	7	z_KEAP1.p_mc_permutation	GSE151648	0.628069	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	8	z_PGAM5.between_group_diff	GSE151648	0.282687	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	9	z_PGAM5.ci95_low	GSE151648	-0.193463	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	10	z_PGAM5.ci95_high	GSE151648	0.764516	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	11	z_PGAM5.p_mc_permutation	GSE151648	0.281786	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:09 UTC
+results/audit/audit_trail_iri_strat.tsv	12	z_AIFM1.between_group_diff	GSE151648	-0.442419	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	13	z_AIFM1.ci95_low	GSE151648	-1.135924	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	14	z_AIFM1.ci95_high	GSE151648	0.229831	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	15	z_AIFM1.p_mc_permutation	GSE151648	0.208040	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	16	axis_score.between_group_diff	GSE151648	-0.094218	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	17	axis_score.ci95_low	GSE151648	-0.518003	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	18	axis_score.ci95_high	GSE151648	0.311996	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	19	axis_score.p_mc_permutation	GSE151648	0.673566	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:10 UTC
+results/audit/audit_trail_iri_strat.tsv	20	directional_proxy.between_group_diff	GSE151648	-0.200728	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:11 UTC
+results/audit/audit_trail_iri_strat.tsv	21	directional_proxy.ci95_low	GSE151648	-0.437555	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:11 UTC
+results/audit/audit_trail_iri_strat.tsv	22	directional_proxy.ci95_high	GSE151648	0.044065	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:11 UTC
+results/audit/audit_trail_iri_strat.tsv	23	directional_proxy.p_mc_permutation	GSE151648	0.110044	axis_scores_train.tsv	between-group; bootstrap n=10000; seed=20261127	2026-12-06 01:38:11 UTC
+results/audit/audit_trail_round2.tsv	1	check	observed	expected	status	detail
+results/audit/audit_trail_round2.tsv	2	A1 IRF8 axis delta	1.273523	1.273523	PASS	
+results/audit/audit_trail_round2.tsv	3	A2 IRF8 exact p	0.1000	0.1000	PASS	
+results/audit/audit_trail_round2.tsv	4	A3 IRF8 n_permutations	20	20	PASS	
+results/audit/audit_trail_round2.tsv	5	B1 GSE10654 interaction	-1.127661	-1.127661	PASS	
+results/audit/audit_trail_round2.tsv	6	B2 young IR effect	-0.332637	-0.332637	PASS	
+results/audit/audit_trail_round2.tsv	7	B3 old IR effect	-1.460298	-1.460298	PASS	
+results/audit/audit_trail_round2.tsv	8	B4 GSE10654 perm p	0.3100	0.3100	PASS	n=400
+results/audit/audit_trail_round2.tsv	9	C1 IRI n_pos	23	23	PASS	
+results/audit/audit_trail_round2.tsv	10	C2 IRI n_neg	17	17	PASS	
+results/audit/audit_trail_round2.tsv	11	C3 IRI between-group diff	-0.094218	-0.094218	PASS	
+results/audit/audit_trail_round2.tsv	12	C4 IRI Welch p	0.666022	0.666022	PASS	
+results/audit/audit_trail_round2.tsv	13	C5 IRI Mann-Whitney p	0.912855	0.912855	PASS	
+results/audit/audit_trail_round2.tsv	14	C6 IRI bootstrap CI overlap	(-0.533,0.283)	(-0.518,0.312)	PASS	different seed, 2000 vs 1000 draws -- intervals should overlap
+results/audit/audit_trail_round2.tsv	15	C7 IRI MC perm p (diff seed)	0.6761	0.6736	PASS	tolerance +/-0.0133 = 4x MC SE
+results/audit/audit_trail_round2.tsv	16	D1 report IRI axis diff	present	-0.094	PASS	
+results/audit/audit_trail_round2.tsv	17	D2 report IRI sample counts	present	23/17	PASS	
+results/audit/audit_trail_round2.tsv	18	D3 report axis train delta	present	match TSV	PASS	
+results/audit/audit_trail_round2.tsv	19	D4 report IRF8 delta	present	1.274	PASS	
+results/audit/audit_trail_round2.tsv	20	D5 report GSE10654 interaction	present	-1.128	PASS	
+results/audit/audit_trail_round2.tsv	21	D6 proposal no stale GSE12720 11/9	absent	absent	PASS	
+results/audit/audit_trail_round2.tsv	22	D7 scRNA report detection limit stated	present	0.0003-0.0038 + stated limit	PASS	
+results/audit/audit_trail_round2.tsv	23	E1 GMT SHA256	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	listed in SHA256SUMS	PASS	
+results/audit/audit_trail_round2.tsv	24	F1 no frac_axis_positive_expressing in TSV	absent	absent	PASS	
+results/audit/audit_trail_scrna.tsv	1	metric	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_scrna.tsv	2	PP_pre-procurement.frac_cells_expressing_any_core	GSE171539	0.220881	GSM5226813_counts_data_PP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	3	PP_pre-procurement.frac_cells_expressing_all_core	GSE171539	0.003840	GSM5226813_counts_data_PP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	4	PP_pre-procurement.axis_median_expressing	GSE171539	0.543081	GSM5226813_counts_data_PP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	5	PP_pre-procurement.n_cells	GSE171539	5468	GSM5226813_counts_data_PP.txt.gz	cell count from header	2026-11-30
+results/audit/audit_trail_scrna.tsv	6	EP_end-preservation.frac_cells_expressing_any_core	GSE171539	0.207031	GSM5226814_counts_data_EP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	7	EP_end-preservation.frac_cells_expressing_all_core	GSE171539	0.001172	GSM5226814_counts_data_EP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	8	EP_end-preservation.axis_median_expressing	GSE171539	0.695780	GSM5226814_counts_data_EP.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	9	EP_end-preservation.n_cells	GSE171539	5119	GSM5226814_counts_data_EP.txt.gz	cell count from header	2026-11-30
+results/audit/audit_trail_scrna.tsv	10	PR_post-reperfusion.frac_cells_expressing_any_core	GSE171539	0.125671	GSM5226815_counts_data_PR.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	11	PR_post-reperfusion.frac_cells_expressing_all_core	GSE171539	0.000269	GSM5226815_counts_data_PR.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	12	PR_post-reperfusion.axis_median_expressing	GSE171539	0.894260	GSM5226815_counts_data_PR.txt.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	13	PR_post-reperfusion.n_cells	GSE171539	3723	GSM5226815_counts_data_PR.txt.gz	cell count from header	2026-11-30
+results/audit/audit_trail_scrna.tsv	14	all_cells_no_sample_label.frac_cells_expressing_any_core	GSE189539	0.173497	GSE189539_Filtered_gene_counts_matrix.csv.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	15	all_cells_no_sample_label.frac_cells_expressing_all_core	GSE189539	0.000979	GSE189539_Filtered_gene_counts_matrix.csv.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	16	all_cells_no_sample_label.axis_median_expressing	GSE189539	1.013196	GSE189539_Filtered_gene_counts_matrix.csv.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	17	GSE189539.n_cells	GSE189539	58243	GSE189539_Filtered_gene_counts_matrix.csv.gz	cell count from CSV header	2026-11-30
+results/audit/audit_trail_scrna.tsv	18	GSE189539.sample_labels_available	GSE189539	NO	GSE189539_Filtered_gene_counts_matrix.csv.gz	merged CSV has no sample-ownership column; pseudobulk impossible	2026-11-30
+results/audit/audit_trail_scrna.tsv	19	sham:GSM9429339_liver_SedSham_rep1.frac_cells_expressing_any_core	GSE315482	0.219988	GSM9429339_liver_SedSham_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	20	sham:GSM9429339_liver_SedSham_rep1.frac_cells_expressing_all_core	GSE315482	0.001801	GSM9429339_liver_SedSham_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	21	sham:GSM9429339_liver_SedSham_rep1.axis_median_expressing	GSE315482	0.909481	GSM9429339_liver_SedSham_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	22	GSM9429339_liver_SedSham_rep1.n_cells	GSE315482	3332	GSM9429339_liver_SedSham_rep1_feature_bc_matrix.tar.gz	10x matrix column count	2026-11-30
+results/audit/audit_trail_scrna.tsv	23	sham:GSM9429340_liver_SedSham_rep2.frac_cells_expressing_any_core	GSE315482	0.201428	GSM9429340_liver_SedSham_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	24	sham:GSM9429340_liver_SedSham_rep2.frac_cells_expressing_all_core	GSE315482	0.001736	GSM9429340_liver_SedSham_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	25	sham:GSM9429340_liver_SedSham_rep2.axis_median_expressing	GSE315482	1.165109	GSM9429340_liver_SedSham_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	26	GSM9429340_liver_SedSham_rep2.n_cells	GSE315482	5183	GSM9429340_liver_SedSham_rep2_feature_bc_matrix.tar.gz	10x matrix column count	2026-11-30
+results/audit/audit_trail_scrna.tsv	27	IR:GSM9429341_liver_SedIR_rep1.frac_cells_expressing_any_core	GSE315482	0.207698	GSM9429341_liver_SedIR_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	28	IR:GSM9429341_liver_SedIR_rep1.frac_cells_expressing_all_core	GSE315482	0.002931	GSM9429341_liver_SedIR_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	29	IR:GSM9429341_liver_SedIR_rep1.axis_median_expressing	GSE315482	0.897098	GSM9429341_liver_SedIR_rep1_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	30	GSM9429341_liver_SedIR_rep1.n_cells	GSE315482	5118	GSM9429341_liver_SedIR_rep1_feature_bc_matrix.tar.gz	10x matrix column count	2026-11-30
+results/audit/audit_trail_scrna.tsv	31	IR:GSM9429342_liver_SedIR_rep2.frac_cells_expressing_any_core	GSE315482	0.218723	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	32	IR:GSM9429342_liver_SedIR_rep2.frac_cells_expressing_all_core	GSE315482	0.003475	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	33	IR:GSM9429342_liver_SedIR_rep2.axis_median_expressing	GSE315482	0.764783	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	cell-level descriptive only	2026-11-30
+results/audit/audit_trail_scrna.tsv	34	GSM9429342_liver_SedIR_rep2.n_cells	GSE315482	4604	GSM9429342_liver_SedIR_rep2_feature_bc_matrix.tar.gz	10x matrix column count	2026-11-30
+results/audit/audit_trail_scrna.tsv	35	spatial.n_spots	GSE315482_spatial	1925	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	36	spatial.median_umi_per_spot	GSE315482_spatial	15329	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	37	spatial.frac_spots_any_core	GSE315482_spatial	0.8680519480519481	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	38	spatial.frac_spots_all_core	GSE315482_spatial	0.0722077922077922	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	39	spatial.frac_spots_KEAP1	GSE315482_spatial	0.5023376623376623	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	40	spatial.frac_spots_PGAM5	GSE315482_spatial	0.19324675324675325	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	41	spatial.frac_spots_AIFM1	GSE315482_spatial	0.6851948051948052	GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	42	spatial.n_spots	GSE315482_spatial	2844	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	43	spatial.median_umi_per_spot	GSE315482_spatial	10910	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	44	spatial.frac_spots_any_core	GSE315482_spatial	0.7478902953586498	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	45	spatial.frac_spots_all_core	GSE315482_spatial	0.03305203938115331	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	46	spatial.frac_spots_KEAP1	GSE315482_spatial	0.4166666666666667	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	47	spatial.frac_spots_PGAM5	GSE315482_spatial	0.12236286919831224	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	48	spatial.frac_spots_AIFM1	GSE315482_spatial	0.5450070323488045	GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	49	spatial.n_spots	GSE315482_spatial	3438	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	50	spatial.median_umi_per_spot	GSE315482_spatial	11737	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	51	spatial.frac_spots_any_core	GSE315482_spatial	0.6931355439208843	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	52	spatial.frac_spots_all_core	GSE315482_spatial	0.05090168702734148	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	53	spatial.frac_spots_KEAP1	GSE315482_spatial	0.41128563118091915	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	54	spatial.frac_spots_PGAM5	GSE315482_spatial	0.2239674229203025	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	55	spatial.frac_spots_AIFM1	GSE315482_spatial	0.38510762070971494	GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	56	spatial.n_spots	GSE315482_spatial	1474	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	57	spatial.median_umi_per_spot	GSE315482_spatial	14557	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	58	spatial.frac_spots_any_core	GSE315482_spatial	0.6743554952510177	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	59	spatial.frac_spots_all_core	GSE315482_spatial	0.042740841248303935	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	60	spatial.frac_spots_KEAP1	GSE315482_spatial	0.3575305291723202	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	61	spatial.frac_spots_PGAM5	GSE315482_spatial	0.19335142469470828	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_scrna.tsv	62	spatial.frac_spots_AIFM1	GSE315482_spatial	0.4206241519674355	GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5	10x filtered feature-barcode h5; spot-level detection	2026-11-30
+results/audit/audit_trail_study2.tsv	1	check	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_study2.tsv	2	z_Keap1.interaction	GSE279693	-1.052295	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	3	z_Pgam5.interaction	GSE279693	-0.467487	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	4	z_Aifm1.interaction	GSE279693	-0.632371	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	5	axis_score.interaction	GSE279693	-0.717384	GSE279693_TPM.annot.xlsx	2x2 exact permutation n=400; bootstrap 3000 seed=20261130	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	6	probe.KEAP1	GSE14951	202417_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	7	probe.PGAM5	GSE14951	1553837_at	GPL570.annot.gz	highest mean among 2 annotated probes	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	8	probe.AIFM1	GSE14951	205512_s_at	GPL570.annot.gz	highest mean among 1 annotated probes	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	9	z_KEAP1.rep_minus_base	GSE14951	0.654308	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:18 UTC
+results/audit/audit_trail_study2.tsv	10	z_PGAM5.rep_minus_base	GSE14951	-0.426122	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC
+results/audit/audit_trail_study2.tsv	11	z_AIFM1.rep_minus_base	GSE14951	-0.783875	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC
+results/audit/audit_trail_study2.tsv	12	axis_score.rep_minus_base	GSE14951	-0.185230	GSE14951_series_matrix.txt.gz	exact permutation n=3003; bootstrap 3000 seed=20261131	2026-12-06 01:38:19 UTC
+results/audit/audit_trail_study2_audit.tsv	1	check	observed	expected	status	detail
+results/audit/audit_trail_study2_audit.tsv	2	S2-0 prereg SHA256 unchanged	01a7deaf644f10678913d186f42e1f528894ce372f3b643096cd7837b5436d7d	listed	PASS	
+results/audit/audit_trail_study2_audit.tsv	3	S2-1 H1 axis interaction	-0.717384	-0.717384	PASS	
+results/audit/audit_trail_study2_audit.tsv	4	S2-2 H1 exact perm p	0.2150	0.2150	PASS	n=400
+results/audit/audit_trail_study2_audit.tsv	5	S2-3 H1 secondary effect columns	0.107138	0.107138	PASS	regression: columns must not reuse axis
+results/audit/audit_trail_study2_audit.tsv	6	S2-3b H1 metric-specific CIs	4	4	PASS	regression: bootstrap CI must not be shared across metrics
+results/audit/audit_trail_study2_audit.tsv	7	S2-3c H1 bootstrap/permutation conflict disclosed	present	present	PASS	n=3/组 percentile CI may exclude 0 while exact perm p>0.5
+results/audit/audit_trail_study2_audit.tsv	8	S2-4 H2 group sizes	5/10	5/10	PASS	
+results/audit/audit_trail_study2_audit.tsv	9	S2-5 H2 axis diff	-0.185230	-0.185230	PASS	
+results/audit/audit_trail_study2_audit.tsv	10	S2-6 H2 exact perm p	0.608059	0.608059	PASS	
+results/audit/audit_trail_study2_audit.tsv	11	S2-7 H2 n permutations	3003	3003	PASS	
+results/audit/audit_trail_study2_audit.tsv	12	S2-8 report H1 interaction	present	-0.717	PASS	
+results/audit/audit_trail_study2_audit.tsv	13	S2-9 report H2 diff	present	-0.185	PASS	
+results/audit/audit_trail_study2_audit.tsv	14	S2-10 verdicts honest	present	2x DIRECTION HINT ONLY	PASS	
+results/audit/audit_trail_study3.tsv	1	check	dataset	value	source_file	method	recorded_utc
+results/audit/audit_trail_study3.tsv	2	prereg_sha256	GSE302628	36fbfb12d3f10d26a59fe6d71b9c3d3305d3e0f594b6b3be2cd1d474b23240a9	prereg_study3.md	verified unchanged before execution	2026-12-06 01:38:21 UTC
+results/audit/audit_trail_study3.tsv	3	H3.z_Keap1.effect	GSE302628	0.257516	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261206	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	4	H3.z_Pgam5.effect	GSE302628	0.476947	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261207	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	5	H3.z_Aifm1.effect	GSE302628	-0.616811	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261208	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	6	H3.axis_score.effect	GSE302628	0.039218	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261209	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	7	H3b.z_Keap1.effect	GSE302628	-0.834078	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261206	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	8	H3b.z_Pgam5.effect	GSE302628	-0.117733	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261207	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	9	H3b.z_Aifm1.effect	GSE302628	-0.351116	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261208	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3.tsv	10	H3b.axis_score.effect	GSE302628	-0.434309	GSE302628_all.fpkm_anno.txt.gz	exact permutation n=924; bootstrap 3000 seed=20261209	2026-12-06 01:38:22 UTC
+results/audit/audit_trail_study3_audit.tsv	1	check	observed	expected	status	detail
+results/audit/audit_trail_study3_audit.tsv	2	S3-0 prereg SHA256 unchanged	36fbfb12d3f10d26a59fe6d71b9c3d3305d3e0f594b6b3be2cd1d474b23240a9	listed	PASS	
+results/audit/audit_trail_study3_audit.tsv	3	S3-1 gene symbol column parse	42	int>=38	PASS	
+results/audit/audit_trail_study3_audit.tsv	4	S3-2 H3 axis effect	0.039218	0.039218	PASS	recomputed via gene-symbol column
+results/audit/audit_trail_study3_audit.tsv	5	S3-3 H3 exact perm p	0.941558	0.941558	PASS	n=924
+results/audit/audit_trail_study3_audit.tsv	6	S3-4 H3b axis effect	-0.434309	-0.434309	PASS	
+results/audit/audit_trail_study3_audit.tsv	7	S3-5 H3b exact perm p	0.320346	0.320346	PASS	
+results/audit/audit_trail_study3_audit.tsv	8	S3-6 H3 z_Keap1 effect	0.257516	0.257516	PASS	
+results/audit/audit_trail_study3_audit.tsv	9	S3-6 H3 z_Pgam5 effect	0.476947	0.476947	PASS	
+results/audit/audit_trail_study3_audit.tsv	10	S3-6 H3 z_Aifm1 effect	-0.616811	-0.616811	PASS	
+results/audit/audit_trail_study3_audit.tsv	11	S3-7 H3 metric-specific CIs	4	4	PASS	
+results/audit/audit_trail_study3_audit.tsv	12	S3-7 H3b metric-specific CIs	4	4	PASS	
+results/audit/audit_trail_study3_audit.tsv	13	S3-8 report H3 effect present	present	0.039	PASS	
+results/audit/audit_trail_study3_audit.tsv	14	S3-9 honest verdicts	2	2	PASS	
+results/audit/audit_trail_study3_audit.tsv	15	S3-10 H3 opposite direction disclosed	present	present	PASS	IR-sham effect positive; direction_as_predicted=False for axis
+results/audit/independent_check.tsv	1	check	observed	expected	abs_diff	status
+results/audit/independent_check.tsv	2	sha256:oxeiptosis_axis_human.gmt	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	31a4c11f3a30c91b7aa8ebfd94b57e5229d599624d8e44a707376ddb3bacc41d	0	PASS
+results/audit/independent_check.tsv	3	sha256:oxeiptosis_axis_mouse.gmt	2220336b0d2814eb37f21eafbde50216e44840c773f8f940c2fb61458c4b2d4a	2220336b0d2814eb37f21eafbde50216e44840c773f8f940c2fb61458c4b2d4a	0	PASS
+results/audit/independent_check.tsv	4	train.axis_score.mean_post_minus_pre	-0.57115393	-0.57115393	2.220e-16	PASS
+results/audit/independent_check.tsv	5	train.axis_score.cohens_dz	-0.84307242	-0.84307242	1.110e-16	PASS
+results/audit/independent_check.tsv	6	train.axis_score.p_t_two_sided	0.00000437	0.00000437	1.779e-20	PASS
+results/audit/independent_check.tsv	7	train.axis_score.independent_bootstrap_ci_contains_reported_mean	(-0.777490, -0.378177)	(-0.779102, -0.366480)	n/a	PASS
+results/audit/independent_check.tsv	8	train.sample_level_axis_score_max_abs_gap	4.972e-07	< 1e-6	4.972e-07	PASS
+results/audit/independent_check.tsv	9	report_numbers_traceable_to_tsv	all present	all present	n/a	PASS
+results/audit/figures_tables_audit.tsv	1	item	source	status
+results/audit/figures_tables_audit.tsv	2	fig2_train	direction_consistency.tsv axis_score	PASS
+results/audit/figures_tables_audit.tsv	3	fig2_external	direction_consistency.tsv axis_score validation	PASS
+results/audit/figures_tables_audit.tsv	4	fig2_h1	gse279693_prereg_results.tsv axis_score	PASS
+results/audit/figures_tables_audit.tsv	5	fig2_h2	gse14951_prereg_results.tsv axis_score	PASS
+results/audit/figures_tables_audit.tsv	6	fig2_h3	gse302628_h3_results.tsv axis_score	PASS
+results/audit/figures_tables_audit.tsv	7	fig3_detection	scrna_axis_distribution.tsv	PASS
+results/audit/figures_tables_audit.tsv	8	fig3_spatial	scrna_spatial_detection.tsv	PASS
+results/audit/figures_tables_audit.tsv	9	fig2_gse228781	study4_paired_results.tsv GSE228781	PASS
+results/audit/figures_tables_audit.tsv	10	fig2_gse228782	study4_paired_results.tsv GSE228782	PASS
+results/audit/figures_tables_audit.tsv	11	table1_gse228781	table1_cohorts.tsv GSE228781	PASS
+results/audit/figures_tables_audit.tsv	12	table3_h4a	study4_paired_results.tsv bh_q	PASS
+results/audit/figures_tables_audit.tsv	13	fig4_sanity	study3_prereg_report.md	PASS
+results/audit/figures_tables_audit.tsv	14	fig4_proxy	gse302628_h3_results.tsv axis_score	PASS
+results/audit/figures_tables_audit.tsv	15	table1_cohorts	data_manifest.tsv + prereg_study3.md	PASS
+results/audit/figures_tables_audit.tsv	16	table2_direction	direction_consistency.tsv	PASS
+results/audit/figures_tables_audit.tsv	17	table3_prereg	study2/study3 prereg result tables	PASS
+results/audit/figures_tables_audit.tsv	18	table4_reporting	manuscript Discussion	PASS
+results/audit/manuscript_audit.tsv	1	item	expected	observed	status	source
+results/audit/manuscript_audit.tsv	2	abstract_words_le_300	<=300	300	PASS	https://journals.plos.org/plosone/s/submission-guidelines
+results/audit/manuscript_audit.tsv	3	filename_le_60_chars	<=60	51	PASS	user convention
+results/audit/manuscript_audit.tsv	4	no_graduate_title	none	[]	PASS	user convention
+results/audit/manuscript_audit.tsv	5	forbidden:oxeiptosis+nuclear translocation	none	[]	PASS	concept correction + user convention
+results/audit/manuscript_audit.tsv	6	forbidden:nuclear translocation+oxeiptosis	none	[]	PASS	concept correction + user convention
+results/audit/manuscript_audit.tsv	7	forbidden:unsourced PLOS novelty claim	none	[]	PASS	concept correction + user convention
+results/audit/manuscript_audit.tsv	8	forbidden:available on request	none	[]	PASS	concept correction + user convention
+results/audit/manuscript_audit.tsv	9	forbidden:overclaim wording	none	[]	PASS	concept correction + user convention
+results/audit/manuscript_audit.tsv	10	number:train_axis_mean	MS contains -0.571 AND source contains -0.571	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	11	number:train_axis_ci_low	MS contains -0.779 AND source contains -0.779	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	12	number:train_axis_ci_high	MS contains -0.366 AND source contains -0.366	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	13	number:val_axis_mean	MS contains -0.253 AND source contains -0.253	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	14	number:val_axis_ci_low	MS contains -0.514 AND source contains -0.514	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	15	number:val_axis_ci_high	MS contains 0.005 AND source contains 0.005	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	16	number:train_keap1	MS contains -1.080 AND source contains -1.080	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	17	number:val_keap1	MS contains -0.626 AND source contains -0.626	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	18	number:train_aifm1	MS contains -0.687 AND source contains -0.687	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	19	number:val_aifm1	MS contains -0.493 AND source contains -0.493	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	20	number:iri_between_diff	MS contains -0.094 AND source contains -0.094	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	21	number:iri_ci_low	MS contains -0.518 AND source contains -0.518	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	22	number:iri_ci_high	MS contains 0.312 AND source contains 0.312	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	23	number:iri_mc_se	MS contains 0.0033 AND source contains 0.0033	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	24	number:age_interaction	MS contains -1.128 AND source contains -1.128	MS=True SRC=True	PASS	results/age_timecourse_report.md
+results/audit/manuscript_audit.tsv	25	number:age_p	MS contains 0.310 AND source contains 0.310	MS=True SRC=True	PASS	results/age_timecourse_report.md
+results/audit/manuscript_audit.tsv	26	number:trend_rho	MS contains -0.626 AND source contains -0.626	MS=True SRC=True	PASS	results/age_timecourse_report.md
+results/audit/manuscript_audit.tsv	27	number:trend_q	MS contains 0.078 AND source contains 0.0784	MS=True SRC=True	PASS	results/age_timecourse_report.md
+results/audit/manuscript_audit.tsv	28	number:irf8_diff	MS contains 1.274 AND source contains 1.274	MS=True SRC=True	PASS	results/irf8_perturbation_report.md
+results/audit/manuscript_audit.tsv	29	number:h1_inter	MS contains -0.717 AND source contains -0.717	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	30	number:h1_ci_low	MS contains -1.565 AND source contains -1.565	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	31	number:h1_ci_high	MS contains 0.184 AND source contains 0.184	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	32	number:h1_p	MS contains 0.215 AND source contains 0.2150	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	33	number:h1_q	MS contains 0.715 AND source contains 0.7150	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	34	number:h2_diff	MS contains -0.185 AND source contains -0.185	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	35	number:h2_ci_low	MS contains -0.717 AND source contains -0.717	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	36	number:h2_ci_high	MS contains 0.386 AND source contains 0.386	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	37	number:h2_p	MS contains 0.608 AND source contains 0.6081	MS=True SRC=True	PASS	results/study2_prereg_report.md
+results/audit/manuscript_audit.tsv	38	number:h3_diff	MS contains 0.039 AND source contains 0.039	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	39	number:h3_ci_low	MS contains -0.861 AND source contains -0.861	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	40	number:h3_ci_high	MS contains 0.926 AND source contains 0.926	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	41	number:h3_p	MS contains 0.942 AND source contains 0.9416	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	42	number:h3b_diff	MS contains -0.434 AND source contains -0.434	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	43	number:h3b_ci_low	MS contains -1.205 AND source contains -1.205	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	44	number:h3b_ci_high	MS contains 0.304 AND source contains 0.304	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	45	number:h3b_p	MS contains 0.320 AND source contains 0.3203	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	46	number:sanity_s100a9	MS contains 3.462 AND source contains 3.462	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	47	number:sanity_s100a8	MS contains 3.057 AND source contains 3.057	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	48	number:sanity_cxcl2	MS contains 2.682 AND source contains 2.682	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	49	number:sanity_ccl2	MS contains 2.590 AND source contains 2.590	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	50	number:sanity_il1b	MS contains 1.903 AND source contains 1.903	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	51	fact:n_train_pairs	present in both	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	52	fact:n_val_pairs	present in both	MS=True SRC=True	PASS	results/axis_consistency_report.md
+results/audit/manuscript_audit.tsv	53	fact:n_iri_pos	present in both	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	54	fact:n_iri_neg	present in both	MS=True SRC=True	PASS	results/iri_severity_report.md
+results/audit/manuscript_audit.tsv	55	fact:scrna_co_detect	present in both	MS=True SRC=True	PASS	results/scrna_localization_report.md
+results/audit/manuscript_audit.tsv	56	fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_report.md
+results/audit/manuscript_audit.tsv	57	fact:spatial_co_detect	present in both	MS=True SRC=True	PASS	results/tables/scrna_spatial_detection.tsv
+results/audit/manuscript_audit.tsv	58	data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
+results/audit/manuscript_audit.tsv	59	repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
+results/audit/manuscript_audit.tsv	60	data_availability_tag	v0.5.0	present	PASS	central_config version
+results/audit/manuscript_audit.tsv	61	references_complete	12 entries, each year;volume(issue):pages	n=12 incomplete=[]	PASS	PLOS ONE Vancouver style
+results/audit/manuscript_audit.tsv	62	h3_ci_contains_primary_effect	CI low < primary effect < CI high	-0.861 < -0.571 < 0.926 -> True	PASS	results/tables/gse302628_h3_results.tsv
+results/audit/manuscript_audit.tsv	63	h3_caveat_stated	interval containment stated in manuscript	present	PASS	claim calibration (round 5)
+results/audit/manuscript_audit.tsv	64	composite_contribution	KEAP1 share ~0.63 stated as 63%	share=0.631; manuscript_pct=True	PASS	results/tables/direction_consistency.tsv
+results/audit/manuscript_audit.tsv	65	gse315482_accounting	10 GEO samples; 2 without deposited data	n_samples=10 n_without_data=2 soft_cross_check=True	PASS	data/manifest/gse315482_sample_accounting.tsv
+results/audit/manuscript_audit.tsv	66	spatial_artifact_backs_claim	4 sections, all-core range 3.3-7.2%	n=4 range=0.0331-0.0722	PASS	results/tables/scrna_spatial_detection.tsv
+results/audit/manuscript_audit.tsv	67	study4_GSE228781_mean_change	-0.594	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	68	study4_GSE228781_ci95_low	-1.753	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	69	study4_GSE228781_ci95_high	+0.178	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	70	study4_GSE228782_mean_change	+0.176	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	71	study4_GSE228782_ci95_low	-0.163	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	72	study4_GSE228782_ci95_high	+0.498	present	PASS	results/tables/study4_paired_results.tsv
+results/audit/manuscript_audit.tsv	73	study4_post_hoc_labelled	post hoc label in abstract, Table 1, Table 3	abstract=True	PASS	preregistration_study4.md
+results/audit/manuscript_audit.tsv	74	study4_accessions_listed	GSE228781 and GSE228782 in Data Availability	present	PASS	data availability
+results/audit/manuscript_audit.tsv	75	study4_patient_accounting	10 and 20 pairs; exclusions named	GSE228781=10,GSE228782=20	PASS	results/tables/study4_exclusions.tsv
+results/audit/manuscript_audit.tsv	76	study4_prereg_hash	recorded hash equals current file	fa64be76ac41 vs fa64be76ac41	PASS	results/audit/prereg_study4_freeze.json
+results/audit/manuscript_audit.tsv	77	bootstrap_stability_regenerable	primary column = config n=10000 and direction_consistency.tsv bounds	cells=10 ok=True	PASS	results/tables/bootstrap_stability.tsv
+results/audit/manuscript_audit.tsv	78	bootstrap_largest_change_stated	manuscript states largest change 0.024	present	PASS	results/tables/bootstrap_stability.tsv
+results/audit/manuscript_audit.tsv	79	reference_years_match_pubmed	12 refs match distributed PubMed verification	n=12 mismatches=[]	PASS	data/manifest/reference_verification.tsv
+results/audit/submission_assets_audit.tsv	1	item	expected	observed	status	source
+results/audit/submission_assets_audit.tsv	2	citation:Fig 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	3	citation:Table 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	4	caption:Fig 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	5	caption:Table 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	6	citation:Fig 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	7	citation:Table 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	8	caption:Fig 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	9	caption:Table 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	10	citation:Fig 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	11	citation:Table 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	12	caption:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	13	caption:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	14	citation:Fig 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	15	citation:Table 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	16	caption:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	17	caption:Table 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	18	asset:fig1_study_flow.png	>10 kB	317963	PASS	submission/figures/fig1_study_flow.png
+results/audit/submission_assets_audit.tsv	19	asset:fig2_forest.png	>10 kB	193865	PASS	submission/figures/fig2_forest.png
+results/audit/submission_assets_audit.tsv	20	asset:fig3_scrna_detection.png	>10 kB	365446	PASS	submission/figures/fig3_scrna_detection.png
+results/audit/submission_assets_audit.tsv	21	asset:fig4_model_control.png	>10 kB	134247	PASS	submission/figures/fig4_model_control.png
+results/audit/submission_assets_audit.tsv	22	asset:table1_cohorts.tsv	consistent columns	14 rows x 6 cols	PASS	submission/tables/table1_cohorts.tsv
+results/audit/submission_assets_audit.tsv	23	asset:table2_direction.tsv	consistent columns	6 rows x 12 cols	PASS	submission/tables/table2_direction.tsv
+results/audit/submission_assets_audit.tsv	24	asset:table3_preregistered.tsv	consistent columns	7 rows x 8 cols	PASS	submission/tables/table3_preregistered.tsv
+results/audit/submission_assets_audit.tsv	25	asset:table4_reporting.tsv	consistent columns	9 rows x 2 cols	PASS	submission/tables/table4_reporting.tsv
+results/audit/submission_assets_audit.tsv	26	table1:13_cohorts	13 (11 frozen + 2 post hoc subseries)	13	PASS	table1_cohorts.tsv
+results/audit/submission_assets_audit.tsv	27	table1:GSE302628	present	1	PASS	prereg_study3.md
+results/audit/submission_assets_audit.tsv	28	table3:H1_matches_source	effect and p match	est=True p=True	PASS	gse279693_prereg_results.tsv
+results/audit/submission_assets_audit.tsv	29	table3:H2_matches_source	effect and p match	est=True p=True	PASS	gse14951_prereg_results.tsv
+results/audit/submission_assets_audit.tsv	30	table3:H3_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3_results.tsv
+results/audit/submission_assets_audit.tsv	31	table3:H3b_matches_source	effect and p match	est=True p=True	PASS	gse302628_h3b_results.tsv
+results/audit/submission_assets_audit.tsv	32	table3:H4a_matches_source	effect and p match	est=True p=True	PASS	study4_paired_results.tsv
+results/audit/submission_assets_audit.tsv	33	table3:H4b_matches_source	effect and p match	est=True p=True	PASS	study4_paired_results.tsv
+results/audit/submission_assets_audit.tsv	34	table4:eight_recommendations	8	8	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/submission_assets_audit.tsv	35	docx:present	>20 kB	55467	PASS	scripts/21_build_docx.py
+results/audit/submission_assets_audit.tsv	36	docx:line_numbers	w:lnNumType present	present	PASS	scripts/19_add_line_numbers.py
+results/audit/submission_assets_audit.tsv	37	docx:tables	4	4	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+results/audit/prereg_study4_freeze.json	1	{
+results/audit/prereg_study4_freeze.json	2	  "prereg_sha256": "fa64be76ac41c29132728affd820d2daebf8a457a253cbd0bad0ae7071087138"
+results/audit/prereg_study4_freeze.json	3	}
+results/audit/study4_audit.json	1	{
+results/audit/study4_audit.json	2	  "n_pass": 3,
+results/audit/study4_audit.json	3	  "n_fail": 0,
+results/audit/study4_audit.json	4	  "checks": [
+results/audit/study4_audit.json	5	    {
+results/audit/study4_audit.json	6	      "check": "probe_list_has_each_gene",
+results/audit/study4_audit.json	7	      "expected": "3 genes present",
+results/audit/study4_audit.json	8	      "observed": "KEAP1=1,PGAM5=4,AIFM1=1",
+results/audit/study4_audit.json	9	      "status": "PASS",
+results/audit/study4_audit.json	10	      "source": "data/manifest/gpl13667_core_probes.tsv"
+results/audit/study4_audit.json	11	    },
+results/audit/study4_audit.json	12	    {
+results/audit/study4_audit.json	13	      "check": "study4_two_subseries",
+results/audit/study4_audit.json	14	      "expected": "2",
+results/audit/study4_audit.json	15	      "observed": "2",
+results/audit/study4_audit.json	16	      "status": "PASS",
+results/audit/study4_audit.json	17	      "source": "results/tables/study4_paired_results.tsv"
+results/audit/study4_audit.json	18	    },
+results/audit/study4_audit.json	19	    {
+results/audit/study4_audit.json	20	      "check": "study4_patient_accounting",
+results/audit/study4_audit.json	21	      "expected": "listed = analysed + excluded, every exclusion named",
+results/audit/study4_audit.json	22	      "observed": "GSE228781: 11=10+1;GSE228782: 21=20+1",
+results/audit/study4_audit.json	23	      "status": "PASS",
+results/audit/study4_audit.json	24	      "source": "results/tables/study4_exclusions.tsv"
+results/audit/study4_audit.json	25	    }
+results/audit/study4_audit.json	26	  ],
+results/audit/study4_audit.json	27	  "results": [
+results/audit/study4_audit.json	28	    {
+results/audit/study4_audit.json	29	      "subseries": "GSE228781",
+results/audit/study4_audit.json	30	      "n_patients": 10,
+results/audit/study4_audit.json	31	      "n_sign_patterns": 1024,
+results/audit/study4_audit.json	32	      "mean_change": -0.594095,
+results/audit/study4_audit.json	33	      "ci95_low": -1.752846,
+results/audit/study4_audit.json	34	      "ci95_high": 0.177567,
+results/audit/study4_audit.json	35	      "cohens_dz": -0.3446,
+results/audit/study4_audit.json	36	      "p_exact_signflip": 0.34765625,
+results/audit/study4_audit.json	37	      "p_wilcoxon": 0.4921875,
+results/audit/study4_audit.json	38	      "direction": "down",
+results/audit/study4_audit.json	39	      "ci_excludes_zero": false,
+results/audit/study4_audit.json	40	      "supported": false,
+results/audit/study4_audit.json	41	      "bh_q": 0.34765625
+results/audit/study4_audit.json	42	    },
+results/audit/study4_audit.json	43	    {
+results/audit/study4_audit.json	44	      "subseries": "GSE228782",
+results/audit/study4_audit.json	45	      "n_patients": 20,
+results/audit/study4_audit.json	46	      "n_sign_patterns": 1048576,
+results/audit/study4_audit.json	47	      "mean_change": 0.175643,
+results/audit/study4_audit.json	48	      "ci95_low": -0.163368,
+results/audit/study4_audit.json	49	      "ci95_high": 0.498029,
+results/audit/study4_audit.json	50	      "cohens_dz": 0.2254,
+results/audit/study4_audit.json	51	      "p_exact_signflip": 0.3208046,
+results/audit/study4_audit.json	52	      "p_wilcoxon": 0.2942524,
+results/audit/study4_audit.json	53	      "direction": "up",
+results/audit/study4_audit.json	54	      "ci_excludes_zero": false,
+results/audit/study4_audit.json	55	      "supported": false,
+results/audit/study4_audit.json	56	      "bh_q": 0.34765625
+results/audit/study4_audit.json	57	    }
+results/audit/study4_audit.json	58	  ]
+results/audit/study4_audit.json	59	}
+results/tables/scrna_spatial_detection.tsv	1	dataset	group	sample	n_spots	median_umi_per_spot	frac_spots_any_core	frac_spots_all_core	frac_spots_KEAP1	frac_spots_PGAM5	frac_spots_AIFM1	source_file
+results/tables/scrna_spatial_detection.tsv	2	GSE315482_spatial	sham	GSM9429345	1925	15329	0.8680519480519481	0.0722077922077922	0.5023376623376623	0.19324675324675325	0.6851948051948052	data/raw/gse315482_spatial/GSM9429345_Spatial_liver_SedSham_rep1_filtered_feature_bc_matrix.h5
+results/tables/scrna_spatial_detection.tsv	3	GSE315482_spatial	sham	GSM9429346	2844	10910	0.7478902953586498	0.03305203938115331	0.4166666666666667	0.12236286919831224	0.5450070323488045	data/raw/gse315482_spatial/GSM9429346_Spatial_liver_SedSham_rep2_filtered_feature_bc_matrix.h5
+results/tables/scrna_spatial_detection.tsv	4	GSE315482_spatial	IR	GSM9429347	3438	11737	0.6931355439208843	0.05090168702734148	0.41128563118091915	0.2239674229203025	0.38510762070971494	data/raw/gse315482_spatial/GSM9429347_Spatial_liver_SedIR_rep1_filtered_feature_bc_matrix.h5
+results/tables/scrna_spatial_detection.tsv	5	GSE315482_spatial	IR	GSM9429348	1474	14557	0.6743554952510177	0.042740841248303935	0.3575305291723202	0.19335142469470828	0.4206241519674355	data/raw/gse315482_spatial/GSM9429348_Spatial_liver_SedIR_rep2_filtered_feature_bc_matrix.h5

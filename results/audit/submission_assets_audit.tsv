@@ -35,3 +35,6 @@ table4:eight_recommendations	8	8	PASS	oxeiptosis-proxy-reproducibility_submissio
 docx:present	>20 kB	55467	PASS	scripts/21_build_docx.py
 docx:line_numbers	w:lnNumType present	present	PASS	scripts/19_add_line_numbers.py
 docx:tables	4	4	PASS	oxeiptosis-proxy-reproducibility_submission_v0.5.md
+si:eight_files_present	8 + manifest	present	PASS	scripts/23_build_supporting_information.py
+si:manifest_checksums	8/8 size+sha256 match	8 files	PASS	submission/supporting_information/UPLOAD_MANIFEST.tsv
+si:script_zip_members	04_axis_score.py + config + genesets	32 members	PASS	scripts/23_build_supporting_information.py

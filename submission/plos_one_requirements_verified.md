@@ -40,10 +40,13 @@
 | 数据可用性 | 支持结论的数据与元数据须存入公共仓库；须给 DOI 或 accession number；至少 CC BY | 同上 |
 | 伦理 | 本研究仅用公共 GEO 数据，无人类受试者、无动物实验；须在 Methods 明确说明 | https://journals.plos.org/plosone/s/criteria-for-publication |
 
-## 4. 投稿入口（已实测）
+## 4. 投稿入口（2026-12-06 三重实测）
 
-- 直达 `https://www.editorialmanager.com/pone/default.aspx` → 页面显示刊名 **PLOS One**（登录页自述刊名确认）。
-- 提交前仍应从期刊主页 "Submit your manuscript" 再点一次，交叉确认入口未迁移。
+- **投稿系统 URL**：`https://www.editorialmanager.com/pone/default.aspx`（期刊系统 ID `pone`）。
+- 证据 1（期刊官网直接给出）：`https://journals.plos.org/plosone/s/journal-information` 的 "Ready to Submit?" 段落直接列出 "Submission System" 链接，href 即上述 URL。
+- 证据 2（官网按钮跟随重定向）：Submission Guidelines 页 "submit your research here" 按钮经 HubSpot 跳转后，最终 URL 为 `https://www.editorialmanager.com/pone/default.aspx?hsCtaAttrib=229456847289`，HTTP 200。
+- 证据 3（登录页自述）：直达该 URL 返回 HTTP 200，页面含 `<div id="journalName" class="gray-text">PLOS One`，确认目标刊名；`<title>` 为 Editorial Manager®。
+- 提交当天仍从期刊主页 "Submit your manuscript" 再点一次，交叉确认入口未迁移。
 
 ## 5. 期刊指标（联网核实，注明来源年份）
 

@@ -20,7 +20,7 @@ The results do not support the proxy as an indicator of oxeiptosis activity. The
 
 This is not a claim that oxeiptosis is absent from hepatic ischemia–reperfusion injury. Protein-level studies are required to address that biological question. Nor is the manuscript a commentary or opinion piece: it is an empirical, preregistered, multi-cohort evaluation with a complete reproducible artifact trail.
 
-All source data are public in NCBI GEO. Derivative tables, frozen gene sets with SHA256 checksums, preregistration documents, analysis scripts and audit trails are available at https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility (release tag v0.5.0; MANIFEST.tsv records file-level SHA256 checksums, verified from a clean clone). No new patient samples or animal experiments were generated; the study used only de-identified public data and therefore did not require ethical approval. The author declares no competing interests and received no specific funding.
+All source data are public in NCBI GEO. Derivative tables, frozen gene sets with SHA256 checksums, preregistration documents, analysis scripts and audit trails are available at https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility (release tag v0.5.1; MANIFEST.tsv records file-level SHA256 checksums, verified from a clean clone). No new patient samples or animal experiments were generated; the study used only de-identified public data and therefore did not require ethical approval. The author declares no competing interests and received no specific funding.
 
 I confirm that the manuscript is original, is not under consideration elsewhere, and that all authors have approved the final version.
 

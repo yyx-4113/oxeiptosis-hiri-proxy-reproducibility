@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import zipfile
 from pathlib import Path
 
@@ -98,6 +99,41 @@ def main() -> None:
             "w:lnNumType" in doc_xml, "scripts/19_add_line_numbers.py")
         n_tbl = doc_xml.count("<w:tbl>")
         rec("docx:tables", "4", str(n_tbl), n_tbl == 4, str(MS.name))
+
+    # Supporting Information upload package: all eight files named in the
+    # manuscript must exist and match the derived upload manifest byte-for-byte.
+    sidir = ROOT / "submission" / "supporting_information"
+    manifest_path = sidir / "UPLOAD_MANIFEST.tsv"
+    si_present = manifest_path.exists() and all(
+        (sidir / name).is_file() for name in (
+            "S1_Table_audit_trails.tsv", "S2_Table_probe_selection.tsv",
+            "S3_Table_scrna_marker_correlations.tsv", "S4_Table_bootstrap_precision.tsv",
+            "S5_Table_study4.tsv", "S1_File_preregistration_and_decisions.md",
+            "S2_File_analysis_scripts.zip", "S3_File_human_participants_checklist.md"))
+    rec("si:eight_files_present", "8 + manifest", "present" if si_present else "absent",
+        si_present, "scripts/23_build_supporting_information.py")
+    if manifest_path.exists():
+        with manifest_path.open(encoding="utf-8", newline="") as fh:
+            si_rows = list(csv.DictReader(fh, delimiter="\t"))
+        si_ok = len(si_rows) == 8
+        for row in si_rows:
+            p = sidir / row["filename"]
+            if not p.is_file():
+                si_ok = False
+                continue
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            si_ok &= (p.stat().st_size == int(row["bytes"]) and digest == row["sha256"])
+        rec("si:manifest_checksums", "8/8 size+sha256 match",
+            f"{sum(1 for r in si_rows if (sidir / r['filename']).is_file())} files",
+            si_ok, "submission/supporting_information/UPLOAD_MANIFEST.tsv")
+    zpath = sidir / "S2_File_analysis_scripts.zip"
+    if zpath.exists():
+        with zipfile.ZipFile(zpath) as zf:
+            names = set(zf.namelist())
+        zip_ok = {"scripts/04_axis_score.py", "config/central_config.json",
+                  "genesets/SHA256SUMS"}.issubset(names)
+        rec("si:script_zip_members", "04_axis_score.py + config + genesets",
+            f"{len(names)} members", zip_ok, "scripts/23_build_supporting_information.py")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as fh:

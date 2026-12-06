@@ -40,8 +40,9 @@
 - [x] **tag v0.3.0（第 5 轮编辑审核后）**：新增空间 spot 层面分析表、bootstrap 稳健性表、DOCX 可重建脚本（21）、参考文献完整性门禁。
 - [x] **tag v0.4.0（第 6 轮：精度与样本量追问后）**：bootstrap **10,000 次升为主分析**（点估计不变，无区间跨零关系改变）；纳入 GSE228783 SuperSeries 的两个配对人体队列（GSE228781 69 样本/11 例、GSE228782 83 样本/21 例，共 152 样本）作为 **post hoc 扩展**，分析计划先哈希后跑；稿件升 v0.4，Data Availability/cover letter/本清单统一指向 v0.4.0。
 - [x] **tag v0.5.0（第 7 轮编辑审核后）**：S4 bootstrap precision 表改为脚本可重跑（历史 1,000 次 vs 主分析 10,000 次，列名与配置对齐）；参考文献 [3] 年份更正为 2025 并分发 PubMed 核验表；清理 Study 4 脚本死代码；摘要/结果措辞校准。稿件、cover letter、本清单统一指向 v0.5.0
+- [x] **tag v0.5.1（投稿包准备）**：新增 `scripts/23_build_supporting_information.py`，从冻结产物生成 8 个可单独上传的 Supporting Information 文件（S1–S5 Table、S1–S3 File）及 `UPLOAD_MANIFEST.tsv`；稿件/cover letter 的数据可用性标签改为 v0.5.1
 - [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
-- [ ] **提交当天：再次确认 v0.5.0 远端可访问、MANIFEST 在干净 clone 中全部 PASS（第 7 轮验证结果见 `peer_review_round7.md`）**
+- [ ] **提交当天：再次确认 v0.5.1 远端可访问、MANIFEST 在干净 clone 中全部 PASS（第 7 轮验证结果见 `peer_review_round7.md`）**
 
 ## 5. Cover letter 与投稿系统填报
 
@@ -51,7 +52,7 @@
 - [ ] 文章类型选 **Research Article**
 - [ ] 系统课题分类建议：Bioinformatics and computational biology / Computational biology
 - [ ] 关键词建议：oxeiptosis; hepatic ischemia-reperfusion injury; transcriptional proxy; reproducibility; permutation test
-- [ ] 数据可用性栏填写仓库 URL + tag v0.5.0
+- [ ] 数据可用性栏填写仓库 URL + tag v0.5.1
 - [ ] 伦理栏填 "Not applicable; publicly available de-identified GEO data only"
 - [ ] 利益冲突：无；基金：无具体资助
 - [ ] Build PDF for Approval → 逐页核对行号、页码、图表顺序 → Approve
@@ -62,7 +63,23 @@
 - 同页列出 "All other articles $2,477"；PLOS ONE 具体 2,477 金额另经 journalfees.com 交叉核验（checked 2026-10-21）与 pubrica（read 2026-10-08）确认
 - 官网当前页抓取丢失期刊名列，故不宣称已从本次抓取直接读到 "PLOS ONE — $2,477"；按既有三源交叉值 US$2,477 预算，提交当天在官网表格中人工确认
 - Research4Life Group A 且无外部经费免费；Group B 其他期刊 $940；个案 PFA 须投稿时申请
-- 投稿入口：`https://www.editorialmanager.com/pone/default.aspx`（2026-12-06 实测登录页显示 PLOS One）；提交当天从期刊主页 "Submit your manuscript" 再交叉确认入口未迁移
+- **投稿入口：https://www.editorialmanager.com/pone/default.aspx**（期刊系统 ID `pone`）。2026-12-06 三重实测：①期刊信息页 "Ready to Submit?" 直接列出 "Submission System" 链接即该 URL；②期刊页 "submit your research here" 按钮重定向至该 URL（带 `hsCtaAttrib` 跟踪参数）；③直达该 URL 返回 HTTP 200，登录页 `<div id="journalName">PLOS One`。提交当天仍从期刊主页再点一次按钮交叉确认入口未迁移
+
+## 6a. Supporting Information 上传顺序（文件已生成，见 `submission/supporting_information/`）
+
+| 顺序 | 文件 | 系统标签 | 说明 |
+|---|---|---|---|
+| 1 | `S1_Table_audit_trails.tsv` | S1 Table | 全部审计轨迹 + spot 层面空间检出 |
+| 2 | `S2_Table_probe_selection.tsv` | S2 Table | GPL570 / GPL5759 探针选择 |
+| 3 | `S3_Table_scrna_marker_correlations.tsv` | S3 Table | 单细胞 marker 相关全表 |
+| 4 | `S4_Table_bootstrap_precision.tsv` | S4 Table | 1,000 次历史 vs 10,000 次主分析区间 |
+| 5 | `S5_Table_study4.tsv` | S5 Table | Study 4 探针/排除/配对/逐基因/CRC 敏感 |
+| 6 | `S1_File_preregistration_and_decisions.md` | S1 File | 预注册与决策文档 + SHA256 |
+| 7 | `S2_File_analysis_scripts.zip` | S2 File | 脚本、配置、基因集出处 |
+| 8 | `S3_File_human_participants_checklist.md` | S3 File | Human Participants Checklist |
+
+- [x] 8 个文件由 `scripts/23_build_supporting_information.py` 从冻结产物生成，脚本可重跑且 S2 File zip 字节一致；逐文件 SHA256 见 `submission/supporting_information/UPLOAD_MANIFEST.tsv`
+- [ ] 上传时在系统中逐项填写上表标签与说明；稿件 Supporting Information 段落已列出同样 8 项
 
 ## 7. 不可跨越的边界
 

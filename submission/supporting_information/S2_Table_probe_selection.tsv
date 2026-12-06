@@ -1,0 +1,10 @@
+platform	cohort	gene	selected_probe	selection_rule	evidence_source	audit_timestamp
+GPL570	GSE12720	AIFM1	205512_s_at	highest mean log2 expression across all 63 samples	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	2026-12-06 01:35:21 UTC
+GPL570	GSE12720	KEAP1	202417_at	highest mean log2 expression across all 63 samples	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	2026-12-06 01:35:21 UTC
+GPL570	GSE12720	PGAM5	1555943_at	highest mean log2 expression across all 63 samples	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	2026-12-06 01:35:21 UTC
+GPL5759	GSE10652	Aifm1	NM_012019_at	highest mean signal among annotated probes	GPL5759+GSE10652	2026-12-06 01:38:05 UTC
+GPL5759	GSE10652	Keap1	NM_016679_at	highest mean signal among annotated probes	GPL5759+GSE10652	2026-12-06 01:38:05 UTC
+GPL5759	GSE10652	Pgam5	NM_028273_at	highest mean signal among annotated probes	GPL5759+GSE10652	2026-12-06 01:38:05 UTC
+GPL5759	GSE10654	Aifm1	NM_012019_at	highest mean signal among annotated probes	GPL5759+GSE10654	2026-12-06 01:38:04 UTC
+GPL5759	GSE10654	Keap1	NM_016679_at	highest mean signal among annotated probes	GPL5759+GSE10654	2026-12-06 01:38:04 UTC
+GPL5759	GSE10654	Pgam5	NM_028273_at	highest mean signal among annotated probes	GPL5759+GSE10654	2026-12-06 01:38:04 UTC
