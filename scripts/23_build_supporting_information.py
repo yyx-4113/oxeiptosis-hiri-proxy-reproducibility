@@ -49,8 +49,26 @@ PREREG_FILES = (
 )
 
 
+TEXT_SUFFIXES = {".py", ".md", ".tsv", ".json", ".gmt", ".cff", ".yml", ".yaml", ".txt"}
+TEXT_NAMES = {"LICENSE", ".gitattributes", ".gitignore", "SHA256SUMS"}
+
+
+def normal_bytes(path: Path) -> bytes:
+    """Return distributed bytes LF-normalised exactly as the repro repo does.
+
+    The public repository normalises text to LF before hashing; the working
+    project tree uses CRLF on Windows. Without this step, S1 File checksums and
+    S2 File zip members would differ between the two trees and the uploaded
+    package would not be byte-reproducible from a clean clone.
+    """
+    raw = path.read_bytes()
+    if path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES:
+        return raw.replace(b"\r\n", b"\n")
+    return raw
+
+
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(normal_bytes(path)).hexdigest()
 
 
 def write_tsv(path: Path, header: list[str], rows: list[list[object]]) -> None:
@@ -60,7 +78,7 @@ def write_tsv(path: Path, header: list[str], rows: list[list[object]]) -> None:
 
 
 def copy_bytes(src: Path, dst: Path) -> None:
-    dst.write_bytes(src.read_bytes())
+    dst.write_bytes(normal_bytes(src))
 
 
 def build_s1_table() -> None:
@@ -132,10 +150,10 @@ def build_s1_file() -> None:
     for name in PREREG_FILES:
         src = ROOT / "preregistration" / name
         parts += [f"## {name} (SHA256: {sha256(src)})", "",
-                  "```text", src.read_text(encoding="utf-8").rstrip(), "```", ""]
+                  "```text", normal_bytes(src).decode("utf-8").rstrip(), "```", ""]
     freeze = ROOT / "results" / "audit" / "prereg_study4_freeze.json"
     parts += [f"## results/audit/prereg_study4_freeze.json (SHA256: {sha256(freeze)})",
-              "", "```json", freeze.read_text(encoding="utf-8").rstrip(), "```", ""]
+              "", "```json", normal_bytes(freeze).decode("utf-8").rstrip(), "```", ""]
     (OUT / "S1_File_preregistration_and_decisions.md").write_text(
         "\n".join(parts) + "\n", encoding="utf-8", newline="\n")
 
@@ -159,7 +177,7 @@ def build_s2_file() -> None:
                                    date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            zf.writestr(info, p.read_bytes())
+            zf.writestr(info, normal_bytes(p))
 
 
 def main() -> None:

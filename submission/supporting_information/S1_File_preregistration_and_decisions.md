@@ -338,7 +338,7 @@ A null or opposite-direction result in both subseries. A null in one subseries a
 decrease in the other is ambiguous and will be reported as such without adjudication.
 ```
 
-## results/audit/prereg_study4_freeze.json (SHA256: 191a74273b841ab28b160b07b475ec731b4d6e322d03b6b5360d5d30e2706879)
+## results/audit/prereg_study4_freeze.json (SHA256: e0b61108a3fc594219b1feb63220a2e2d732ac442d026723f8c8cb536aed80b6)
 
 ```json
 {
