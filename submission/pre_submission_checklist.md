@@ -1,0 +1,68 @@
+# 投稿前逐项核对清单（PLOS ONE Research Article）
+
+核对日期：2026-12-06。今天是准备日；**真正提交当天必须重新核对 APC 与投稿入口**（费率按 submission date 计价）。
+
+## 1. 稿件本体
+
+- [x] 稿件 md：`oxeiptosis-proxy-reproducibility_submission_v0.1.md`（文件名 51 字符，≤60）
+- [x] 稿件 DOCX：`submission/oxeiptosis-proxy-reproducibility_submission_v0.1.docx`
+- [x] 摘要 274 词（≤300），摘要内无引文
+- [x] 正文 Fig 1–4 / Table 1–4 已按首次引用升序出现；图注与表格在正文内
+- [x] Vancouver 引用 12 条，编号双向一致 12/12
+- [x] 作者无 MD/PhD/MS 头衔；单位全称正确
+- [x] Data Availability 为实名仓库 URL + tag，无 "available on request"
+- [x] 数字审计 `15_manuscript_audit.py` 58/58 PASS
+- [x] 图表审计 `18_submission_assets_audit.py` 31/31 PASS
+
+### 提交前必须人工完成的一项
+
+- [ ] **连续行号**：当前 DOCX 已有双倍行距、单栏、页码、标题层级与表格，但本地工具链不提供"连续行号"写入接口。请在 Word/WPS 打开 DOCX → 布局 → 行号 → 连续（Layout → Line Numbers → Continuous）→ 保存。PLOS ONE 投稿指南原文要求 "Include page numbers and line numbers in the manuscript file. Use continuous line numbers (do not restart the numbering on each page)."（2026-12-06 核实）
+
+## 2. 图与表上传方式
+
+- [x] 图文件为单独 PNG（300 dpi）：`submission/figures/fig1_study_flow.png` 至 `fig4_model_control.png`
+- [ ] 上传时按首次出现顺序命名/标记为 Fig 1–4；图注保留在正文，不放入图片文件
+- [x] Table 1–4 已嵌入正文，不单独上传
+- [x] 补充材料清单 5 项已列于稿件 Supporting Information
+
+## 3. 数据安全与伦理
+
+- [x] 仅用公共 GEO 数据，无人类受试者、无动物实验；Methods 已明确
+- [x] 预注册冻结文件与 SHA256 已入仓库
+- [x] 湿实验最小验证方案已写为 `submission/wet_lab_minimal_validation_protocol.md`；本次投稿不包含湿实验结果，不需要伦理批件
+
+## 4. 仓库与版本
+
+- [x] 仓库：`https://github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility`（public）
+- [x] tag v0.1.0：分析产物；v0.1.1：加入 Fig 1–4、Table 1–4；v0.1.2：统一稿件 Data Availability 的版本引用
+- [x] MANIFEST 105 文件，v0.1.2 本地 105/105 PASS
+- [x] CITATION.cff / MIT LICENSE / README / GITHUB_DEPOSIT_SOP.md / author_verification_statement.md / release.yml 齐全
+- [ ] 提交当天：再次确认 v0.1.2 远端可访问、MANIFEST 可下载
+
+## 5. Cover letter 与投稿系统填报
+
+- [x] `project/submission/cover_letter.md` 已起草
+- [x] Cover letter 不写"novelty"主张、不写减免费用请求（PLOS ONE 指南明确要求在系统中另行填写费用援助）
+- [ ] 复制 cover letter 到 Editorial Manager 文本框；核对姓名/邮箱/ORCID
+- [ ] 文章类型选 **Research Article**
+- [ ] 系统课题分类建议：Bioinformatics and computational biology / Computational biology
+- [ ] 关键词建议：oxeiptosis; hepatic ischemia-reperfusion injury; transcriptional proxy; reproducibility; permutation test
+- [ ] 数据可用性栏填写仓库 URL + tag v0.1.3
+- [ ] 伦理栏填 "Not applicable; publicly available de-identified GEO data only"
+- [ ] 利益冲突：无；基金：无具体资助
+- [ ] Build PDF for Approval → 逐页核对行号、页码、图表顺序 → Approve
+
+## 6. APC 与入口（2026-12-06 核实；提交当天复核）
+
+- 官网：`https://plos.org/fees` 写 "Fees are subject to change and charged at the applicable rates effective on your submission date."
+- 同页列出 "All other articles $2,477"；PLOS ONE 具体 2,477 金额另经 journalfees.com 交叉核验（checked 2026-10-21）与 pubrica（read 2026-10-08）确认
+- 官网当前页抓取丢失期刊名列，故不宣称已从本次抓取直接读到 "PLOS ONE — $2,477"；按既有三源交叉值 US$2,477 预算，提交当天在官网表格中人工确认
+- Research4Life Group A 且无外部经费免费；Group B 其他期刊 $940；个案 PFA 须投稿时申请
+- 投稿入口：`https://www.editorialmanager.com/pone/default.aspx`（2026-12-06 实测登录页显示 PLOS One）；提交当天从期刊主页 "Submit your manuscript" 再交叉确认入口未迁移
+
+## 7. 不可跨越的边界
+
+- 不把本稿描述为 commentary / opinion / perspective
+- 不写 "oxeiptosis activation"；统一写 "transcriptional proxy of the oxeiptosis axis"
+- 不写 "proved / confirmed that oxeiptosis"；阴性写 "did not detect / not supported"
+- 不在 cover letter 或稿件中声称 novelty 是录用依据
