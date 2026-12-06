@@ -53,9 +53,12 @@ python scripts/18_submission_assets_audit.py
 python scripts/verify_manifest.py
 ```
 
-`15_manuscript_audit.py` expects the manuscript one directory above the
-analysis root in the original project workspace; in this repository the
-manuscript is placed under `manuscript/` for reading only.
+`15_manuscript_audit.py` and `18_submission_assets_audit.py` resolve the
+manuscript from `manuscript/` inside this repository when the original
+project-level copy is absent, so the audit commands above run in a clean clone.
+Stages 01/03 query MyGene and GEO over the network and overwrite frozen mapping
+outputs; if you only want to verify the deposited artifacts, run
+`python scripts/verify_manifest.py` (no network) instead of re-running stages.
 
 ## Software
 

@@ -1,17 +1,17 @@
 item	expected	observed	status	source
 citation:Fig 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
-citation:Table 1	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 1	>=1	3	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Fig 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Table 1	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 citation:Fig 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 citation:Table 2	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Fig 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Table 2	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
-citation:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
-citation:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Fig 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Table 3	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Fig 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Table 3	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
-citation:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
+citation:Fig 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 citation:Table 4	>=1	2	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Fig 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md
 caption:Table 4	>=1	1	PASS	oxeiptosis-proxy-reproducibility_submission_v0.1.md

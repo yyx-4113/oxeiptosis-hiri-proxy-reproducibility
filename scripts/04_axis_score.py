@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import json
 import re
 import sys
@@ -57,7 +58,12 @@ def zscore(values: np.ndarray) -> np.ndarray:
 
 
 def paired_stats(diff: np.ndarray, label: str, dataset: str, source: str) -> dict:
-    rng = np.random.default_rng(SEED)
+    # Derive a distinct deterministic seed per (metric, dataset) so that each
+    # bootstrap stream is independent (review round 1, item A6). The derivation
+    # is stable across runs and platforms.
+    key = f"{SEED}|{dataset}|{label}".encode("utf-8")
+    metric_seed = int.from_bytes(hashlib.sha256(key).digest()[:8], "big")
+    rng = np.random.default_rng(metric_seed)
     n = len(diff)
     boot_means = np.array([diff[rng.integers(0, n, n)].mean() for _ in range(BOOT_N)])
     ci = np.percentile(boot_means, [2.5, 97.5])

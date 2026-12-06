@@ -33,9 +33,12 @@ COPY_FILES = [
     "preregistration/clarification_zscore.md",
     "preregistration/prereg_study3.md",
     "preregistration/SHA256SUMS_STUDY3",
+    "preregistration/decision_bootstrap_vs_permutation.md",
     "submission/plos_one_requirements_verified.md",
     "submission/manuscript_outline.md",
     "submission/figures_tables_for_manuscript.md",
+    "submission/human_participants_checklist.md",
+    "submission/peer_review_round1.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
@@ -106,9 +109,12 @@ python scripts/18_submission_assets_audit.py
 python scripts/verify_manifest.py
 ```
 
-`15_manuscript_audit.py` expects the manuscript one directory above the
-analysis root in the original project workspace; in this repository the
-manuscript is placed under `manuscript/` for reading only.
+`15_manuscript_audit.py` and `18_submission_assets_audit.py` resolve the
+manuscript from `manuscript/` inside this repository when the original
+project-level copy is absent, so the audit commands above run in a clean clone.
+Stages 01/03 query MyGene and GEO over the network and overwrite frozen mapping
+outputs; if you only want to verify the deposited artifacts, run
+`python scripts/verify_manifest.py` (no network) instead of re-running stages.
 
 ## Software
 
@@ -293,6 +299,34 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+TEXT_SUFFIXES = {".py", ".md", ".tsv", ".json", ".gmt", ".cff", ".yml", ".yaml", ".txt"}
+TEXT_NAMES = {"LICENSE", ".gitattributes", ".gitignore", "SHA256SUMS"}
+
+
+def normalise_text_to_lf(dest: Path) -> int:
+    """Byte-normalise distributed text files to LF.
+
+    With `.gitattributes` `* -text`, git stores and checks out the exact bytes
+    present in the worktree. On Windows, `shutil.copy2` preserves CRLF from the
+    source tree, so MANIFEST recorded CRLF hashes while a clean clone received
+    LF (or vice versa) and verification failed. Normalising every distributed
+    text file to LF BEFORE hashing makes worktree == blob == MANIFEST on any OS.
+    Binary members (DOCX/PNG) are skipped by suffix.
+    """
+    n = 0
+    for p in sorted(dest.rglob("*")):
+        if not p.is_file() or ".git" in p.relative_to(dest).parts:
+            continue
+        if p.suffix not in TEXT_SUFFIXES and p.name not in TEXT_NAMES:
+            continue
+        raw = p.read_bytes()
+        fixed = raw.replace(b"\r\n", b"\n")
+        if fixed != raw:
+            p.write_bytes(fixed)
+            n += 1
+    return n
+
+
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     for rel in COPY_FILES:
@@ -318,6 +352,8 @@ def main() -> None:
     (DEST / "manuscript").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PROJECT / MANUSCRIPT_NAME, DEST / "manuscript" / MANUSCRIPT_NAME)
 
+    normalised = normalise_text_to_lf(DEST)
+
     rows = []
     for p in sorted(x for x in DEST.rglob("*") if x.is_file()):
         rel = p.relative_to(DEST).as_posix()
@@ -329,6 +365,7 @@ def main() -> None:
         w.writerow(["path", "bytes", "sha256"])
         w.writerows(rows)
     print(f"built {DEST}: {len(rows)} files in MANIFEST.tsv")
+    print(f"text files normalised to LF: {normalised}")
     print(f"repository URL: {REPO_URL}")
 
 

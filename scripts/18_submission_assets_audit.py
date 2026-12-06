@@ -6,7 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-MS = PROJECT / "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+MS = (PROJECT / _MANUSCRIPT_NAME
+      if (PROJECT / _MANUSCRIPT_NAME).exists()
+      else ROOT / "manuscript" / _MANUSCRIPT_NAME)
 FIGDIR = ROOT / "submission/figures"
 TABDIR = ROOT / "submission/tables"
 OUT = ROOT / "results/audit/submission_assets_audit.tsv"

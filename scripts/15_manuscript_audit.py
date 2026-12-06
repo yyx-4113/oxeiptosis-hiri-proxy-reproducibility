@@ -11,7 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-MANUSCRIPT = PROJECT / "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+_MANUSCRIPT_NAME = "oxeiptosis-proxy-reproducibility_submission_v0.1.md"
+# Works both in the source project (manuscript at project parent) and in a clean
+# clone of repro_repo (manuscript copied into ROOT/manuscript/).
+MANUSCRIPT = (PROJECT / _MANUSCRIPT_NAME
+              if (PROJECT / _MANUSCRIPT_NAME).exists()
+              else ROOT / "manuscript" / _MANUSCRIPT_NAME)
 AUDIT_OUT = ROOT / "results/audit/manuscript_audit.tsv"
 
 
@@ -60,14 +65,29 @@ def main() -> None:
         rec(f"forbidden:{label}", "none", str(hits[:3]), not hits, "concept correction + user convention")
 
     # 5. Every reported numeric anchor must exist in its source artifact.
+    # CI anchors are derived from the authoritative table, never hard-coded:
+    # a hard-coded expectation would "protect" a stale number after a recompute.
+    with (ROOT / "results/tables/direction_consistency.tsv").open(encoding="utf-8") as fh:
+        axis_row = next(r for r in csv.DictReader(fh, delimiter="\t")
+                        if r["metric"] == "axis_score")
+
+    def fmt_ci(key: str) -> str:
+        return f"{float(axis_row[key]):.3f}"
+
+    # Both the manuscript expectation and the source expectation come from the
+    # authoritative table; if a recompute changes a CI, both sides follow.
+    ci = {
+        "train": (fmt_ci("ci95_low"), fmt_ci("ci95_high")),
+        "val": (fmt_ci("ci95_low_validation"), fmt_ci("ci95_high_validation")),
+    }
     anchors = [
         # (label, substring to find in manuscript, source file, substring in source)
         ("train_axis_mean", "-0.571", "results/axis_consistency_report.md", "-0.571"),
-        ("train_axis_ci_low", "-0.778", "results/axis_consistency_report.md", "-0.778"),
-        ("train_axis_ci_high", "-0.363", "results/axis_consistency_report.md", "-0.363"),
+        ("train_axis_ci_low", ci["train"][0], "results/axis_consistency_report.md", ci["train"][0]),
+        ("train_axis_ci_high", ci["train"][1], "results/axis_consistency_report.md", ci["train"][1]),
         ("val_axis_mean", "-0.253", "results/axis_consistency_report.md", "-0.253"),
-        ("val_axis_ci_low", "-0.521", "results/axis_consistency_report.md", "-0.521"),
-        ("val_axis_ci_high", "0.013", "results/axis_consistency_report.md", "0.013"),
+        ("val_axis_ci_low", ci["val"][0], "results/axis_consistency_report.md", ci["val"][0]),
+        ("val_axis_ci_high", ci["val"][1], "results/axis_consistency_report.md", ci["val"][1]),
         ("train_keap1", "-1.080", "results/axis_consistency_report.md", "-1.080"),
         ("val_keap1", "-0.626", "results/axis_consistency_report.md", "-0.626"),
         ("train_aifm1", "-0.687", "results/axis_consistency_report.md", "-0.687"),
@@ -139,9 +159,9 @@ def main() -> None:
     rec("repo_creation_warning_removed", "draft note absent",
         "absent" if "repository must be created" not in ms else "present",
         "repository must be created" not in ms, "honesty guard: repository released")
-    rec("data_availability_tag", "v0.1.3",
-        "present" if "release tag v0.1.3" in ms else "absent",
-        "release tag v0.1.3" in ms, "versioned repository artifact")
+    rec("data_availability_tag", "v0.2.0",
+        "present" if "release tag v0.2.0" in ms else "absent",
+        "release tag v0.2.0" in ms, "versioned repository artifact")
 
     AUDIT_OUT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT_OUT.open("w", encoding="utf-8", newline="") as fh:

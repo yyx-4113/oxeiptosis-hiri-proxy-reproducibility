@@ -1,5 +1,5 @@
 item	expected	observed	status	source
-abstract_words_le_300	<=300	274	PASS	https://journals.plos.org/plosone/s/submission-guidelines
+abstract_words_le_300	<=300	287	PASS	https://journals.plos.org/plosone/s/submission-guidelines
 filename_le_60_chars	<=60	51	PASS	user convention
 no_graduate_title	none	[]	PASS	user convention
 forbidden:oxeiptosis+nuclear translocation	none	[]	PASS	concept correction + user convention
@@ -8,11 +8,11 @@ forbidden:unsourced PLOS novelty claim	none	[]	PASS	concept correction + user co
 forbidden:available on request	none	[]	PASS	concept correction + user convention
 forbidden:overclaim wording	none	[]	PASS	concept correction + user convention
 number:train_axis_mean	MS contains -0.571 AND source contains -0.571	MS=True SRC=True	PASS	results/axis_consistency_report.md
-number:train_axis_ci_low	MS contains -0.778 AND source contains -0.778	MS=True SRC=True	PASS	results/axis_consistency_report.md
-number:train_axis_ci_high	MS contains -0.363 AND source contains -0.363	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_axis_ci_low	MS contains -0.782 AND source contains -0.782	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:train_axis_ci_high	MS contains -0.368 AND source contains -0.368	MS=True SRC=True	PASS	results/axis_consistency_report.md
 number:val_axis_mean	MS contains -0.253 AND source contains -0.253	MS=True SRC=True	PASS	results/axis_consistency_report.md
-number:val_axis_ci_low	MS contains -0.521 AND source contains -0.521	MS=True SRC=True	PASS	results/axis_consistency_report.md
-number:val_axis_ci_high	MS contains 0.013 AND source contains 0.013	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_axis_ci_low	MS contains -0.509 AND source contains -0.509	MS=True SRC=True	PASS	results/axis_consistency_report.md
+number:val_axis_ci_high	MS contains 0.001 AND source contains 0.001	MS=True SRC=True	PASS	results/axis_consistency_report.md
 number:train_keap1	MS contains -1.080 AND source contains -1.080	MS=True SRC=True	PASS	results/axis_consistency_report.md
 number:val_keap1	MS contains -0.626 AND source contains -0.626	MS=True SRC=True	PASS	results/axis_consistency_report.md
 number:train_aifm1	MS contains -0.687 AND source contains -0.687	MS=True SRC=True	PASS	results/axis_consistency_report.md
@@ -56,4 +56,4 @@ fact:scrna_co_detect	present in both	MS=True SRC=True	PASS	results/scrna_localiz
 fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_report.md
 data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
 repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
-data_availability_tag	v0.1.3	present	PASS	versioned repository artifact
+data_availability_tag	v0.2.0	present	PASS	versioned repository artifact

@@ -1,69 +1,69 @@
 metric	dataset	value	source_file	method	recorded_utc
-training.n_samples	GSE151648	80	GSE151648_liver-iri-counts.txt.gz	count matrix header	2026-11-30 05:32:04 UTC
-training.n_samples_with_timepoint	GSE151648	80	gsm_characteristics.tsv	GEO SOFT characteristics	2026-11-30 05:32:04 UTC
-validation.probe.KEAP1	GSE12720	202417_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-11-30 05:32:08 UTC
-validation.probe.PGAM5	GSE12720	1555943_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-11-30 05:32:08 UTC
-validation.probe.AIFM1	GSE12720	205512_s_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-11-30 05:32:08 UTC
-validation.n_samples	GSE12720	63	GSE12720_series_matrix.txt.gz	series matrix header	2026-11-30 05:32:08 UTC
-training.n_pairs	GSE151648	40	GSE151648_liver-iri-counts.txt.gz	patient id = title prefix before '-'; Pre/Post from GEO characteristics	2026-11-30 05:32:08 UTC
-validation.n_pairs	GSE12720	21	GSE12720_series_matrix.txt.gz	pair key from sample title; Pre/Post from title	2026-11-30 05:32:08 UTC
-z_KEAP1.mean_post_minus_pre	GSE151648	-1.080457	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.cohens_dz	GSE151648	-1.390117	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.ci95_low	GSE151648	-1.325269	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.ci95_high	GSE151648	-0.838455	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.p_t_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.p_wilcoxon_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.mean_post_minus_pre	GSE12720	-0.625955	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.cohens_dz	GSE12720	-0.637775	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.ci95_low	GSE12720	-1.027412	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.ci95_high	GSE12720	-0.204097	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.p_t_two_sided	GSE12720	0.008417	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_KEAP1.p_wilcoxon_two_sided	GSE12720	0.014166	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.mean_post_minus_pre	GSE151648	0.054052	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.cohens_dz	GSE151648	0.067382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.ci95_low	GSE151648	-0.180117	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.ci95_high	GSE151648	0.321165	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.p_t_two_sided	GSE151648	0.672332	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.p_wilcoxon_two_sided	GSE151648	0.826382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.mean_post_minus_pre	GSE12720	0.359713	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.cohens_dz	GSE12720	0.325351	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.ci95_low	GSE12720	-0.119259	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.ci95_high	GSE12720	0.833592	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.p_t_two_sided	GSE12720	0.151580	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_PGAM5.p_wilcoxon_two_sided	GSE12720	0.247145	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.mean_post_minus_pre	GSE151648	-0.687057	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.cohens_dz	GSE151648	-0.632120	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.ci95_low	GSE151648	-1.025881	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.ci95_high	GSE151648	-0.345218	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.p_t_two_sided	GSE151648	0.000276	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.p_wilcoxon_two_sided	GSE151648	0.000031	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.mean_post_minus_pre	GSE12720	-0.492571	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.cohens_dz	GSE12720	-0.552776	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.ci95_low	GSE12720	-0.931999	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.ci95_high	GSE12720	-0.132902	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.p_t_two_sided	GSE12720	0.019780	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-z_AIFM1.p_wilcoxon_two_sided	GSE12720	0.031919	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.mean_post_minus_pre	GSE151648	-0.571154	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.cohens_dz	GSE151648	-0.843072	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.ci95_low	GSE151648	-0.777983	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.ci95_high	GSE151648	-0.362824	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.p_t_two_sided	GSE151648	0.000004	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.p_wilcoxon_two_sided	GSE151648	0.000001	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.mean_post_minus_pre	GSE12720	-0.252938	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.cohens_dz	GSE12720	-0.405506	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.ci95_low	GSE12720	-0.520730	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.ci95_high	GSE12720	0.013435	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.p_t_two_sided	GSE12720	0.077914	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-axis_score.p_wilcoxon_two_sided	GSE12720	0.075980	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.mean_post_minus_pre	GSE151648	0.113116	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.cohens_dz	GSE151648	0.291113	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.ci95_low	GSE151648	-0.007132	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.ci95_high	GSE151648	0.233591	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.p_t_two_sided	GSE151648	0.073214	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.p_wilcoxon_two_sided	GSE151648	0.079329	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.mean_post_minus_pre	GSE12720	-0.075443	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.cohens_dz	GSE12720	-0.141930	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.ci95_low	GSE12720	-0.294017	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.ci95_high	GSE12720	0.135628	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.p_t_two_sided	GSE12720	0.522832	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
-directional_proxy.p_wilcoxon_two_sided	GSE12720	0.585402	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-11-30 05:32:08 UTC
+training.n_samples	GSE151648	80	GSE151648_liver-iri-counts.txt.gz	count matrix header	2026-12-06 00:50:46 UTC
+training.n_samples_with_timepoint	GSE151648	80	gsm_characteristics.tsv	GEO SOFT characteristics	2026-12-06 00:50:46 UTC
+validation.probe.KEAP1	GSE12720	202417_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 00:50:48 UTC
+validation.probe.PGAM5	GSE12720	1555943_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 00:50:48 UTC
+validation.probe.AIFM1	GSE12720	205512_s_at	GPL570.annot.gz + GSE12720_series_matrix.txt.gz	highest mean log2 expression across all 63 samples	2026-12-06 00:50:48 UTC
+validation.n_samples	GSE12720	63	GSE12720_series_matrix.txt.gz	series matrix header	2026-12-06 00:50:48 UTC
+training.n_pairs	GSE151648	40	GSE151648_liver-iri-counts.txt.gz	patient id = title prefix before '-'; Pre/Post from GEO characteristics	2026-12-06 00:50:48 UTC
+validation.n_pairs	GSE12720	21	GSE12720_series_matrix.txt.gz	pair key from sample title; Pre/Post from title	2026-12-06 00:50:48 UTC
+z_KEAP1.mean_post_minus_pre	GSE151648	-1.080457	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.cohens_dz	GSE151648	-1.390117	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.ci95_low	GSE151648	-1.333622	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.ci95_high	GSE151648	-0.843354	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.p_t_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.p_wilcoxon_two_sided	GSE151648	0.000000	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.mean_post_minus_pre	GSE12720	-0.625955	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.cohens_dz	GSE12720	-0.637775	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.ci95_low	GSE12720	-1.001638	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.ci95_high	GSE12720	-0.190133	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.p_t_two_sided	GSE12720	0.008417	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_KEAP1.p_wilcoxon_two_sided	GSE12720	0.014166	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.mean_post_minus_pre	GSE151648	0.054052	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.cohens_dz	GSE151648	0.067382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.ci95_low	GSE151648	-0.202645	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.ci95_high	GSE151648	0.305683	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.p_t_two_sided	GSE151648	0.672332	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.p_wilcoxon_two_sided	GSE151648	0.826382	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.mean_post_minus_pre	GSE12720	0.359713	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.cohens_dz	GSE12720	0.325351	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.ci95_low	GSE12720	-0.091780	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.ci95_high	GSE12720	0.829046	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.p_t_two_sided	GSE12720	0.151580	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_PGAM5.p_wilcoxon_two_sided	GSE12720	0.247145	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.mean_post_minus_pre	GSE151648	-0.687057	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.cohens_dz	GSE151648	-0.632120	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.ci95_low	GSE151648	-1.048412	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.ci95_high	GSE151648	-0.373208	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.p_t_two_sided	GSE151648	0.000276	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.p_wilcoxon_two_sided	GSE151648	0.000031	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.mean_post_minus_pre	GSE12720	-0.492571	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.cohens_dz	GSE12720	-0.552776	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.ci95_low	GSE12720	-0.873951	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.ci95_high	GSE12720	-0.109614	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.p_t_two_sided	GSE12720	0.019780	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+z_AIFM1.p_wilcoxon_two_sided	GSE12720	0.031919	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.mean_post_minus_pre	GSE151648	-0.571154	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.cohens_dz	GSE151648	-0.843072	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.ci95_low	GSE151648	-0.781848	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.ci95_high	GSE151648	-0.368402	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.p_t_two_sided	GSE151648	0.000004	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.p_wilcoxon_two_sided	GSE151648	0.000001	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.mean_post_minus_pre	GSE12720	-0.252938	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.cohens_dz	GSE12720	-0.405506	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.ci95_low	GSE12720	-0.509187	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.ci95_high	GSE12720	0.001208	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.p_t_two_sided	GSE12720	0.077914	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+axis_score.p_wilcoxon_two_sided	GSE12720	0.075980	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.mean_post_minus_pre	GSE151648	0.113116	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.cohens_dz	GSE151648	0.291113	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.ci95_low	GSE151648	-0.006983	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.ci95_high	GSE151648	0.220070	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.p_t_two_sided	GSE151648	0.073214	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.p_wilcoxon_two_sided	GSE151648	0.079329	GSE151648_liver-iri-counts.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.mean_post_minus_pre	GSE12720	-0.075443	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.cohens_dz	GSE12720	-0.141930	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.ci95_low	GSE12720	-0.285510	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.ci95_high	GSE12720	0.146537	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.p_t_two_sided	GSE12720	0.522832	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
+directional_proxy.p_wilcoxon_two_sided	GSE12720	0.585402	GSE12720_series_matrix.txt.gz	paired diff; bootstrap n=1000; seed=20261127	2026-12-06 00:50:48 UTC
