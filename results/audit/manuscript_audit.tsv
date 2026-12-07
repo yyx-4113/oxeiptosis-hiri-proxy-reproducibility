@@ -57,7 +57,7 @@ fact:gse302628_n	present in both	MS=True SRC=True	PASS	results/study3_prereg_rep
 fact:spatial_co_detect	present in both	MS=True SRC=True	PASS	results/tables/scrna_spatial_detection.tsv
 data_availability_repo	github.com/yyx-4113/oxeiptosis-hiri-proxy-reproducibility	present	PASS	user convention: real-name repository URL
 repo_creation_warning_removed	draft note absent	absent	PASS	honesty guard: repository released
-data_availability_tag	v0.5.3	present	PASS	central_config version
+data_availability_tag	v0.5.4	present	PASS	central_config version
 references_complete	12 entries, each year;volume(issue):pages	n=12 incomplete=[]	PASS	PLOS ONE Vancouver style
 h3_ci_contains_primary_effect	CI low < primary effect < CI high	-0.861 < -0.571 < 0.926 -> True	PASS	results/tables/gse302628_h3_results.tsv
 h3_caveat_stated	interval containment stated in manuscript	present	PASS	claim calibration (round 5)

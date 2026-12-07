@@ -55,6 +55,7 @@ COPY_FILES = [
     "submission/peer_review_round7.md",
     "submission/peer_review_round8.md",
     "submission/peer_review_round9.md",
+    "submission/peer_review_round10.md",
 ]
 COPY_GLOBS = [
     ("scripts", "*.py"),
